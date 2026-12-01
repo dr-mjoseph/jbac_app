@@ -166,4 +166,36 @@ page-hospital-register {
     border-radius: 10px !important;
     font-weight: bold !important;
   }
+
+  .yesno-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px 6px;
+    margin-bottom: 10px;
+  }
+
+  .radio-item {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding-left: 8px;
+    min-height: 42px;
+  }
+
+  .location-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+
+  .loc-btn {
+    background-color: #8f3d4d !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    font-weight: bold !important;
+    height: 42px !important;
+  }
 }

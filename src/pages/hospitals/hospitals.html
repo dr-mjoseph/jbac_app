@@ -71,6 +71,14 @@
             <ion-option *ngFor="let srv of serviceOptions" [value]="srv">{{ srv }}</ion-option>
           </ion-select>
         </ion-item>
+
+        <ion-item class="filter-item">
+          <ion-label stacked>స్పెషలైజేషన్ (Specialization)</ion-label>
+          <ion-select [(ngModel)]="selectedSpecialization" (ionChange)="applyFilters()" okText="OK" cancelText="Cancel">
+            <ion-option value="">అన్ని విభాగాలు (All Specializations)</ion-option>
+            <ion-option *ngFor="let spec of specializationOptions" [value]="spec">{{ spec }}</ion-option>
+          </ion-select>
+        </ion-item>
       </div>
     </div>
 
@@ -92,7 +100,7 @@
       <div class="card-top">
         <div class="card-title-group">
           <div class="hospital-name">{{ h.hospital_name }}</div>
-          <div class="hospital-reg">Reg No: {{ h.hospital_reg_number }}</div>
+          <div class="hospital-reg">Hospital Registered: <b>{{ h.hospital_registered || 'YES' }}</b></div>
         </div>
         <span class="beds-badge">🛏️ {{ h.total_beds }} Beds</span>
       </div>
@@ -102,9 +110,9 @@
           <span class="meta-label">Owner &amp; Doctor:</span>
           <span class="meta-value">{{ h.owner_name }} ({{ h.qualification }})</span>
         </div>
-        <div class="meta-line" *ngIf="h.doctor_reg_number">
-          <span class="meta-label">Doctor Reg No:</span>
-          <span class="meta-value">{{ h.doctor_reg_number }}</span>
+        <div class="meta-line">
+          <span class="meta-label">Doctor Registered:</span>
+          <span class="meta-value">{{ h.doctor_registered || 'YES' }}</span>
         </div>
         <div class="meta-line">
           <span class="meta-label">Denomination:</span>
@@ -127,7 +135,15 @@
 
         <div class="address-box">
           <div class="loc-line">📍 {{ h.district_name }}, {{ h.state_name }}</div>
+          <div class="addr-line" *ngIf="h.constituency_name || h.mandal_name || h.panchayat_name">
+            {{ formatSubLocation(h) }}
+          </div>
           <div class="addr-line">{{ h.address }}</div>
+          <div *ngIf="h.location" style="margin-top: 8px;">
+            <button ion-button small outline color="danger" (click)="openMapLink(h.location)">
+              📍 Google Location
+            </button>
+          </div>
         </div>
       </div>
     </div>

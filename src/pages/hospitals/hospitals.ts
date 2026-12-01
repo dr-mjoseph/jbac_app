@@ -3,6 +3,7 @@ import { IonicPage, NavController, LoadingController } from 'ionic-angular';
 import { ServiceProvider } from '../../providers/service/service';
 import {
   HOSPITAL_SERVICES_OPTIONS,
+  HOSPITAL_SPECIALIZATION_OPTIONS,
   INDIAN_STATES_AND_DISTRICTS,
   IndianStateOption
 } from '../../providers/service/hospital_master_data';
@@ -21,11 +22,13 @@ export class HospitalsPage {
   selectedState: string = '';
   selectedDistrict: string = '';
   selectedService: string = '';
+  selectedSpecialization: string = '';
   searchTerm: string = '';
 
   indianStates: IndianStateOption[] = INDIAN_STATES_AND_DISTRICTS;
   availableDistricts: string[] = [];
   serviceOptions: string[] = HOSPITAL_SERVICES_OPTIONS.slice();
+  specializationOptions: string[] = HOSPITAL_SPECIALIZATION_OPTIONS.slice();
 
   constructor(
     public navCtrl: NavController,
@@ -46,6 +49,17 @@ export class HospitalsPage {
     this.navCtrl.push('HospitalRegisterPage');
   }
 
+  openMapLink(url: string) {
+    if (!url) return;
+    window.open(url, '_system');
+  }
+
+  formatSubLocation(h: any): string {
+    return [h ? h.panchayat_name : '', h ? h.mandal_name : '', h ? h.constituency_name : '']
+      .filter((x: any) => !!x)
+      .join(', ');
+  }
+
   fetchHospitals() {
     this.isLoading = true;
     const loader = this.loadingCtrl.create({ content: 'ఆసుపత్రులు లోడ్ అవుతున్నాయి...' });
@@ -56,23 +70,40 @@ export class HospitalsPage {
         loader.dismiss().catch(() => {});
         this.isLoading = false;
         const rows = (res && Array.isArray(res.data)) ? res.data : (Array.isArray(res) ? res : []);
-        this.allHospitals = rows.map((h: any) => ({
-          id: h.id,
-          owner_name: h.owner_name,
-          qualification: h.qualification,
-          doctor_reg_number: h.doctor_reg_number,
-          denomination: h.denomination,
-          hospital_name: h.hospital_name,
-          hospital_reg_number: h.hospital_reg_number,
-          services_offered: h.services_offered,
-          specializations: h.specializations,
-          total_beds: h.total_beds,
-          state_name: h.state_name || h.state,
-          district_name: h.district_name || h.district,
-          address: h.address,
-          services_list: this.parseTags(h.services_list || h.services_offered),
-          specializations_list: this.parseTags(h.specializations_list || h.specializations)
-        }));
+        const mergedSpecs: string[] = HOSPITAL_SPECIALIZATION_OPTIONS.slice();
+
+        this.allHospitals = rows.map((h: any) => {
+          const sList = this.parseTags(h.services_list || h.services_offered);
+          const spList = this.parseTags(h.specializations_list || h.specializations);
+          for (let i = 0; i < spList.length; i++) {
+            const sp = spList[i];
+            if (sp && mergedSpecs.indexOf(sp) === -1) {
+              mergedSpecs.push(sp);
+            }
+          }
+          return {
+            id: h.id,
+            owner_name: h.owner_name,
+            qualification: h.qualification,
+            doctor_registered: h.doctor_registered || 'YES',
+            denomination: h.denomination,
+            hospital_name: h.hospital_name,
+            hospital_registered: h.hospital_registered || 'YES',
+            services_offered: h.services_offered,
+            specializations: h.specializations,
+            total_beds: h.total_beds,
+            state_name: h.state_name || h.state,
+            district_name: h.district_name || h.district,
+            constituency_name: h.constituency_name,
+            mandal_name: h.mandal_name,
+            panchayat_name: h.panchayat_name,
+            location: h.location,
+            address: h.address,
+            services_list: sList,
+            specializations_list: spList
+          };
+        });
+        this.specializationOptions = mergedSpecs;
         this.applyFilters();
       },
       (err: any) => {
@@ -123,16 +154,17 @@ export class HospitalsPage {
     if (!rec) return false;
     if (rec === sel || rec.indexOf(sel) !== -1 || sel.indexOf(rec) !== -1) return true;
 
-    const recParts = rec.split('-').map(p => p.trim()).filter(Boolean);
-    const selParts = sel.split('-').map(p => p.trim()).filter(Boolean);
-    const recEng = recParts[recParts.length - 1] || rec;
-    const selEng = selParts[selParts.length - 1] || sel;
-    return recEng.indexOf(selEng) !== -1 || selEng.indexOf(recEng) !== -1;
+    const cleanWords = (txt: string) =>
+      txt.replace(/[()]/g, ' ').split(/[-,\s]+/).map(w => w.trim()).filter(w => w.length >= 3);
+    const recWords = cleanWords(rec);
+    const selWords = cleanWords(sel);
+    return selWords.some(sw => recWords.some(rw => rw.indexOf(sw) !== -1 || sw.indexOf(rw) !== -1));
   }
 
   applyFilters() {
     const q = (this.searchTerm || '').trim().toLowerCase();
     const srv = (this.selectedService || '').trim().toLowerCase();
+    const spec = (this.selectedSpecialization || '').trim().toLowerCase();
 
     this.filteredHospitals = this.allHospitals.filter((h: any) => {
       if (this.selectedState && !this.matchesLocationText(h.state_name, this.selectedState)) {
@@ -147,6 +179,12 @@ export class HospitalsPage {
         const hasService = servicesText.indexOf(srv) !== -1 || servicesArr.some(s => s.toLowerCase().indexOf(srv) !== -1);
         if (!hasService) return false;
       }
+      if (spec) {
+        const specsText = (h.specializations || '').toLowerCase();
+        const specsArr: string[] = Array.isArray(h.specializations_list) ? h.specializations_list : [];
+        const hasSpec = specsText.indexOf(spec) !== -1 || specsArr.some(s => s.toLowerCase().indexOf(spec) !== -1);
+        if (!hasSpec) return false;
+      }
       if (q) {
         const haystack = [
           h.hospital_name,
@@ -155,6 +193,9 @@ export class HospitalsPage {
           h.qualification,
           h.services_offered,
           h.denomination,
+          h.constituency_name,
+          h.mandal_name,
+          h.panchayat_name,
           h.district_name,
           h.state_name,
           h.address
@@ -169,6 +210,7 @@ export class HospitalsPage {
     this.selectedState = '';
     this.selectedDistrict = '';
     this.selectedService = '';
+    this.selectedSpecialization = '';
     this.searchTerm = '';
     this.availableDistricts = [];
     this.applyFilters();

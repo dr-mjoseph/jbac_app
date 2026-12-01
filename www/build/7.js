@@ -1,6 +1,6 @@
 webpackJsonp([7],{
 
-/***/ 434:
+/***/ 440:
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -8,7 +8,7 @@ Object.defineProperty(__webpack_exports__, "__esModule", { value: true });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "HospitalsPageModule", function() { return HospitalsPageModule; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_0__angular_core__ = __webpack_require__(0);
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_1_ionic_angular__ = __webpack_require__(24);
-/* harmony import */ var __WEBPACK_IMPORTED_MODULE_2__hospitals__ = __webpack_require__(497);
+/* harmony import */ var __WEBPACK_IMPORTED_MODULE_2__hospitals__ = __webpack_require__(501);
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -38,7 +38,7 @@ var HospitalsPageModule = /** @class */ (function () {
 
 /***/ }),
 
-/***/ 466:
+/***/ 469:
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -63,29 +63,52 @@ var HOSPITAL_SERVICES_OPTIONS = [
     'Dialysis Unit',
     'Ambulance Service',
     'Blood Bank',
+    'Vaccination / Immunization',
+    'Telemedicine',
     'Outreach / Medical Camps',
     'Other'
 ];
 var HOSPITAL_SPECIALIZATION_OPTIONS = [
     'General Medicine',
     'Cardiology',
+    'Cardiothoracic Surgery',
     'Pediatrics',
-    'Orthopedics',
+    'Neonatology',
+    'Orthopedics & Joint Replacement',
+    'Spine Surgery',
     'Gynecology & Obstetrics',
-    'General Surgery',
+    'High-Risk Pregnancy & Infertility',
+    'General & Laparoscopic Surgery',
     'Neurology',
-    'ENT',
-    'Dermatology',
-    'Ophthalmology',
-    'Psychiatry & Counselling',
-    'Urology',
-    'Nephrology',
-    'Pulmonology',
-    'Oncology',
-    'Gastroenterology',
-    'Emergency Medicine',
-    'Family Medicine',
-    'Diabetology'
+    'Neurosurgery',
+    'ENT (Ear, Nose & Throat)',
+    'Dermatology & Cosmetology',
+    'Ophthalmology / Eye Care',
+    'Psychiatry & Behavioural Health',
+    'Urology & Andrology',
+    'Nephrology & Dialysis',
+    'Pulmonology & Chest Medicine',
+    'Oncology (Medical & Surgical)',
+    'Gastroenterology & Hepatology',
+    'Endocrinology & Diabetology',
+    'Rheumatology',
+    'Haematology',
+    'Plastic & Reconstructive Surgery',
+    'Vascular Surgery',
+    'Emergency & Trauma Care',
+    'Critical Care / ICU Medicine',
+    'Anesthesiology',
+    'Pain Management & Palliative Care',
+    'Geriatrics',
+    'Physical Medicine & Rehabilitation',
+    'Sports Medicine',
+    'Dental & Maxillofacial Surgery',
+    'Radiology & Interventional Imaging',
+    'Pathology & Laboratory Medicine',
+    'Infectious Diseases',
+    'Family & Community Medicine',
+    'Pediatric Surgery',
+    'Physiotherapy & Nutrition'
 ];
 var FALLBACK_HOSPITAL_DENOMINATIONS = [
     { id: 1, denomation_name: 'అసెంబ్లీ ఆఫ్ గాడ్-Assembly of God' },
@@ -510,7 +533,7 @@ var INDIAN_STATES_AND_DISTRICTS = [
 
 /***/ }),
 
-/***/ 497:
+/***/ 501:
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -518,7 +541,7 @@ var INDIAN_STATES_AND_DISTRICTS = [
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_0__angular_core__ = __webpack_require__(0);
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_1_ionic_angular__ = __webpack_require__(24);
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_2__providers_service_service__ = __webpack_require__(128);
-/* harmony import */ var __WEBPACK_IMPORTED_MODULE_3__providers_service_hospital_master_data__ = __webpack_require__(466);
+/* harmony import */ var __WEBPACK_IMPORTED_MODULE_3__providers_service_hospital_master_data__ = __webpack_require__(469);
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -545,10 +568,12 @@ var HospitalsPage = /** @class */ (function () {
         this.selectedState = '';
         this.selectedDistrict = '';
         this.selectedService = '';
+        this.selectedSpecialization = '';
         this.searchTerm = '';
         this.indianStates = __WEBPACK_IMPORTED_MODULE_3__providers_service_hospital_master_data__["d" /* INDIAN_STATES_AND_DISTRICTS */];
         this.availableDistricts = [];
         this.serviceOptions = __WEBPACK_IMPORTED_MODULE_3__providers_service_hospital_master_data__["b" /* HOSPITAL_SERVICES_OPTIONS */].slice();
+        this.specializationOptions = __WEBPACK_IMPORTED_MODULE_3__providers_service_hospital_master_data__["c" /* HOSPITAL_SPECIALIZATION_OPTIONS */].slice();
     }
     HospitalsPage.prototype.ionViewWillEnter = function () {
         this.fetchHospitals();
@@ -559,6 +584,16 @@ var HospitalsPage = /** @class */ (function () {
     HospitalsPage.prototype.openRegistration = function () {
         this.navCtrl.push('HospitalRegisterPage');
     };
+    HospitalsPage.prototype.openMapLink = function (url) {
+        if (!url)
+            return;
+        window.open(url, '_system');
+    };
+    HospitalsPage.prototype.formatSubLocation = function (h) {
+        return [h ? h.panchayat_name : '', h ? h.mandal_name : '', h ? h.constituency_name : '']
+            .filter(function (x) { return !!x; })
+            .join(', ');
+    };
     HospitalsPage.prototype.fetchHospitals = function () {
         var _this = this;
         this.isLoading = true;
@@ -568,23 +603,39 @@ var HospitalsPage = /** @class */ (function () {
             loader.dismiss().catch(function () { });
             _this.isLoading = false;
             var rows = (res && Array.isArray(res.data)) ? res.data : (Array.isArray(res) ? res : []);
-            _this.allHospitals = rows.map(function (h) { return ({
-                id: h.id,
-                owner_name: h.owner_name,
-                qualification: h.qualification,
-                doctor_reg_number: h.doctor_reg_number,
-                denomination: h.denomination,
-                hospital_name: h.hospital_name,
-                hospital_reg_number: h.hospital_reg_number,
-                services_offered: h.services_offered,
-                specializations: h.specializations,
-                total_beds: h.total_beds,
-                state_name: h.state_name || h.state,
-                district_name: h.district_name || h.district,
-                address: h.address,
-                services_list: _this.parseTags(h.services_list || h.services_offered),
-                specializations_list: _this.parseTags(h.specializations_list || h.specializations)
-            }); });
+            var mergedSpecs = __WEBPACK_IMPORTED_MODULE_3__providers_service_hospital_master_data__["c" /* HOSPITAL_SPECIALIZATION_OPTIONS */].slice();
+            _this.allHospitals = rows.map(function (h) {
+                var sList = _this.parseTags(h.services_list || h.services_offered);
+                var spList = _this.parseTags(h.specializations_list || h.specializations);
+                for (var i = 0; i < spList.length; i++) {
+                    var sp = spList[i];
+                    if (sp && mergedSpecs.indexOf(sp) === -1) {
+                        mergedSpecs.push(sp);
+                    }
+                }
+                return {
+                    id: h.id,
+                    owner_name: h.owner_name,
+                    qualification: h.qualification,
+                    doctor_registered: h.doctor_registered || 'YES',
+                    denomination: h.denomination,
+                    hospital_name: h.hospital_name,
+                    hospital_registered: h.hospital_registered || 'YES',
+                    services_offered: h.services_offered,
+                    specializations: h.specializations,
+                    total_beds: h.total_beds,
+                    state_name: h.state_name || h.state,
+                    district_name: h.district_name || h.district,
+                    constituency_name: h.constituency_name,
+                    mandal_name: h.mandal_name,
+                    panchayat_name: h.panchayat_name,
+                    location: h.location,
+                    address: h.address,
+                    services_list: sList,
+                    specializations_list: spList
+                };
+            });
+            _this.specializationOptions = mergedSpecs;
             _this.applyFilters();
         }, function (err) {
             loader.dismiss().catch(function () { });
@@ -630,16 +681,18 @@ var HospitalsPage = /** @class */ (function () {
             return false;
         if (rec === sel || rec.indexOf(sel) !== -1 || sel.indexOf(rec) !== -1)
             return true;
-        var recParts = rec.split('-').map(function (p) { return p.trim(); }).filter(Boolean);
-        var selParts = sel.split('-').map(function (p) { return p.trim(); }).filter(Boolean);
-        var recEng = recParts[recParts.length - 1] || rec;
-        var selEng = selParts[selParts.length - 1] || sel;
-        return recEng.indexOf(selEng) !== -1 || selEng.indexOf(recEng) !== -1;
+        var cleanWords = function (txt) {
+            return txt.replace(/[()]/g, ' ').split(/[-,\s]+/).map(function (w) { return w.trim(); }).filter(function (w) { return w.length >= 3; });
+        };
+        var recWords = cleanWords(rec);
+        var selWords = cleanWords(sel);
+        return selWords.some(function (sw) { return recWords.some(function (rw) { return rw.indexOf(sw) !== -1 || sw.indexOf(rw) !== -1; }); });
     };
     HospitalsPage.prototype.applyFilters = function () {
         var _this = this;
         var q = (this.searchTerm || '').trim().toLowerCase();
         var srv = (this.selectedService || '').trim().toLowerCase();
+        var spec = (this.selectedSpecialization || '').trim().toLowerCase();
         this.filteredHospitals = this.allHospitals.filter(function (h) {
             if (_this.selectedState && !_this.matchesLocationText(h.state_name, _this.selectedState)) {
                 return false;
@@ -654,6 +707,13 @@ var HospitalsPage = /** @class */ (function () {
                 if (!hasService)
                     return false;
             }
+            if (spec) {
+                var specsText = (h.specializations || '').toLowerCase();
+                var specsArr = Array.isArray(h.specializations_list) ? h.specializations_list : [];
+                var hasSpec = specsText.indexOf(spec) !== -1 || specsArr.some(function (s) { return s.toLowerCase().indexOf(spec) !== -1; });
+                if (!hasSpec)
+                    return false;
+            }
             if (q) {
                 var haystack = [
                     h.hospital_name,
@@ -662,6 +722,9 @@ var HospitalsPage = /** @class */ (function () {
                     h.qualification,
                     h.services_offered,
                     h.denomination,
+                    h.constituency_name,
+                    h.mandal_name,
+                    h.panchayat_name,
                     h.district_name,
                     h.state_name,
                     h.address
@@ -676,13 +739,14 @@ var HospitalsPage = /** @class */ (function () {
         this.selectedState = '';
         this.selectedDistrict = '';
         this.selectedService = '';
+        this.selectedSpecialization = '';
         this.searchTerm = '';
         this.availableDistricts = [];
         this.applyFilters();
     };
     HospitalsPage = __decorate([
         Object(__WEBPACK_IMPORTED_MODULE_0__angular_core__["m" /* Component */])({
-            selector: 'page-hospitals',template:/*ion-inline-start:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\hospitals\hospitals.html"*/'<ion-header>\n  <ion-navbar color="primary">\n    <ion-title style="text-align: center; font-size: 15px;">\n      <b>క్రిస్టియన్ ఆసుపత్రులు (Hospitals)</b>\n    </ion-title>\n    <ion-buttons end>\n      <button ion-button icon-only (click)="gotohome()">\n        <ion-icon name="home"></ion-icon>\n      </button>\n    </ion-buttons>\n  </ion-navbar>\n</ion-header>\n\n<ion-content class="pagecss">\n  <div class="dir-wrapper">\n\n    <!-- Top Action Banner -->\n    <div class="dir-banner">\n      <div>\n        <div class="banner-title">🏥 క్రైస్తవ ఆసుపత్రుల డైరెక్టరీ</div>\n        <div class="banner-sub">Christian Hospitals &amp; Medical Services</div>\n      </div>\n      <button ion-button small color="light" class="reg-shortcut-btn" (click)="openRegistration()">\n        + Register\n      </button>\n    </div>\n\n    <!-- Search & Filter Controls -->\n    <div class="filter-box">\n      <ion-searchbar [(ngModel)]="searchTerm"\n                     (ionInput)="applyFilters()"\n                     placeholder="Search hospital, owner, specialization...">\n      </ion-searchbar>\n\n      <div class="filter-toggle-row">\n        <span class="result-count">\n          Showing <b>{{ filteredHospitals.length }}</b> of {{ allHospitals.length }}\n        </span>\n        <div>\n          <button ion-button small outline (click)="showFilters = !showFilters">\n            {{ showFilters ? \'Hide Filters ▲\' : \'Filters ▼\' }}\n          </button>\n          <button ion-button small clear color="danger" (click)="clearFilters()">\n            Reset\n          </button>\n        </div>\n      </div>\n\n      <div *ngIf="showFilters" class="filter-fields">\n        <ion-item class="filter-item">\n          <ion-label stacked>రాష్ట్రం (State)</ion-label>\n          <ion-select [(ngModel)]="selectedState" (ionChange)="onStateFilterChange()" okText="OK" cancelText="Cancel">\n            <ion-option value="">అన్నీ (All States)</ion-option>\n            <ion-option *ngFor="let st of indianStates" [value]="st.name">{{ st.name }}</ion-option>\n          </ion-select>\n        </ion-item>\n\n        <ion-item class="filter-item">\n          <ion-label stacked>జిల్లా (District)</ion-label>\n          <ion-select [(ngModel)]="selectedDistrict" (ionChange)="applyFilters()"\n                      [disabled]="!selectedState" okText="OK" cancelText="Cancel">\n            <ion-option value="">{{ selectedState ? \'అన్ని జిల్లాలు (All)\' : \'Select State First\' }}</ion-option>\n            <ion-option *ngFor="let dist of availableDistricts" [value]="dist">{{ dist }}</ion-option>\n          </ion-select>\n        </ion-item>\n\n        <ion-item class="filter-item">\n          <ion-label stacked>వైద్య సేవలు (Services)</ion-label>\n          <ion-select [(ngModel)]="selectedService" (ionChange)="applyFilters()" okText="OK" cancelText="Cancel">\n            <ion-option value="">అన్ని సేవలు (All Services)</ion-option>\n            <ion-option *ngFor="let srv of serviceOptions" [value]="srv">{{ srv }}</ion-option>\n          </ion-select>\n        </ion-item>\n      </div>\n    </div>\n\n    <!-- Empty State -->\n    <div *ngIf="!isLoading && filteredHospitals.length === 0" class="empty-card">\n      <div style="font-size: 40px;">🏥</div>\n      <h4>ఆసుపత్రులు కనుగొనబడలేదు</h4>\n      <p>No Christian hospitals match your current filter selection.</p>\n      <button ion-button small color="primary" (click)="clearFilters()" *ngIf="allHospitals.length > 0">\n        Reset Filters\n      </button>\n      <button ion-button small color="secondary" (click)="openRegistration()">\n        + Register Hospital\n      </button>\n    </div>\n\n    <!-- Stacked Hospital Directory Cards -->\n    <div class="hospital-card" *ngFor="let h of filteredHospitals">\n      <div class="card-top">\n        <div class="card-title-group">\n          <div class="hospital-name">{{ h.hospital_name }}</div>\n          <div class="hospital-reg">Reg No: {{ h.hospital_reg_number }}</div>\n        </div>\n        <span class="beds-badge">🛏️ {{ h.total_beds }} Beds</span>\n      </div>\n\n      <div class="card-body">\n        <div class="meta-line">\n          <span class="meta-label">Owner &amp; Doctor:</span>\n          <span class="meta-value">{{ h.owner_name }} ({{ h.qualification }})</span>\n        </div>\n        <div class="meta-line" *ngIf="h.doctor_reg_number">\n          <span class="meta-label">Doctor Reg No:</span>\n          <span class="meta-value">{{ h.doctor_reg_number }}</span>\n        </div>\n        <div class="meta-line">\n          <span class="meta-label">Denomination:</span>\n          <span class="meta-value">{{ h.denomination }}</span>\n        </div>\n\n        <div class="tags-section">\n          <div class="meta-label">Services Offered:</div>\n          <div class="tags-row">\n            <span class="tag-pill tag-blue" *ngFor="let srv of h.services_list">{{ srv }}</span>\n          </div>\n        </div>\n\n        <div class="tags-section">\n          <div class="meta-label">Specializations:</div>\n          <div class="tags-row">\n            <span class="tag-pill tag-green" *ngFor="let spec of h.specializations_list">{{ spec }}</span>\n          </div>\n        </div>\n\n        <div class="address-box">\n          <div class="loc-line">📍 {{ h.district_name }}, {{ h.state_name }}</div>\n          <div class="addr-line">{{ h.address }}</div>\n        </div>\n      </div>\n    </div>\n\n  </div>\n</ion-content>\n'/*ion-inline-end:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\hospitals\hospitals.html"*/,
+            selector: 'page-hospitals',template:/*ion-inline-start:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\hospitals\hospitals.html"*/'<ion-header>\n  <ion-navbar color="primary">\n    <ion-title style="text-align: center; font-size: 15px;">\n      <b>క్రిస్టియన్ ఆసుపత్రులు (Hospitals)</b>\n    </ion-title>\n    <ion-buttons end>\n      <button ion-button icon-only (click)="gotohome()">\n        <ion-icon name="home"></ion-icon>\n      </button>\n    </ion-buttons>\n  </ion-navbar>\n</ion-header>\n\n<ion-content class="pagecss">\n  <div class="dir-wrapper">\n\n    <!-- Top Action Banner -->\n    <div class="dir-banner">\n      <div>\n        <div class="banner-title">🏥 క్రైస్తవ ఆసుపత్రుల డైరెక్టరీ</div>\n        <div class="banner-sub">Christian Hospitals &amp; Medical Services</div>\n      </div>\n      <button ion-button small color="light" class="reg-shortcut-btn" (click)="openRegistration()">\n        + Register\n      </button>\n    </div>\n\n    <!-- Search & Filter Controls -->\n    <div class="filter-box">\n      <ion-searchbar [(ngModel)]="searchTerm"\n                     (ionInput)="applyFilters()"\n                     placeholder="Search hospital, owner, specialization...">\n      </ion-searchbar>\n\n      <div class="filter-toggle-row">\n        <span class="result-count">\n          Showing <b>{{ filteredHospitals.length }}</b> of {{ allHospitals.length }}\n        </span>\n        <div>\n          <button ion-button small outline (click)="showFilters = !showFilters">\n            {{ showFilters ? \'Hide Filters ▲\' : \'Filters ▼\' }}\n          </button>\n          <button ion-button small clear color="danger" (click)="clearFilters()">\n            Reset\n          </button>\n        </div>\n      </div>\n\n      <div *ngIf="showFilters" class="filter-fields">\n        <ion-item class="filter-item">\n          <ion-label stacked>రాష్ట్రం (State)</ion-label>\n          <ion-select [(ngModel)]="selectedState" (ionChange)="onStateFilterChange()" okText="OK" cancelText="Cancel">\n            <ion-option value="">అన్నీ (All States)</ion-option>\n            <ion-option *ngFor="let st of indianStates" [value]="st.name">{{ st.name }}</ion-option>\n          </ion-select>\n        </ion-item>\n\n        <ion-item class="filter-item">\n          <ion-label stacked>జిల్లా (District)</ion-label>\n          <ion-select [(ngModel)]="selectedDistrict" (ionChange)="applyFilters()"\n                      [disabled]="!selectedState" okText="OK" cancelText="Cancel">\n            <ion-option value="">{{ selectedState ? \'అన్ని జిల్లాలు (All)\' : \'Select State First\' }}</ion-option>\n            <ion-option *ngFor="let dist of availableDistricts" [value]="dist">{{ dist }}</ion-option>\n          </ion-select>\n        </ion-item>\n\n        <ion-item class="filter-item">\n          <ion-label stacked>వైద్య సేవలు (Services)</ion-label>\n          <ion-select [(ngModel)]="selectedService" (ionChange)="applyFilters()" okText="OK" cancelText="Cancel">\n            <ion-option value="">అన్ని సేవలు (All Services)</ion-option>\n            <ion-option *ngFor="let srv of serviceOptions" [value]="srv">{{ srv }}</ion-option>\n          </ion-select>\n        </ion-item>\n\n        <ion-item class="filter-item">\n          <ion-label stacked>స్పెషలైజేషన్ (Specialization)</ion-label>\n          <ion-select [(ngModel)]="selectedSpecialization" (ionChange)="applyFilters()" okText="OK" cancelText="Cancel">\n            <ion-option value="">అన్ని విభాగాలు (All Specializations)</ion-option>\n            <ion-option *ngFor="let spec of specializationOptions" [value]="spec">{{ spec }}</ion-option>\n          </ion-select>\n        </ion-item>\n      </div>\n    </div>\n\n    <!-- Empty State -->\n    <div *ngIf="!isLoading && filteredHospitals.length === 0" class="empty-card">\n      <div style="font-size: 40px;">🏥</div>\n      <h4>ఆసుపత్రులు కనుగొనబడలేదు</h4>\n      <p>No Christian hospitals match your current filter selection.</p>\n      <button ion-button small color="primary" (click)="clearFilters()" *ngIf="allHospitals.length > 0">\n        Reset Filters\n      </button>\n      <button ion-button small color="secondary" (click)="openRegistration()">\n        + Register Hospital\n      </button>\n    </div>\n\n    <!-- Stacked Hospital Directory Cards -->\n    <div class="hospital-card" *ngFor="let h of filteredHospitals">\n      <div class="card-top">\n        <div class="card-title-group">\n          <div class="hospital-name">{{ h.hospital_name }}</div>\n          <div class="hospital-reg">Hospital Registered: <b>{{ h.hospital_registered || \'YES\' }}</b></div>\n        </div>\n        <span class="beds-badge">🛏️ {{ h.total_beds }} Beds</span>\n      </div>\n\n      <div class="card-body">\n        <div class="meta-line">\n          <span class="meta-label">Owner &amp; Doctor:</span>\n          <span class="meta-value">{{ h.owner_name }} ({{ h.qualification }})</span>\n        </div>\n        <div class="meta-line">\n          <span class="meta-label">Doctor Registered:</span>\n          <span class="meta-value">{{ h.doctor_registered || \'YES\' }}</span>\n        </div>\n        <div class="meta-line">\n          <span class="meta-label">Denomination:</span>\n          <span class="meta-value">{{ h.denomination }}</span>\n        </div>\n\n        <div class="tags-section">\n          <div class="meta-label">Services Offered:</div>\n          <div class="tags-row">\n            <span class="tag-pill tag-blue" *ngFor="let srv of h.services_list">{{ srv }}</span>\n          </div>\n        </div>\n\n        <div class="tags-section">\n          <div class="meta-label">Specializations:</div>\n          <div class="tags-row">\n            <span class="tag-pill tag-green" *ngFor="let spec of h.specializations_list">{{ spec }}</span>\n          </div>\n        </div>\n\n        <div class="address-box">\n          <div class="loc-line">📍 {{ h.district_name }}, {{ h.state_name }}</div>\n          <div class="addr-line" *ngIf="h.constituency_name || h.mandal_name || h.panchayat_name">\n            {{ formatSubLocation(h) }}\n          </div>\n          <div class="addr-line">{{ h.address }}</div>\n          <div *ngIf="h.location" style="margin-top: 8px;">\n            <button ion-button small outline color="danger" (click)="openMapLink(h.location)">\n              📍 Google Location\n            </button>\n          </div>\n        </div>\n      </div>\n    </div>\n\n  </div>\n</ion-content>\n'/*ion-inline-end:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\hospitals\hospitals.html"*/,
         }),
         __metadata("design:paramtypes", [__WEBPACK_IMPORTED_MODULE_1_ionic_angular__["s" /* NavController */],
             __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["o" /* LoadingController */],

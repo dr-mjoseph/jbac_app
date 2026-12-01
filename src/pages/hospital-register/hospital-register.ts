@@ -1,13 +1,11 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectorRef, NgZone } from '@angular/core';
 import { IonicPage, NavController, AlertController, LoadingController, ToastController } from 'ionic-angular';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ServiceProvider } from '../../providers/service/service';
 import {
   FALLBACK_HOSPITAL_DENOMINATIONS,
   HOSPITAL_SERVICES_OPTIONS,
-  HOSPITAL_SPECIALIZATION_OPTIONS,
-  INDIAN_STATES_AND_DISTRICTS,
-  IndianStateOption
+  HOSPITAL_SPECIALIZATION_OPTIONS
 } from '../../providers/service/hospital_master_data';
 
 @IonicPage()
@@ -18,6 +16,7 @@ import {
 export class HospitalRegisterPage {
   hospitalForm: FormGroup;
   submitted: boolean = false;
+  gettingLocation: boolean = false;
 
   denominations: any[] = FALLBACK_HOSPITAL_DENOMINATIONS.slice();
   showOtherDenomination: boolean = false;
@@ -29,8 +28,10 @@ export class HospitalRegisterPage {
   selectedSpecializations: string[] = [];
   customSpecializationInput: string = '';
 
-  indianStates: IndianStateOption[] = INDIAN_STATES_AND_DISTRICTS;
-  availableDistricts: Array<{ id?: number; name: string }> = [];
+  districts: any[] = [];
+  constituency: any[] = [];
+  mandals: any[] = [];
+  panchayati: any[] = [];
 
   constructor(
     public navCtrl: NavController,
@@ -39,27 +40,33 @@ export class HospitalRegisterPage {
     public loadingCtrl: LoadingController,
     public toastCtrl: ToastController,
     public service: ServiceProvider,
-    public cdRef: ChangeDetectorRef
+    public cdRef: ChangeDetectorRef,
+    public zone: NgZone
   ) {
     this.hospitalForm = this.fb.group({
       owner_name: ['', [Validators.required, Validators.minLength(2)]],
       qualification: ['', [Validators.required]],
-      doctor_reg_number: ['', [Validators.required]],
+      doctor_registered: ['YES', [Validators.required]],
       denomination_id: ['', [Validators.required]],
       denomination_other: [''],
       hospital_name: ['', [Validators.required, Validators.minLength(2)]],
-      hospital_reg_number: ['', [Validators.required]],
+      hospital_registered: ['YES', [Validators.required]],
       services_offered: [[], [Validators.required]],
-      specializations: ['', [Validators.required]],
+      specializations: [[], [Validators.required]],
       total_beds: ['', [Validators.required, Validators.pattern(/^[1-9][0-9]*$/)]],
-      state_name: ['', [Validators.required]],
-      district_name: ['', [Validators.required]],
+      state_id: ['1', [Validators.required]],
+      district_id: ['', [Validators.required]],
+      constituency_id: ['', [Validators.required]],
+      location: [''],
+      mandal_id: ['', [Validators.required]],
+      village_id: ['', [Validators.required]],
       address: ['', [Validators.required, Validators.minLength(5)]]
     });
   }
 
   ionViewDidLoad() {
     this.loadDenominations();
+    this.loadDistrictsForState('1');
   }
 
   gotohome() {
@@ -109,17 +116,8 @@ export class HospitalRegisterPage {
     this.hospitalForm.patchValue({ services_offered: this.selectedServices });
   }
 
-  isSpecializationSelected(spec: string): boolean {
-    return this.selectedSpecializations.indexOf(spec) !== -1;
-  }
-
-  toggleSpecialization(spec: string) {
-    if (this.isSpecializationSelected(spec)) {
-      this.selectedSpecializations = this.selectedSpecializations.filter(s => s !== spec);
-    } else {
-      this.selectedSpecializations = this.selectedSpecializations.concat([spec]);
-    }
-    this.syncSpecializationsControl();
+  onSpecializationsChange(val: any) {
+    this.selectedSpecializations = Array.isArray(val) ? val.slice() : [];
   }
 
   addCustomSpecialization() {
@@ -128,72 +126,170 @@ export class HospitalRegisterPage {
     const parts = raw.split(',').map(p => p.trim()).filter(Boolean);
     for (let i = 0; i < parts.length; i++) {
       const part = parts[i];
-      const exists = this.selectedSpecializations.some(s => s.toLowerCase() === part.toLowerCase());
-      if (!exists) {
+      if (!this.specializationOptions.some(s => s.toLowerCase() === part.toLowerCase())) {
+        this.specializationOptions = this.specializationOptions.concat([part]);
+      }
+      if (!this.selectedSpecializations.some(s => s.toLowerCase() === part.toLowerCase())) {
         this.selectedSpecializations = this.selectedSpecializations.concat([part]);
       }
     }
     this.customSpecializationInput = '';
-    this.syncSpecializationsControl();
+    this.hospitalForm.patchValue({ specializations: this.selectedSpecializations });
   }
 
   removeSpecialization(spec: string) {
     this.selectedSpecializations = this.selectedSpecializations.filter(s => s !== spec);
-    this.syncSpecializationsControl();
+    this.hospitalForm.patchValue({ specializations: this.selectedSpecializations });
   }
 
-  syncSpecializationsControl() {
-    const val = this.selectedSpecializations.join(', ');
-    this.hospitalForm.patchValue({ specializations: val });
+  loadDistrictsForState(stateId: any) {
+    if (!stateId) return;
+    this.service.getdistrict(stateId).subscribe(
+      (res: any) => {
+        if (res && res.status == 200 && Array.isArray(res.data)) {
+          this.districts = res.data;
+          this.cdRef.detectChanges();
+        }
+      },
+      () => {}
+    );
   }
 
-  onStateChange(selectedStateName: any) {
-    this.hospitalForm.patchValue({ district_name: '' });
-    this.availableDistricts = [];
-    if (!selectedStateName) return;
+  onStateChange(stateId: any) {
+    this.hospitalForm.patchValue({
+      district_id: '',
+      constituency_id: '',
+      mandal_id: '',
+      village_id: ''
+    });
+    this.districts = [];
+    this.constituency = [];
+    this.mandals = [];
+    this.panchayati = [];
+    if (stateId) {
+      this.loadDistrictsForState(stateId);
+    }
+  }
 
-    const matchedState = this.indianStates.filter(s => s.name === selectedStateName)[0];
-    if (matchedState) {
-      this.availableDistricts = matchedState.districts.map((dName: string) => ({ name: dName }));
-      if (matchedState.id === 1 || matchedState.id === 2) {
-        this.service.getdistrict(matchedState.id).subscribe(
-          (res: any) => {
-            if (res && res.status === 200 && Array.isArray(res.data) && res.data.length > 0) {
-              this.availableDistricts = res.data.map((d: any) => ({
-                id: d.id,
-                name: d.distrct_nm || d.district_name || d.name
-              }));
-              this.cdRef.detectChanges();
-            }
-          },
-          () => {}
-        );
-      }
+  getconstency(id: any) {
+    this.hospitalForm.patchValue({
+      constituency_id: '',
+      mandal_id: '',
+      village_id: ''
+    });
+    this.constituency = [];
+    this.mandals = [];
+    this.panchayati = [];
+    if (!id) return;
+    this.service.getconsistencys(id).subscribe(
+      (res: any) => {
+        if (res && res.data) {
+          this.constituency = res.data.filter((data: any) => data.dstrct_id == id);
+          this.cdRef.detectChanges();
+        }
+      },
+      () => {}
+    );
+  }
+
+  getmandals(id: any) {
+    this.hospitalForm.patchValue({
+      mandal_id: '',
+      village_id: ''
+    });
+    this.mandals = [];
+    this.panchayati = [];
+    if (!id) return;
+    this.service.getmandals(id).subscribe(
+      (res: any) => {
+        if (res && res.status == 200 && res.data) {
+          this.mandals = res.data.filter((data: any) => data.const_id == id);
+          this.cdRef.detectChanges();
+        }
+      },
+      () => {}
+    );
+  }
+
+  gepanchayati(id: any) {
+    this.hospitalForm.patchValue({ village_id: '' });
+    this.panchayati = [];
+    if (!id) return;
+    this.service.gepanchayatis(id).subscribe(
+      (res: any) => {
+        if (res && res.status == 200 && res.data) {
+          this.panchayati = res.data.filter((data: any) => data.mndl_id == id);
+          this.cdRef.detectChanges();
+        }
+      },
+      () => {}
+    );
+  }
+
+  getCurrentLocation() {
+    if (navigator && navigator.geolocation) {
+      this.gettingLocation = true;
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          this.zone.run(() => {
+            const url = `https://www.google.com/maps?q=${pos.coords.latitude},${pos.coords.longitude}`;
+            this.hospitalForm.patchValue({ location: url });
+            this.gettingLocation = false;
+            this.toastCtrl.create({
+              message: 'ప్రస్తుత లొకేషన్ విజయవంతంగా తీసుకోబడింది',
+              duration: 2000
+            }).present();
+          });
+        },
+        () => {
+          this.zone.run(() => {
+            this.gettingLocation = false;
+            this.alertCtrl.create({
+              mode: 'ios',
+              title: 'లొకేషన్ పొందలేకపోయాము',
+              message: 'దయచేసి లొకేషన్ అనుమతిని ఆన్ చేయండి లేదా గూగుల్ మ్యాప్స్ లింక్‌ను మాన్యువల్‌గా నమోదు చేయండి.',
+              buttons: ['OK']
+            }).present();
+          });
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    } else {
+      this.alertCtrl.create({
+        mode: 'ios',
+        title: 'Location Unsupported',
+        message: 'ఈ పరికరంలో జియోలొకేషన్ సపోర్ట్ లేదు.',
+        buttons: ['OK']
+      }).present();
     }
   }
 
   submitHospital() {
     this.submitted = true;
-    this.syncSpecializationsControl();
-
     const raw = this.hospitalForm.value;
     const servicesArr: string[] = Array.isArray(raw.services_offered)
       ? raw.services_offered
       : this.selectedServices;
+    const specsArr: string[] = Array.isArray(raw.specializations)
+      ? raw.specializations
+      : this.selectedSpecializations;
 
-    if (this.hospitalForm.invalid || servicesArr.length === 0 || this.selectedSpecializations.length === 0) {
+    if (this.hospitalForm.invalid || servicesArr.length === 0 || specsArr.length === 0) {
       const missing: string[] = [];
       if (this.hospitalForm.get('owner_name').invalid) missing.push('Name of the Owner');
       if (this.hospitalForm.get('qualification').invalid) missing.push('Qualification');
-      if (this.hospitalForm.get('doctor_reg_number').invalid) missing.push("Doctor's Reg No");
+      if (this.hospitalForm.get('doctor_registered').invalid) missing.push('Doctor Registered');
       if (this.hospitalForm.get('denomination_id').invalid || (this.showOtherDenomination && this.hospitalForm.get('denomination_other').invalid)) missing.push('Denomination');
       if (this.hospitalForm.get('hospital_name').invalid) missing.push('Hospital Name');
-      if (this.hospitalForm.get('hospital_reg_number').invalid) missing.push('Hospital Reg No');
+      if (this.hospitalForm.get('hospital_registered').invalid) missing.push('Hospital Registered');
       if (servicesArr.length === 0) missing.push('Services Offered');
-      if (this.selectedSpecializations.length === 0) missing.push('Specializations');
+      if (specsArr.length === 0) missing.push('Specializations');
       if (this.hospitalForm.get('total_beds').invalid) missing.push('Total Beds Capacity');
-      if (this.hospitalForm.get('state_name').invalid) missing.push('State');
-      if (this.hospitalForm.get('district_name').invalid) missing.push('District');
+      if (this.hospitalForm.get('state_id').invalid) missing.push('State');
+      if (this.hospitalForm.get('district_id').invalid) missing.push('District');
+      if (this.hospitalForm.get('constituency_id').invalid) missing.push('Constituency');
+      if (this.hospitalForm.get('mandal_id').invalid) missing.push('Mandal');
+      if (this.hospitalForm.get('village_id').invalid) missing.push('Panchayat');
       if (this.hospitalForm.get('address').invalid) missing.push('Hospital Address');
 
       this.alertCtrl.create({
@@ -206,25 +302,37 @@ export class HospitalRegisterPage {
     }
 
     const matchedDenom = this.denominations.filter((d: any) => String(d.id) === String(raw.denomination_id))[0];
-    const matchedState = this.indianStates.filter(s => s.name === raw.state_name)[0];
-    const matchedDist = this.availableDistricts.filter(d => d.name === raw.district_name)[0];
+    const stateLabel = String(raw.state_id) === '2'
+      ? 'తెలంగాణ (Telangana - TG)'
+      : 'ఆంధ్రప్రదేశ్ (Andhra Pradesh - AP)';
+    const matchedDist = this.districts.filter((d: any) => String(d.id) === String(raw.district_id))[0];
+    const matchedConst = this.constituency.filter((c: any) => String(c.id) === String(raw.constituency_id))[0];
+    const matchedMandal = this.mandals.filter((m: any) => String(m.id) === String(raw.mandal_id))[0];
+    const matchedPanchayat = this.panchayati.filter((p: any) => String(p.id) === String(raw.village_id))[0];
 
     const payload = {
       owner_name: String(raw.owner_name || '').trim(),
       qualification: String(raw.qualification || '').trim(),
-      doctor_reg_number: String(raw.doctor_reg_number || '').trim(),
+      doctor_registered: raw.doctor_registered || 'YES',
       denomination_id: matchedDenom && !isNaN(Number(matchedDenom.id)) ? Number(matchedDenom.id) : null,
       denomination: matchedDenom ? matchedDenom.denomation_name : String(raw.denomination_other || 'Other').trim(),
       denomination_other: String(raw.denomination_other || '').trim(),
       hospital_name: String(raw.hospital_name || '').trim(),
-      hospital_reg_number: String(raw.hospital_reg_number || '').trim(),
+      hospital_registered: raw.hospital_registered || 'YES',
       services_offered: servicesArr.join(', '),
-      specializations: this.selectedSpecializations.join(', '),
+      specializations: specsArr.join(', '),
       total_beds: Number(raw.total_beds),
-      state_id: matchedState ? matchedState.id : null,
-      state_name: String(raw.state_name || '').trim(),
-      district_id: matchedDist && matchedDist.id ? matchedDist.id : null,
-      district_name: String(raw.district_name || '').trim(),
+      state_id: Number(raw.state_id),
+      state_name: stateLabel,
+      district_id: Number(raw.district_id),
+      district_name: matchedDist ? matchedDist.distrct_nm : '',
+      constituency_id: Number(raw.constituency_id),
+      constituency_name: matchedConst ? matchedConst.const_nm : '',
+      mandal_id: Number(raw.mandal_id),
+      mandal_name: matchedMandal ? matchedMandal.mndl_nm : '',
+      village_id: Number(raw.village_id),
+      panchayat_name: matchedPanchayat ? matchedPanchayat.pnchyt_nm : '',
+      location: String(raw.location || '').trim(),
       address: String(raw.address || '').trim()
     };
 
@@ -282,20 +390,26 @@ export class HospitalRegisterPage {
     this.selectedSpecializations = [];
     this.customSpecializationInput = '';
     this.showOtherDenomination = false;
-    this.availableDistricts = [];
+    this.constituency = [];
+    this.mandals = [];
+    this.panchayati = [];
     this.hospitalForm.reset({
       owner_name: '',
       qualification: '',
-      doctor_reg_number: '',
+      doctor_registered: 'YES',
       denomination_id: '',
       denomination_other: '',
       hospital_name: '',
-      hospital_reg_number: '',
+      hospital_registered: 'YES',
       services_offered: [],
-      specializations: '',
+      specializations: [],
       total_beds: '',
-      state_name: '',
-      district_name: '',
+      state_id: '1',
+      district_id: '',
+      constituency_id: '',
+      location: '',
+      mandal_id: '',
+      village_id: '',
       address: ''
     });
     const otherCtrl = this.hospitalForm.get('denomination_other');
@@ -303,5 +417,6 @@ export class HospitalRegisterPage {
       otherCtrl.clearValidators();
       otherCtrl.updateValueAndValidity();
     }
+    this.loadDistrictsForState('1');
   }
 }

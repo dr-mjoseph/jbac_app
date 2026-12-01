@@ -1,6 +1,6 @@
 webpackJsonp([8],{
 
-/***/ 436:
+/***/ 435:
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -8,7 +8,7 @@ Object.defineProperty(__webpack_exports__, "__esModule", { value: true });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "HospitalRegisterPageModule", function() { return HospitalRegisterPageModule; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_0__angular_core__ = __webpack_require__(0);
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_1_ionic_angular__ = __webpack_require__(24);
-/* harmony import */ var __WEBPACK_IMPORTED_MODULE_2__hospital_register__ = __webpack_require__(498);
+/* harmony import */ var __WEBPACK_IMPORTED_MODULE_2__hospital_register__ = __webpack_require__(497);
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -38,7 +38,7 @@ var HospitalRegisterPageModule = /** @class */ (function () {
 
 /***/ }),
 
-/***/ 466:
+/***/ 469:
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -63,29 +63,52 @@ var HOSPITAL_SERVICES_OPTIONS = [
     'Dialysis Unit',
     'Ambulance Service',
     'Blood Bank',
+    'Vaccination / Immunization',
+    'Telemedicine',
     'Outreach / Medical Camps',
     'Other'
 ];
 var HOSPITAL_SPECIALIZATION_OPTIONS = [
     'General Medicine',
     'Cardiology',
+    'Cardiothoracic Surgery',
     'Pediatrics',
-    'Orthopedics',
+    'Neonatology',
+    'Orthopedics & Joint Replacement',
+    'Spine Surgery',
     'Gynecology & Obstetrics',
-    'General Surgery',
+    'High-Risk Pregnancy & Infertility',
+    'General & Laparoscopic Surgery',
     'Neurology',
-    'ENT',
-    'Dermatology',
-    'Ophthalmology',
-    'Psychiatry & Counselling',
-    'Urology',
-    'Nephrology',
-    'Pulmonology',
-    'Oncology',
-    'Gastroenterology',
-    'Emergency Medicine',
-    'Family Medicine',
-    'Diabetology'
+    'Neurosurgery',
+    'ENT (Ear, Nose & Throat)',
+    'Dermatology & Cosmetology',
+    'Ophthalmology / Eye Care',
+    'Psychiatry & Behavioural Health',
+    'Urology & Andrology',
+    'Nephrology & Dialysis',
+    'Pulmonology & Chest Medicine',
+    'Oncology (Medical & Surgical)',
+    'Gastroenterology & Hepatology',
+    'Endocrinology & Diabetology',
+    'Rheumatology',
+    'Haematology',
+    'Plastic & Reconstructive Surgery',
+    'Vascular Surgery',
+    'Emergency & Trauma Care',
+    'Critical Care / ICU Medicine',
+    'Anesthesiology',
+    'Pain Management & Palliative Care',
+    'Geriatrics',
+    'Physical Medicine & Rehabilitation',
+    'Sports Medicine',
+    'Dental & Maxillofacial Surgery',
+    'Radiology & Interventional Imaging',
+    'Pathology & Laboratory Medicine',
+    'Infectious Diseases',
+    'Family & Community Medicine',
+    'Pediatric Surgery',
+    'Physiotherapy & Nutrition'
 ];
 var FALLBACK_HOSPITAL_DENOMINATIONS = [
     { id: 1, denomation_name: 'అసెంబ్లీ ఆఫ్ గాడ్-Assembly of God' },
@@ -510,7 +533,7 @@ var INDIAN_STATES_AND_DISTRICTS = [
 
 /***/ }),
 
-/***/ 498:
+/***/ 497:
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -519,7 +542,7 @@ var INDIAN_STATES_AND_DISTRICTS = [
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_1_ionic_angular__ = __webpack_require__(24);
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_2__angular_forms__ = __webpack_require__(21);
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_3__providers_service_service__ = __webpack_require__(128);
-/* harmony import */ var __WEBPACK_IMPORTED_MODULE_4__providers_service_hospital_master_data__ = __webpack_require__(466);
+/* harmony import */ var __WEBPACK_IMPORTED_MODULE_4__providers_service_hospital_master_data__ = __webpack_require__(469);
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -535,7 +558,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 
 
 var HospitalRegisterPage = /** @class */ (function () {
-    function HospitalRegisterPage(navCtrl, fb, alertCtrl, loadingCtrl, toastCtrl, service, cdRef) {
+    function HospitalRegisterPage(navCtrl, fb, alertCtrl, loadingCtrl, toastCtrl, service, cdRef, zone) {
         this.navCtrl = navCtrl;
         this.fb = fb;
         this.alertCtrl = alertCtrl;
@@ -543,7 +566,9 @@ var HospitalRegisterPage = /** @class */ (function () {
         this.toastCtrl = toastCtrl;
         this.service = service;
         this.cdRef = cdRef;
+        this.zone = zone;
         this.submitted = false;
+        this.gettingLocation = false;
         this.denominations = __WEBPACK_IMPORTED_MODULE_4__providers_service_hospital_master_data__["a" /* FALLBACK_HOSPITAL_DENOMINATIONS */].slice();
         this.showOtherDenomination = false;
         this.serviceOptions = __WEBPACK_IMPORTED_MODULE_4__providers_service_hospital_master_data__["b" /* HOSPITAL_SERVICES_OPTIONS */].slice();
@@ -551,26 +576,33 @@ var HospitalRegisterPage = /** @class */ (function () {
         this.specializationOptions = __WEBPACK_IMPORTED_MODULE_4__providers_service_hospital_master_data__["c" /* HOSPITAL_SPECIALIZATION_OPTIONS */].slice();
         this.selectedSpecializations = [];
         this.customSpecializationInput = '';
-        this.indianStates = __WEBPACK_IMPORTED_MODULE_4__providers_service_hospital_master_data__["d" /* INDIAN_STATES_AND_DISTRICTS */];
-        this.availableDistricts = [];
+        this.districts = [];
+        this.constituency = [];
+        this.mandals = [];
+        this.panchayati = [];
         this.hospitalForm = this.fb.group({
             owner_name: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required, __WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].minLength(2)]],
             qualification: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
-            doctor_reg_number: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
+            doctor_registered: ['YES', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
             denomination_id: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
             denomination_other: [''],
             hospital_name: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required, __WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].minLength(2)]],
-            hospital_reg_number: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
+            hospital_registered: ['YES', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
             services_offered: [[], [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
-            specializations: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
+            specializations: [[], [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
             total_beds: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required, __WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].pattern(/^[1-9][0-9]*$/)]],
-            state_name: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
-            district_name: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
+            state_id: ['1', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
+            district_id: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
+            constituency_id: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
+            location: [''],
+            mandal_id: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
+            village_id: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
             address: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required, __WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].minLength(5)]]
         });
     }
     HospitalRegisterPage.prototype.ionViewDidLoad = function () {
         this.loadDenominations();
+        this.loadDistrictsForState('1');
     };
     HospitalRegisterPage.prototype.gotohome = function () {
         this.navCtrl.setRoot('HomePage');
@@ -613,17 +645,8 @@ var HospitalRegisterPage = /** @class */ (function () {
         this.selectedServices = this.selectedServices.filter(function (item) { return item !== srv; });
         this.hospitalForm.patchValue({ services_offered: this.selectedServices });
     };
-    HospitalRegisterPage.prototype.isSpecializationSelected = function (spec) {
-        return this.selectedSpecializations.indexOf(spec) !== -1;
-    };
-    HospitalRegisterPage.prototype.toggleSpecialization = function (spec) {
-        if (this.isSpecializationSelected(spec)) {
-            this.selectedSpecializations = this.selectedSpecializations.filter(function (s) { return s !== spec; });
-        }
-        else {
-            this.selectedSpecializations = this.selectedSpecializations.concat([spec]);
-        }
-        this.syncSpecializationsControl();
+    HospitalRegisterPage.prototype.onSpecializationsChange = function (val) {
+        this.selectedSpecializations = Array.isArray(val) ? val.slice() : [];
     };
     HospitalRegisterPage.prototype.addCustomSpecialization = function () {
         var raw = (this.customSpecializationInput || '').trim();
@@ -632,8 +655,10 @@ var HospitalRegisterPage = /** @class */ (function () {
         var parts = raw.split(',').map(function (p) { return p.trim(); }).filter(Boolean);
         var _loop_1 = function (i) {
             var part = parts[i];
-            var exists = this_1.selectedSpecializations.some(function (s) { return s.toLowerCase() === part.toLowerCase(); });
-            if (!exists) {
+            if (!this_1.specializationOptions.some(function (s) { return s.toLowerCase() === part.toLowerCase(); })) {
+                this_1.specializationOptions = this_1.specializationOptions.concat([part]);
+            }
+            if (!this_1.selectedSpecializations.some(function (s) { return s.toLowerCase() === part.toLowerCase(); })) {
                 this_1.selectedSpecializations = this_1.selectedSpecializations.concat([part]);
             }
         };
@@ -642,70 +667,162 @@ var HospitalRegisterPage = /** @class */ (function () {
             _loop_1(i);
         }
         this.customSpecializationInput = '';
-        this.syncSpecializationsControl();
+        this.hospitalForm.patchValue({ specializations: this.selectedSpecializations });
     };
     HospitalRegisterPage.prototype.removeSpecialization = function (spec) {
         this.selectedSpecializations = this.selectedSpecializations.filter(function (s) { return s !== spec; });
-        this.syncSpecializationsControl();
+        this.hospitalForm.patchValue({ specializations: this.selectedSpecializations });
     };
-    HospitalRegisterPage.prototype.syncSpecializationsControl = function () {
-        var val = this.selectedSpecializations.join(', ');
-        this.hospitalForm.patchValue({ specializations: val });
-    };
-    HospitalRegisterPage.prototype.onStateChange = function (selectedStateName) {
+    HospitalRegisterPage.prototype.loadDistrictsForState = function (stateId) {
         var _this = this;
-        this.hospitalForm.patchValue({ district_name: '' });
-        this.availableDistricts = [];
-        if (!selectedStateName)
+        if (!stateId)
             return;
-        var matchedState = this.indianStates.filter(function (s) { return s.name === selectedStateName; })[0];
-        if (matchedState) {
-            this.availableDistricts = matchedState.districts.map(function (dName) { return ({ name: dName }); });
-            if (matchedState.id === 1 || matchedState.id === 2) {
-                this.service.getdistrict(matchedState.id).subscribe(function (res) {
-                    if (res && res.status === 200 && Array.isArray(res.data) && res.data.length > 0) {
-                        _this.availableDistricts = res.data.map(function (d) { return ({
-                            id: d.id,
-                            name: d.distrct_nm || d.district_name || d.name
-                        }); });
-                        _this.cdRef.detectChanges();
-                    }
-                }, function () { });
+        this.service.getdistrict(stateId).subscribe(function (res) {
+            if (res && res.status == 200 && Array.isArray(res.data)) {
+                _this.districts = res.data;
+                _this.cdRef.detectChanges();
             }
+        }, function () { });
+    };
+    HospitalRegisterPage.prototype.onStateChange = function (stateId) {
+        this.hospitalForm.patchValue({
+            district_id: '',
+            constituency_id: '',
+            mandal_id: '',
+            village_id: ''
+        });
+        this.districts = [];
+        this.constituency = [];
+        this.mandals = [];
+        this.panchayati = [];
+        if (stateId) {
+            this.loadDistrictsForState(stateId);
+        }
+    };
+    HospitalRegisterPage.prototype.getconstency = function (id) {
+        var _this = this;
+        this.hospitalForm.patchValue({
+            constituency_id: '',
+            mandal_id: '',
+            village_id: ''
+        });
+        this.constituency = [];
+        this.mandals = [];
+        this.panchayati = [];
+        if (!id)
+            return;
+        this.service.getconsistencys(id).subscribe(function (res) {
+            if (res && res.data) {
+                _this.constituency = res.data.filter(function (data) { return data.dstrct_id == id; });
+                _this.cdRef.detectChanges();
+            }
+        }, function () { });
+    };
+    HospitalRegisterPage.prototype.getmandals = function (id) {
+        var _this = this;
+        this.hospitalForm.patchValue({
+            mandal_id: '',
+            village_id: ''
+        });
+        this.mandals = [];
+        this.panchayati = [];
+        if (!id)
+            return;
+        this.service.getmandals(id).subscribe(function (res) {
+            if (res && res.status == 200 && res.data) {
+                _this.mandals = res.data.filter(function (data) { return data.const_id == id; });
+                _this.cdRef.detectChanges();
+            }
+        }, function () { });
+    };
+    HospitalRegisterPage.prototype.gepanchayati = function (id) {
+        var _this = this;
+        this.hospitalForm.patchValue({ village_id: '' });
+        this.panchayati = [];
+        if (!id)
+            return;
+        this.service.gepanchayatis(id).subscribe(function (res) {
+            if (res && res.status == 200 && res.data) {
+                _this.panchayati = res.data.filter(function (data) { return data.mndl_id == id; });
+                _this.cdRef.detectChanges();
+            }
+        }, function () { });
+    };
+    HospitalRegisterPage.prototype.getCurrentLocation = function () {
+        var _this = this;
+        if (navigator && navigator.geolocation) {
+            this.gettingLocation = true;
+            navigator.geolocation.getCurrentPosition(function (pos) {
+                _this.zone.run(function () {
+                    var url = "https://www.google.com/maps?q=" + pos.coords.latitude + "," + pos.coords.longitude;
+                    _this.hospitalForm.patchValue({ location: url });
+                    _this.gettingLocation = false;
+                    _this.toastCtrl.create({
+                        message: 'ప్రస్తుత లొకేషన్ విజయవంతంగా తీసుకోబడింది',
+                        duration: 2000
+                    }).present();
+                });
+            }, function () {
+                _this.zone.run(function () {
+                    _this.gettingLocation = false;
+                    _this.alertCtrl.create({
+                        mode: 'ios',
+                        title: 'లొకేషన్ పొందలేకపోయాము',
+                        message: 'దయచేసి లొకేషన్ అనుమతిని ఆన్ చేయండి లేదా గూగుల్ మ్యాప్స్ లింక్‌ను మాన్యువల్‌గా నమోదు చేయండి.',
+                        buttons: ['OK']
+                    }).present();
+                });
+            }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
+        }
+        else {
+            this.alertCtrl.create({
+                mode: 'ios',
+                title: 'Location Unsupported',
+                message: 'ఈ పరికరంలో జియోలొకేషన్ సపోర్ట్ లేదు.',
+                buttons: ['OK']
+            }).present();
         }
     };
     HospitalRegisterPage.prototype.submitHospital = function () {
         var _this = this;
         this.submitted = true;
-        this.syncSpecializationsControl();
         var raw = this.hospitalForm.value;
         var servicesArr = Array.isArray(raw.services_offered)
             ? raw.services_offered
             : this.selectedServices;
-        if (this.hospitalForm.invalid || servicesArr.length === 0 || this.selectedSpecializations.length === 0) {
+        var specsArr = Array.isArray(raw.specializations)
+            ? raw.specializations
+            : this.selectedSpecializations;
+        if (this.hospitalForm.invalid || servicesArr.length === 0 || specsArr.length === 0) {
             var missing = [];
             if (this.hospitalForm.get('owner_name').invalid)
                 missing.push('Name of the Owner');
             if (this.hospitalForm.get('qualification').invalid)
                 missing.push('Qualification');
-            if (this.hospitalForm.get('doctor_reg_number').invalid)
-                missing.push("Doctor's Reg No");
+            if (this.hospitalForm.get('doctor_registered').invalid)
+                missing.push('Doctor Registered');
             if (this.hospitalForm.get('denomination_id').invalid || (this.showOtherDenomination && this.hospitalForm.get('denomination_other').invalid))
                 missing.push('Denomination');
             if (this.hospitalForm.get('hospital_name').invalid)
                 missing.push('Hospital Name');
-            if (this.hospitalForm.get('hospital_reg_number').invalid)
-                missing.push('Hospital Reg No');
+            if (this.hospitalForm.get('hospital_registered').invalid)
+                missing.push('Hospital Registered');
             if (servicesArr.length === 0)
                 missing.push('Services Offered');
-            if (this.selectedSpecializations.length === 0)
+            if (specsArr.length === 0)
                 missing.push('Specializations');
             if (this.hospitalForm.get('total_beds').invalid)
                 missing.push('Total Beds Capacity');
-            if (this.hospitalForm.get('state_name').invalid)
+            if (this.hospitalForm.get('state_id').invalid)
                 missing.push('State');
-            if (this.hospitalForm.get('district_name').invalid)
+            if (this.hospitalForm.get('district_id').invalid)
                 missing.push('District');
+            if (this.hospitalForm.get('constituency_id').invalid)
+                missing.push('Constituency');
+            if (this.hospitalForm.get('mandal_id').invalid)
+                missing.push('Mandal');
+            if (this.hospitalForm.get('village_id').invalid)
+                missing.push('Panchayat');
             if (this.hospitalForm.get('address').invalid)
                 missing.push('Hospital Address');
             this.alertCtrl.create({
@@ -717,24 +834,36 @@ var HospitalRegisterPage = /** @class */ (function () {
             return;
         }
         var matchedDenom = this.denominations.filter(function (d) { return String(d.id) === String(raw.denomination_id); })[0];
-        var matchedState = this.indianStates.filter(function (s) { return s.name === raw.state_name; })[0];
-        var matchedDist = this.availableDistricts.filter(function (d) { return d.name === raw.district_name; })[0];
+        var stateLabel = String(raw.state_id) === '2'
+            ? 'తెలంగాణ (Telangana - TG)'
+            : 'ఆంధ్రప్రదేశ్ (Andhra Pradesh - AP)';
+        var matchedDist = this.districts.filter(function (d) { return String(d.id) === String(raw.district_id); })[0];
+        var matchedConst = this.constituency.filter(function (c) { return String(c.id) === String(raw.constituency_id); })[0];
+        var matchedMandal = this.mandals.filter(function (m) { return String(m.id) === String(raw.mandal_id); })[0];
+        var matchedPanchayat = this.panchayati.filter(function (p) { return String(p.id) === String(raw.village_id); })[0];
         var payload = {
             owner_name: String(raw.owner_name || '').trim(),
             qualification: String(raw.qualification || '').trim(),
-            doctor_reg_number: String(raw.doctor_reg_number || '').trim(),
+            doctor_registered: raw.doctor_registered || 'YES',
             denomination_id: matchedDenom && !isNaN(Number(matchedDenom.id)) ? Number(matchedDenom.id) : null,
             denomination: matchedDenom ? matchedDenom.denomation_name : String(raw.denomination_other || 'Other').trim(),
             denomination_other: String(raw.denomination_other || '').trim(),
             hospital_name: String(raw.hospital_name || '').trim(),
-            hospital_reg_number: String(raw.hospital_reg_number || '').trim(),
+            hospital_registered: raw.hospital_registered || 'YES',
             services_offered: servicesArr.join(', '),
-            specializations: this.selectedSpecializations.join(', '),
+            specializations: specsArr.join(', '),
             total_beds: Number(raw.total_beds),
-            state_id: matchedState ? matchedState.id : null,
-            state_name: String(raw.state_name || '').trim(),
-            district_id: matchedDist && matchedDist.id ? matchedDist.id : null,
-            district_name: String(raw.district_name || '').trim(),
+            state_id: Number(raw.state_id),
+            state_name: stateLabel,
+            district_id: Number(raw.district_id),
+            district_name: matchedDist ? matchedDist.distrct_nm : '',
+            constituency_id: Number(raw.constituency_id),
+            constituency_name: matchedConst ? matchedConst.const_nm : '',
+            mandal_id: Number(raw.mandal_id),
+            mandal_name: matchedMandal ? matchedMandal.mndl_nm : '',
+            village_id: Number(raw.village_id),
+            panchayat_name: matchedPanchayat ? matchedPanchayat.pnchyt_nm : '',
+            location: String(raw.location || '').trim(),
             address: String(raw.address || '').trim()
         };
         var loader = this.loadingCtrl.create({ content: 'నమోదు జరుగుతోంది... దయచేసి వేచి ఉండండి...' });
@@ -787,20 +916,26 @@ var HospitalRegisterPage = /** @class */ (function () {
         this.selectedSpecializations = [];
         this.customSpecializationInput = '';
         this.showOtherDenomination = false;
-        this.availableDistricts = [];
+        this.constituency = [];
+        this.mandals = [];
+        this.panchayati = [];
         this.hospitalForm.reset({
             owner_name: '',
             qualification: '',
-            doctor_reg_number: '',
+            doctor_registered: 'YES',
             denomination_id: '',
             denomination_other: '',
             hospital_name: '',
-            hospital_reg_number: '',
+            hospital_registered: 'YES',
             services_offered: [],
-            specializations: '',
+            specializations: [],
             total_beds: '',
-            state_name: '',
-            district_name: '',
+            state_id: '1',
+            district_id: '',
+            constituency_id: '',
+            location: '',
+            mandal_id: '',
+            village_id: '',
             address: ''
         });
         var otherCtrl = this.hospitalForm.get('denomination_other');
@@ -808,10 +943,11 @@ var HospitalRegisterPage = /** @class */ (function () {
             otherCtrl.clearValidators();
             otherCtrl.updateValueAndValidity();
         }
+        this.loadDistrictsForState('1');
     };
     HospitalRegisterPage = __decorate([
         Object(__WEBPACK_IMPORTED_MODULE_0__angular_core__["m" /* Component */])({
-            selector: 'page-hospital-register',template:/*ion-inline-start:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\hospital-register\hospital-register.html"*/'<ion-header>\n  <ion-navbar color="primary">\n    <ion-title style="text-align: center; font-size: 15px;">\n      <b>క్రిస్టియన్ ఆసుపత్రి నమోదు</b>\n    </ion-title>\n    <ion-buttons end>\n      <button ion-button icon-only (click)="gotohome()">\n        <ion-icon name="home"></ion-icon>\n      </button>\n    </ion-buttons>\n  </ion-navbar>\n</ion-header>\n\n<ion-content class="pagecss">\n  <div class="form-card">\n    <div class="header-box">\n      <div style="font-size: 30px; margin-bottom: 4px;">🏥</div>\n      <h3 style="margin: 0; font-size: 16px; font-weight: bold;">క్రిస్టియన్ ఆసుపత్రి రిజిస్ట్రేషన్</h3>\n      <p style="margin: 4px 0 0 0; font-size: 11.5px; opacity: 0.92;">\n        Christian Hospital Registration — Owner, Medical Services &amp; Location Details\n      </p>\n    </div>\n\n    <form [formGroup]="hospitalForm" (ngSubmit)="submitHospital()">\n\n      <div class="section-heading">1. యజమాని &amp; వైద్యుని వివరాలు (Owner &amp; Doctor Details)</div>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>యజమాని పేరు (Name of the Owner) <span class="req">*</span></ion-label>\n        <ion-input type="text" formControlName="owner_name" placeholder="e.g. Dr. Samuel Paul"></ion-input>\n      </ion-item>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>విద్యార్హత (Qualification) <span class="req">*</span></ion-label>\n        <ion-input type="text" formControlName="qualification" placeholder="e.g. MBBS, MD, MS"></ion-input>\n      </ion-item>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>డాక్టర్ రిజిస్ట్రేషన్ నంబర్ (Doctor\'s Reg No) <span class="req">*</span></ion-label>\n        <ion-input type="text" formControlName="doctor_reg_number" placeholder="e.g. APMC/FMR/2018/10452"></ion-input>\n      </ion-item>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>డాక్టర్ డినామినేషన్ (Christian Denomination) <span class="req">*</span></ion-label>\n        <ion-select formControlName="denomination_id" (ionChange)="onDenominationChange($event)"\n                    okText="ఎంచుకోండి" cancelText="రద్దు" placeholder="డినామినేషన్ ఎంచుకోండి">\n          <ion-option *ngFor="let item of denominations" [value]="item.id">{{ item.denomation_name }}</ion-option>\n        </ion-select>\n      </ion-item>\n\n      <ion-item class="custom-item" *ngIf="showOtherDenomination">\n        <ion-label stacked>ఇతర డినామినేషన్ పేరు (Specify Denomination) <span class="req">*</span></ion-label>\n        <ion-input type="text" formControlName="denomination_other" placeholder="Enter your denomination name"></ion-input>\n      </ion-item>\n\n      <div class="section-heading">2. ఆసుపత్రి వివరాలు &amp; సేవలు (Hospital Profile &amp; Services)</div>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>ఆసుపత్రి పేరు (Hospital Name) <span class="req">*</span></ion-label>\n        <ion-input type="text" formControlName="hospital_name" placeholder="e.g. Bethesda Mission Hospital"></ion-input>\n      </ion-item>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>ఆసుపత్రి రిజిస్ట్రేషన్ నంబర్ (Hospital Reg No) <span class="req">*</span></ion-label>\n        <ion-input type="text" formControlName="hospital_reg_number" placeholder="e.g. CEA-AP-2021-5521"></ion-input>\n      </ion-item>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>అందించే వైద్య సేవలు (Services Offered - Multi-select) <span class="req">*</span></ion-label>\n        <ion-select formControlName="services_offered" multiple="true"\n                    (ionChange)="onServicesChange($event)"\n                    okText="ఎంచుకోండి" cancelText="రద్దు" placeholder="OPD, IPD, ICU, Emergency...">\n          <ion-option *ngFor="let srv of serviceOptions" [value]="srv">{{ srv }}</ion-option>\n        </ion-select>\n      </ion-item>\n\n      <div class="chip-wrap" *ngIf="selectedServices.length > 0">\n        <span class="chip-pill chip-blue" *ngFor="let srv of selectedServices" tappable (click)="removeService(srv)">\n          {{ srv }} ×\n        </span>\n      </div>\n\n      <!-- Specializations Multi-Select Tags & Custom Entry -->\n      <div class="spec-box">\n        <div class="spec-title">\n          స్పెషలైజేషన్స్ (Specializations) <span class="req">*</span>\n        </div>\n        <div class="spec-hint">ట్యాగ్‌లపై నొక్కి ఎంచుకోండి లేదా కొత్తది జత చేయండి:</div>\n        <div class="chip-wrap">\n          <button type="button" *ngFor="let spec of specializationOptions"\n                  class="spec-btn"\n                  [class.spec-btn-active]="isSpecializationSelected(spec)"\n                  (click)="toggleSpecialization(spec)">\n            {{ isSpecializationSelected(spec) ? \'✓ \' : \'+ \' }}{{ spec }}\n          </button>\n        </div>\n        <div class="custom-spec-row">\n          <input type="text" [(ngModel)]="customSpecializationInput" [ngModelOptions]="{standalone: true}"\n                 class="custom-spec-input" placeholder="Other specialization (e.g. Neonatology)">\n          <button type="button" class="custom-spec-add-btn" (click)="addCustomSpecialization()">+ Add</button>\n        </div>\n        <div class="chip-wrap" *ngIf="selectedSpecializations.length > 0">\n          <span class="chip-pill chip-green" *ngFor="let spec of selectedSpecializations" tappable (click)="removeSpecialization(spec)">\n            {{ spec }} ×\n          </span>\n        </div>\n      </div>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>మొత్తం పడకల సామర్థ్యం (Total Beds Capacity) <span class="req">*</span></ion-label>\n        <ion-input type="number" inputmode="numeric" min="1" formControlName="total_beds" placeholder="e.g. 50"></ion-input>\n      </ion-item>\n\n      <div class="section-heading">3. ప్రాంతం &amp; పూర్తి చిరునామా (Location &amp; Address)</div>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>రాష్ట్రం (State) <span class="req">*</span></ion-label>\n        <ion-select formControlName="state_name" (ionChange)="onStateChange($event)"\n                    okText="ఎంచుకోండి" cancelText="రద్దు" placeholder="రాష్ట్రాన్ని ఎంచుకోండి (Select State)">\n          <ion-option *ngFor="let st of indianStates" [value]="st.name">{{ st.name }}</ion-option>\n        </ion-select>\n      </ion-item>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>జిల్లా (District) <span class="req">*</span></ion-label>\n        <ion-select formControlName="district_name"\n                    [disabled]="availableDistricts.length === 0"\n                    okText="ఎంచుకోండి" cancelText="రద్దు"\n                    [placeholder]="availableDistricts.length > 0 ? \'జిల్లాను ఎంచుకోండి (Select District)\' : \'ముందుగా రాష్ట్రాన్ని ఎంచుకోండి\'">\n          <ion-option *ngFor="let d of availableDistricts" [value]="d.name">{{ d.name }}</ion-option>\n        </ion-select>\n      </ion-item>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>పూర్తి చిరునామా (Hospital Address) <span class="req">*</span></ion-label>\n        <ion-textarea rows="3" formControlName="address" placeholder="Door No, Street, Town / City, Pincode"></ion-textarea>\n      </ion-item>\n\n      <div class="action-bar">\n        <button ion-button block type="submit" class="submit-btn">\n          ఆసుపత్రిని నమోదు చేయండి (Submit Registration)\n        </button>\n        <button ion-button block outline type="button" class="reset-btn" (click)="resetFormCompletely()">\n          రీసెట్ (Reset Form)\n        </button>\n      </div>\n    </form>\n  </div>\n</ion-content>\n'/*ion-inline-end:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\hospital-register\hospital-register.html"*/,
+            selector: 'page-hospital-register',template:/*ion-inline-start:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\hospital-register\hospital-register.html"*/'<ion-header>\n  <ion-navbar color="primary">\n    <ion-title style="text-align: center; font-size: 15px;">\n      <b>క్రిస్టియన్ ఆసుపత్రి నమోదు</b>\n    </ion-title>\n    <ion-buttons end>\n      <button ion-button icon-only (click)="gotohome()">\n        <ion-icon name="home"></ion-icon>\n      </button>\n    </ion-buttons>\n  </ion-navbar>\n</ion-header>\n\n<ion-content class="pagecss">\n  <div class="form-card">\n    <div class="header-box">\n      <div style="font-size: 30px; margin-bottom: 4px;">🏥</div>\n      <h3 style="margin: 0; font-size: 16px; font-weight: bold;">క్రిస్టియన్ ఆసుపత్రి రిజిస్ట్రేషన్</h3>\n      <p style="margin: 4px 0 0 0; font-size: 11.5px; opacity: 0.92;">\n        Christian Hospital Registration — Owner, Medical Services &amp; Location Details\n      </p>\n    </div>\n\n    <form [formGroup]="hospitalForm" (ngSubmit)="submitHospital()">\n\n      <div class="section-heading">1. యజమాని &amp; వైద్యుని వివరాలు (Owner &amp; Doctor Details)</div>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>యజమాని పేరు (Name of the Owner) <span class="req">*</span></ion-label>\n        <ion-input type="text" formControlName="owner_name" placeholder="e.g. Dr. Samuel Paul"></ion-input>\n      </ion-item>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>విద్యార్హత (Qualification) <span class="req">*</span></ion-label>\n        <ion-input type="text" formControlName="qualification" placeholder="e.g. MBBS, MD, MS"></ion-input>\n      </ion-item>\n\n      <!-- Doctor Registered: YES / NO -->\n      <div class="yesno-card">\n        <div class="spec-title">డాక్టర్ నమోదయ్యారా? (Doctor Registered) <span class="req">*</span></div>\n        <ion-row radio-group formControlName="doctor_registered">\n          <ion-col col-6>\n            <ion-item no-lines class="radio-item">\n              <ion-label>YES (అవును)</ion-label>\n              <ion-radio value="YES"></ion-radio>\n            </ion-item>\n          </ion-col>\n          <ion-col col-6>\n            <ion-item no-lines class="radio-item">\n              <ion-label>NO (కాదు)</ion-label>\n              <ion-radio value="NO"></ion-radio>\n            </ion-item>\n          </ion-col>\n        </ion-row>\n      </div>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>డాక్టర్ డినామినేషన్ (Christian Denomination) <span class="req">*</span></ion-label>\n        <ion-select formControlName="denomination_id" (ionChange)="onDenominationChange($event)"\n                    okText="ఎంచుకోండి" cancelText="రద్దు" placeholder="డినామినేషన్ ఎంచుకోండి">\n          <ion-option *ngFor="let item of denominations" [value]="item.id">{{ item.denomation_name }}</ion-option>\n        </ion-select>\n      </ion-item>\n\n      <ion-item class="custom-item" *ngIf="showOtherDenomination">\n        <ion-label stacked>ఇతర డినామినేషన్ పేరు (Specify Denomination) <span class="req">*</span></ion-label>\n        <ion-input type="text" formControlName="denomination_other" placeholder="Enter your denomination name"></ion-input>\n      </ion-item>\n\n      <div class="section-heading">2. ఆసుపత్రి వివరాలు &amp; సేవలు (Hospital Profile &amp; Services)</div>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>ఆసుపత్రి పేరు (Hospital Name) <span class="req">*</span></ion-label>\n        <ion-input type="text" formControlName="hospital_name" placeholder="e.g. Bethesda Mission Hospital"></ion-input>\n      </ion-item>\n\n      <!-- Hospital Registered: YES / NO -->\n      <div class="yesno-card">\n        <div class="spec-title">ఆసుపత్రి నమోదైందా? (Hospital Registered) <span class="req">*</span></div>\n        <ion-row radio-group formControlName="hospital_registered">\n          <ion-col col-6>\n            <ion-item no-lines class="radio-item">\n              <ion-label>YES (అవును)</ion-label>\n              <ion-radio value="YES"></ion-radio>\n            </ion-item>\n          </ion-col>\n          <ion-col col-6>\n            <ion-item no-lines class="radio-item">\n              <ion-label>NO (కాదు)</ion-label>\n              <ion-radio value="NO"></ion-radio>\n            </ion-item>\n          </ion-col>\n        </ion-row>\n      </div>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>అందించే వైద్య సేవలు (Services Offered - Multi-select) <span class="req">*</span></ion-label>\n        <ion-select formControlName="services_offered" multiple="true"\n                    (ionChange)="onServicesChange($event)"\n                    okText="ఎంచుకోండి" cancelText="రద్దు" placeholder="OPD, IPD, ICU, Emergency...">\n          <ion-option *ngFor="let srv of serviceOptions" [value]="srv">{{ srv }}</ion-option>\n        </ion-select>\n      </ion-item>\n\n      <div class="chip-wrap" *ngIf="selectedServices.length > 0">\n        <span class="chip-pill chip-blue" *ngFor="let srv of selectedServices" tappable (click)="removeService(srv)">\n          {{ srv }} ×\n        </span>\n      </div>\n\n      <!-- Specializations Multi-Select Dropdown + Custom Tag -->\n      <ion-item class="custom-item">\n        <ion-label stacked>స్పెషలైజేషన్స్ (Specializations - Multi-select) <span class="req">*</span></ion-label>\n        <ion-select formControlName="specializations" multiple="true"\n                    (ionChange)="onSpecializationsChange($event)"\n                    okText="ఎంచుకోండి" cancelText="రద్దు" placeholder="Cardiology, Pediatrics, Orthopedics...">\n          <ion-option *ngFor="let spec of specializationOptions" [value]="spec">{{ spec }}</ion-option>\n        </ion-select>\n      </ion-item>\n\n      <div class="spec-box">\n        <div class="spec-hint">జాబితాలో లేని ప్రత్యేకతను జత చేయండి (Add custom specialization if needed):</div>\n        <div class="custom-spec-row">\n          <input type="text" [(ngModel)]="customSpecializationInput" [ngModelOptions]="{standalone: true}"\n                 class="custom-spec-input" placeholder="Other specialization (e.g. Neonatology)">\n          <button type="button" class="custom-spec-add-btn" (click)="addCustomSpecialization()">+ Add</button>\n        </div>\n        <div class="chip-wrap" *ngIf="selectedSpecializations.length > 0">\n          <span class="chip-pill chip-green" *ngFor="let spec of selectedSpecializations" tappable (click)="removeSpecialization(spec)">\n            {{ spec }} ×\n          </span>\n        </div>\n      </div>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>మొత్తం పడకల సామర్థ్యం (Total Beds Capacity) <span class="req">*</span></ion-label>\n        <ion-input type="number" inputmode="numeric" min="1" formControlName="total_beds" placeholder="e.g. 50"></ion-input>\n      </ion-item>\n\n      <!-- 3. Address Section matching addinstitute screenshot -->\n      <div class="section-heading">Address</div>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>రాష్ట్రం / State <span class="req">*</span></ion-label>\n        <ion-select formControlName="state_id" (ionChange)="onStateChange($event)" okText="ఎంచుకోండి" cancelText="రద్దు">\n          <ion-option value="1">ఆంధ్రప్రదేశ్ (Andhra Pradesh - AP)</ion-option>\n          <ion-option value="2">తెలంగాణ (Telangana - TG)</ion-option>\n        </ion-select>\n      </ion-item>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>Select Districts <span class="req">*</span></ion-label>\n        <ion-select formControlName="district_id" [disabled]="!hospitalForm.value.state_id"\n                    (ionChange)="getconstency($event)" okText="ఎంచుకోండి" cancelText="రద్దు"\n                    placeholder="ఇక్కడ క్లిక్ చేసి ఎంచుకోండి">\n          <ion-option *ngFor="let item of districts" [value]="item.id">{{ item.distrct_nm }}</ion-option>\n        </ion-select>\n      </ion-item>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>నియోజకవర్గం ఎంచుకోండి <span class="req">*</span></ion-label>\n        <ion-select formControlName="constituency_id" [disabled]="!hospitalForm.value.district_id"\n                    (ionChange)="getmandals($event)" okText="ఎంచుకోండి" cancelText="రద్దు"\n                    placeholder="ఇక్కడ క్లిక్ చేసి ఎంచుకోండి">\n          <ion-option *ngFor="let item of constituency" [value]="item.id">{{ item.const_nm }}</ion-option>\n        </ion-select>\n      </ion-item>\n\n      <div class="location-box">\n        <ion-item class="custom-item" style="margin-bottom: 6px;">\n          <ion-label stacked>గూగుల్ లొకేషన్ లింక్ (Google Location Link)</ion-label>\n          <ion-input formControlName="location" type="text" placeholder="గూగుల్ మ్యాప్స్ లొకేషన్ లింక్ పేస్ట్ చేయండి లేదా బటన్ క్లిక్ చేయండి"></ion-input>\n        </ion-item>\n        <button ion-button block type="button" class="loc-btn" (click)="getCurrentLocation()" [disabled]="gettingLocation">\n          {{ gettingLocation ? \'తీసుకుంటున్నాము...\' : \'📍 ప్రస్తుత లొకేషన్ (Current Location)\' }}\n        </button>\n        <div class="spec-hint" style="margin-top: 4px; margin-bottom: 0;">\n          మీ కరెంట్ లొకేషన్‌ను ఆటోమేటిక్‌గా పొందడానికి \'ప్రస్తుత లొకేషన్\' బటన్ క్లిక్ చేయండి\n        </div>\n      </div>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>Select Mandal <span class="req">*</span></ion-label>\n        <ion-select formControlName="mandal_id" [disabled]="!hospitalForm.value.constituency_id"\n                    (ionChange)="gepanchayati($event)" okText="ఎంచుకోండి" cancelText="రద్దు"\n                    placeholder="ఇక్కడ క్లిక్ చేసి ఎంచుకోండి">\n          <ion-option *ngFor="let item of mandals" [value]="item.id">{{ item.mndl_nm }}</ion-option>\n        </ion-select>\n      </ion-item>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>పంచాయతీ ఎంచుకోండి <span class="req">*</span></ion-label>\n        <ion-select formControlName="village_id" [disabled]="!hospitalForm.value.mandal_id"\n                    okText="ఎంచుకోండి" cancelText="రద్దు"\n                    placeholder="ఇక్కడ క్లిక్ చేసి ఎంచుకోండి">\n          <ion-option *ngFor="let item of panchayati" [value]="item.id">{{ item.pnchyt_nm }}</ion-option>\n        </ion-select>\n      </ion-item>\n\n      <ion-item class="custom-item">\n        <ion-label stacked>పూర్తి చిరునామా (Hospital Address) <span class="req">*</span></ion-label>\n        <ion-textarea rows="3" formControlName="address" placeholder="Door No, Street, Town / City, Pincode"></ion-textarea>\n      </ion-item>\n\n      <div class="action-bar">\n        <button ion-button block type="submit" class="submit-btn">\n          ఆసుపత్రిని నమోదు చేయండి (Submit Registration)\n        </button>\n        <button ion-button block outline type="button" class="reset-btn" (click)="resetFormCompletely()">\n          రీసెట్ (Reset Form)\n        </button>\n      </div>\n    </form>\n  </div>\n</ion-content>\n'/*ion-inline-end:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\hospital-register\hospital-register.html"*/,
         }),
         __metadata("design:paramtypes", [__WEBPACK_IMPORTED_MODULE_1_ionic_angular__["s" /* NavController */],
             __WEBPACK_IMPORTED_MODULE_2__angular_forms__["a" /* FormBuilder */],
@@ -819,7 +955,8 @@ var HospitalRegisterPage = /** @class */ (function () {
             __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["o" /* LoadingController */],
             __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["w" /* ToastController */],
             __WEBPACK_IMPORTED_MODULE_3__providers_service_service__["a" /* ServiceProvider */],
-            __WEBPACK_IMPORTED_MODULE_0__angular_core__["j" /* ChangeDetectorRef */]])
+            __WEBPACK_IMPORTED_MODULE_0__angular_core__["j" /* ChangeDetectorRef */],
+            __WEBPACK_IMPORTED_MODULE_0__angular_core__["M" /* NgZone */]])
     ], HospitalRegisterPage);
     return HospitalRegisterPage;
 }());
