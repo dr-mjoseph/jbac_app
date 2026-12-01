@@ -36,6 +36,9 @@ This repository contains the native hybrid Android mobile application for the **
 
 ## 🌟 Recent Updates (Release 0.0.55)
 
+- **Christian Hospitals Registration & Directory (`HospitalRegisterPage`, `HospitalsPage`)**:
+  - Added **Christian Hospital Registration** (`HospitalRegisterPage`) under Side Drawer, Home Dashboard, and `FormsPage` (`రిజిస్ట్రేషన్`) with all 12 validated fields: Owner Name, Qualification, Doctor's Reg No, Christian Denomination (+ Other), Hospital Name, Hospital Reg No, multi-select Services Offered, tag + custom Specializations, numeric Total Beds Capacity, Indian State (AP, TG & all States/UTs), dependent District, and Full Address with safe-area padding & post-submit reset.
+  - Added **Christian Hospitals Directory** (`HospitalsPage`) under Side Drawer, Home Dashboard, and `Forms2Page` (`సర్వీసస్`) with stacked mobile cards and filters for State, dependent District, Services, and Search (Hospital, Owner, Specialization).
 - **Version Code Bump (`0.0.55` / `versionCode: 55`, API Level 36)**:
   - Incremented unused release version to `0.0.55` (`versionCode 55`, `targetSdkVersion 36`) via `build_and_sign_release_v55.ps1` (`jbacApp-0.0.55.apk`, `jbacApp-0.0.55.aab`, `appreleasesigned.aab`) for Google Play Console upload after `versionCode 54` was already consumed.
 - **Teacher Registration Leadership Fields (`TeacherPage`)**:

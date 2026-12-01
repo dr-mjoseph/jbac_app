@@ -37,6 +37,8 @@ export class Forms2Page {
       this.navCtrl.push('SearchorganisationPage');
     } else if (id == 8) {
       this.navCtrl.push('FamilyCouncellingPage');
+    } else if (id == 9) {
+      this.navCtrl.push('HospitalsPage');
     }
   }
 }

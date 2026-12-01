@@ -1,14 +1,14 @@
 webpackJsonp([11],{
 
-/***/ 454:
+/***/ 461:
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 Object.defineProperty(__webpack_exports__, "__esModule", { value: true });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "TechsolPageModule", function() { return TechsolPageModule; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "WhatsappPageModule", function() { return WhatsappPageModule; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_0__angular_core__ = __webpack_require__(0);
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_1_ionic_angular__ = __webpack_require__(24);
-/* harmony import */ var __WEBPACK_IMPORTED_MODULE_2__techsol__ = __webpack_require__(511);
+/* harmony import */ var __WEBPACK_IMPORTED_MODULE_2__whatsapp__ = __webpack_require__(523);
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -18,31 +18,31 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 
 
 
-var TechsolPageModule = /** @class */ (function () {
-    function TechsolPageModule() {
+var WhatsappPageModule = /** @class */ (function () {
+    function WhatsappPageModule() {
     }
-    TechsolPageModule = __decorate([
+    WhatsappPageModule = __decorate([
         Object(__WEBPACK_IMPORTED_MODULE_0__angular_core__["I" /* NgModule */])({
             declarations: [
-                __WEBPACK_IMPORTED_MODULE_2__techsol__["a" /* TechsolPage */],
+                __WEBPACK_IMPORTED_MODULE_2__whatsapp__["a" /* WhatsappPage */],
             ],
             imports: [
-                __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["n" /* IonicPageModule */].forChild(__WEBPACK_IMPORTED_MODULE_2__techsol__["a" /* TechsolPage */]),
+                __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["n" /* IonicPageModule */].forChild(__WEBPACK_IMPORTED_MODULE_2__whatsapp__["a" /* WhatsappPage */]),
             ],
         })
-    ], TechsolPageModule);
-    return TechsolPageModule;
+    ], WhatsappPageModule);
+    return WhatsappPageModule;
 }());
 
-//# sourceMappingURL=techsol.module.js.map
+//# sourceMappingURL=whatsapp.module.js.map
 
 /***/ }),
 
-/***/ 511:
+/***/ 523:
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "a", function() { return TechsolPage; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "a", function() { return WhatsappPage; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_0__angular_core__ = __webpack_require__(0);
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_1_ionic_angular__ = __webpack_require__(24);
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
@@ -58,32 +58,32 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 
 // import { HomePage } from '../home/home';
 /**
- * Generated class for the TechsolPage page.
+ * Generated class for the WhatsappPage page.
  *
  * See https://ionicframework.com/docs/components/#navigation for more info on
  * Ionic pages and navigation.
  */
-var TechsolPage = /** @class */ (function () {
-    function TechsolPage(navCtrl, navParams) {
+var WhatsappPage = /** @class */ (function () {
+    function WhatsappPage(navCtrl, navParams) {
         this.navCtrl = navCtrl;
         this.navParams = navParams;
     }
-    TechsolPage.prototype.ionViewDidLoad = function () {
-        console.log('ionViewDidLoad TechsolPage');
-    };
-    TechsolPage.prototype.gotohome = function () {
+    WhatsappPage.prototype.gotohome = function () {
         this.navCtrl.push('HomePage');
     };
-    TechsolPage = __decorate([
+    WhatsappPage.prototype.ionViewDidLoad = function () {
+        console.log('ionViewDidLoad WhatsappPage');
+    };
+    WhatsappPage = __decorate([
         Object(__WEBPACK_IMPORTED_MODULE_0__angular_core__["m" /* Component */])({
-            selector: 'page-techsol',template:/*ion-inline-start:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\techsol\techsol.html"*/'<ion-header>\n\n  <ion-navbar>\n\n    <ion-buttons end>\n\n      <button ion-button (click)="gotohome()">\n\n        <ion-icon style="font-size: 20px;" name="home"></ion-icon>\n\n      </button>\n\n    </ion-buttons>\n\n    <ion-title style="text-align: center;"><b>Technical Solutions</b></ion-title>\n\n  </ion-navbar>\n\n</ion-header>\n\n<ion-content padding class="pagecss">\n\n  <ion-row style="background-color: rgb(225, 200, 167);padding: 3px;border-radius: 5px;">\n\n    <h3\n\n      style="margin:10px;text-align: center;color: #e63030;font-weight: 800;font-family: cursive;font-family: Ramabhadra,sans-serif!important;">\n\n      చర్చిలు మరియు క్రైస్తవ సంస్థలకు తెక్నికల్ సమాధానాలు.\n\n    </h3>\n\n\n\n    <ion-col col-12>\n\n      <p style="text-align: justify;font-weight:900; font-family: inherit!important;">\n\n        <li>\n\n          మేము సామాజికంగా మంచిని చేయడానికి చర్చిలు మరియు క్రైస్తవ సంస్థలకు అనుకూల తెక్నికల్ సమాధానాలను అందిస్తున్నాము, అలాగే మరియు మరింత ఆత్మలను గెలిచేందుకు.<br><br>\n\n\n\n          1. మేము చిన్న చర్చిల మరియు క్రైస్తవ సంస్థల నుండి పెద్ద చర్చిలు మరియు సంస్థల వరకు సమాధానాలను అందిస్తున్నాము.<br><br>\n\n          \n\n          2. మేము మీ చర్చిలు మరియు క్రైస్తవ సంస్థల ప్రక్రియలను క్రిందికి నియంత్రించడానికి ఆటోమైజ్ చేయవచ్చు, మరియు విశ్వాసులకు పరిష్కరణ సేవలు అందించవచ్చు.<br><br>\n\n          \n\n          3. మేము మీ చర్చిల పోన్ నెంబర్లను అన్ని నిమిషాలు పొందొంది మరియు మీకు అందించుటకు.<br><br>\n\n          \n\n          4. మేము ఒక ఫోన్ నంబర్ ను కొనుగోలు చేసుకుని, ఒక ఫోన్ నంబర్ తో 10 నుండి 300 మందికి ఆడియో కాన్ఫరెన్స్ సదస్యత్వం అందించవచ్చు, సాధారణ ఫోన్ విశ్వాసులు కూడా కాన్ఫరెన్స్ ను అందుకున్నారు, మేము పోల్ ను చర్చాత్మక ప్రశ్నలను నిర్వచించవచ్చు<br><br>\n\n          \n\n          5. మీరు గొప్ప నంబర్లో విశ్వాసులకు సెకండ్‌లో దేవుడి పదమును తెలుగు లేదా ఏ భాషలో పంపవచ్చు.<br><br>\n\n          \n\n          6. మీరు మీ ధ్వని లేదా సమాచారాన్ని రికార్డ్ చేసుకుని, మా సాఫ్ట్‌వేర్ ప్యానెల్ ద్వారా మీరు సెకండ్‌లో లక్షల విశ్వాసులకు మీ ధ్వనిని పంపవచ్చు, విశ్వాసుడు ఫోన్‌ను ఆడవితే, అతడు అప్‌లిఫ్ట్ చేయవచ్చు.<br><br>\n\n          \n\n          7. మేము ఒక పరికరం మరియు సాఫ్ట్‌వేర్ అందిస్తున్నాము, మీ ఫోన్ సిమ్‌ను పరికరంలో విడివిడి వ్యక్తుల ఫోన్ నంబర్లను ఇన్‌సర్ట్ చేసి, విశ్వాసులు మిగిలిన దానిని తేడా వినండి, అతడు ఫోన్ ని ఆదాయం చేయవచ్చు, అతడు ఫోన్‌ను ఆడినా, విశ్వాసుడు రికార్డెడ్ ధ్వనిని వినవచ్చు.<br><br>\n\n          \n\n          8. మాకు ప్రాంతంలో 40,000 పాద్రుల ఫోన్ నంబర్లు ఉన్నాయి. ఈ పాద్రులకు, బైబిల్ కళాశాలలకు, సంగీతంలకు, గాయకులకు, రచయితలకు, సినిమా పరిశ్రమలోని విశ్వాసులకు, వ్యాపారంలో విశ్వాసులకు సంబంధించిన ఆటెండర్ ను ఐఏఎస్ నుండి భారీగా పాద్రులు వరకు సమాచారం పంపవచ్చు.\n\n          <hr>\n\n          \n\n          <h6 class="mate" style="text-align: center;"> - - ప్రొఫెసర్ డాక్టర్ జోసెఫ్ ప్రకాష్ మోసిగంటి,<br> చైర్మన్ ,<br>\n\n            JBAC మరియు డైరెక్టర్ సెయింట్ మేరీస్ గ్రూప్ ఆఫ్ ఇంజినీరింగ్ కాలేజెస్,<br> గుంటూరు . </h6>\n\n      </p>\n\n    </ion-col>\n\n  </ion-row>\n\n</ion-content>'/*ion-inline-end:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\techsol\techsol.html"*/,
+            selector: 'page-whatsapp',template:/*ion-inline-start:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\whatsapp\whatsapp.html"*/'<ion-header>\n\n  <ion-navbar>\n\n    <ion-buttons end>\n\n      <button ion-button (click)="gotohome()">\n\n        <ion-icon style="font-size: 20px;" name="home"></ion-icon>\n\n      </button>\n\n    </ion-buttons>\n\n    <ion-title style="text-align: center;"><b>వాట్సాప్</b></ion-title>\n\n  </ion-navbar>\n\n</ion-header>\n\n\n\n<ion-content padding class="pagecss">\n\n  <img style="border-radius: 10px;margin-bottom:5%" src="../../assets/icon/png/WhatsAppchristiangrouplinkqrcode.jpg">\n\n\n\n  <div\n\n    style="background-color: aliceblue;padding: 3%;font-size: 20px;font-weight: 1000;text-align: center;border-radius: 10px;margin-bottom:5%">\n\n    ఆంధ్ర క్రైస్తవ అన్ని రాజకీయ పార్టీల బిషప్స్, పాస్టర్లు, క్రైస్తవ నాయకులు, విస్వాసులు  అందరు డిస్కస్\n\n    చేసుకోటానికి <br> <a href="https://chat.whatsapp.com/G7iDcXTqIRO7tB4xWWme7F"> ఈ లింక్ క్లిక్ చేసి వాట్సాప్ గ్రూప్\n\n      లో జాయిన్ అవ్వండి.</a> <br> లేదా కోడ్ స్కాన్ చేయటం ద్వారా గ్రూప్లో జాయిన్ అవ్వచ్చు.\n\n  </div>\n\n  <div\n\n    style="background-color: aliceblue;padding: 3%;font-size: 20px;font-weight: 1000;text-align: center;border-radius: 10px;">\n\n    జోసెఫ్ గారి అభిప్రాయం ప్రకారం ఏ పార్టీకి వోట్ వేస్తే బాగుంటుందో తెలిసికొనుట కొరకు .\n\n    <br><br>\n\n    వార్తా పత్రికలలో జోసెఫ్ గారి అభిప్రాయాలు కొరకు .\n\n    <br><br>\n\n    జోసెఫ్ గారు కలిసిన క్రైస్తవ నాయకుల ఫోటో గేలరీ కొరకు .\n\n    <br><br>\n\n    జోసెఫ్ గారి అభిప్రాయం ప్రకారం ఏ పార్టీకి వోట్ వేస్తే బాగుంటుందో తెలిసికొనుట కొరకు .\n\n    <br><br>\n\n    క్రైస్తవులకు అన్యాయం చేసిన YS జగన్ మోహన్ రెడ్డి గారు కొరకు .\n\n    <h6 class="mate" style="text-align: center;"> - - ప్రొఫెసర్ డాక్టర్ జోసెఫ్ ప్రకాష్ మోసిగంటి,\n\n      <br> చైర్మన్ ,<br>\n\n      JBAC మరియు డైరెక్టర్ సెయింట్ మేరీస్ గ్రూప్ ఆఫ్ ఇంజినీరింగ్ కాలేజెస్,<br> గుంటూరు .\n\n    </h6>\n\n  </div>\n\n\n\n</ion-content>'/*ion-inline-end:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\whatsapp\whatsapp.html"*/,
         }),
         __metadata("design:paramtypes", [__WEBPACK_IMPORTED_MODULE_1_ionic_angular__["s" /* NavController */], __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["t" /* NavParams */]])
-    ], TechsolPage);
-    return TechsolPage;
+    ], WhatsappPage);
+    return WhatsappPage;
 }());
 
-//# sourceMappingURL=techsol.js.map
+//# sourceMappingURL=whatsapp.js.map
 
 /***/ })
 

@@ -1,0 +1,136 @@
+<ion-header>
+  <ion-navbar color="primary">
+    <ion-title style="text-align: center; font-size: 15px;">
+      <b>క్రిస్టియన్ ఆసుపత్రులు (Hospitals)</b>
+    </ion-title>
+    <ion-buttons end>
+      <button ion-button icon-only (click)="gotohome()">
+        <ion-icon name="home"></ion-icon>
+      </button>
+    </ion-buttons>
+  </ion-navbar>
+</ion-header>
+
+<ion-content class="pagecss">
+  <div class="dir-wrapper">
+
+    <!-- Top Action Banner -->
+    <div class="dir-banner">
+      <div>
+        <div class="banner-title">🏥 క్రైస్తవ ఆసుపత్రుల డైరెక్టరీ</div>
+        <div class="banner-sub">Christian Hospitals &amp; Medical Services</div>
+      </div>
+      <button ion-button small color="light" class="reg-shortcut-btn" (click)="openRegistration()">
+        + Register
+      </button>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div class="filter-box">
+      <ion-searchbar [(ngModel)]="searchTerm"
+                     (ionInput)="applyFilters()"
+                     placeholder="Search hospital, owner, specialization...">
+      </ion-searchbar>
+
+      <div class="filter-toggle-row">
+        <span class="result-count">
+          Showing <b>{{ filteredHospitals.length }}</b> of {{ allHospitals.length }}
+        </span>
+        <div>
+          <button ion-button small outline (click)="showFilters = !showFilters">
+            {{ showFilters ? 'Hide Filters ▲' : 'Filters ▼' }}
+          </button>
+          <button ion-button small clear color="danger" (click)="clearFilters()">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="showFilters" class="filter-fields">
+        <ion-item class="filter-item">
+          <ion-label stacked>రాష్ట్రం (State)</ion-label>
+          <ion-select [(ngModel)]="selectedState" (ionChange)="onStateFilterChange()" okText="OK" cancelText="Cancel">
+            <ion-option value="">అన్నీ (All States)</ion-option>
+            <ion-option *ngFor="let st of indianStates" [value]="st.name">{{ st.name }}</ion-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item class="filter-item">
+          <ion-label stacked>జిల్లా (District)</ion-label>
+          <ion-select [(ngModel)]="selectedDistrict" (ionChange)="applyFilters()"
+                      [disabled]="!selectedState" okText="OK" cancelText="Cancel">
+            <ion-option value="">{{ selectedState ? 'అన్ని జిల్లాలు (All)' : 'Select State First' }}</ion-option>
+            <ion-option *ngFor="let dist of availableDistricts" [value]="dist">{{ dist }}</ion-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item class="filter-item">
+          <ion-label stacked>వైద్య సేవలు (Services)</ion-label>
+          <ion-select [(ngModel)]="selectedService" (ionChange)="applyFilters()" okText="OK" cancelText="Cancel">
+            <ion-option value="">అన్ని సేవలు (All Services)</ion-option>
+            <ion-option *ngFor="let srv of serviceOptions" [value]="srv">{{ srv }}</ion-option>
+          </ion-select>
+        </ion-item>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!isLoading && filteredHospitals.length === 0" class="empty-card">
+      <div style="font-size: 40px;">🏥</div>
+      <h4>ఆసుపత్రులు కనుగొనబడలేదు</h4>
+      <p>No Christian hospitals match your current filter selection.</p>
+      <button ion-button small color="primary" (click)="clearFilters()" *ngIf="allHospitals.length > 0">
+        Reset Filters
+      </button>
+      <button ion-button small color="secondary" (click)="openRegistration()">
+        + Register Hospital
+      </button>
+    </div>
+
+    <!-- Stacked Hospital Directory Cards -->
+    <div class="hospital-card" *ngFor="let h of filteredHospitals">
+      <div class="card-top">
+        <div class="card-title-group">
+          <div class="hospital-name">{{ h.hospital_name }}</div>
+          <div class="hospital-reg">Reg No: {{ h.hospital_reg_number }}</div>
+        </div>
+        <span class="beds-badge">🛏️ {{ h.total_beds }} Beds</span>
+      </div>
+
+      <div class="card-body">
+        <div class="meta-line">
+          <span class="meta-label">Owner &amp; Doctor:</span>
+          <span class="meta-value">{{ h.owner_name }} ({{ h.qualification }})</span>
+        </div>
+        <div class="meta-line" *ngIf="h.doctor_reg_number">
+          <span class="meta-label">Doctor Reg No:</span>
+          <span class="meta-value">{{ h.doctor_reg_number }}</span>
+        </div>
+        <div class="meta-line">
+          <span class="meta-label">Denomination:</span>
+          <span class="meta-value">{{ h.denomination }}</span>
+        </div>
+
+        <div class="tags-section">
+          <div class="meta-label">Services Offered:</div>
+          <div class="tags-row">
+            <span class="tag-pill tag-blue" *ngFor="let srv of h.services_list">{{ srv }}</span>
+          </div>
+        </div>
+
+        <div class="tags-section">
+          <div class="meta-label">Specializations:</div>
+          <div class="tags-row">
+            <span class="tag-pill tag-green" *ngFor="let spec of h.specializations_list">{{ spec }}</span>
+          </div>
+        </div>
+
+        <div class="address-box">
+          <div class="loc-line">📍 {{ h.district_name }}, {{ h.state_name }}</div>
+          <div class="addr-line">{{ h.address }}</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

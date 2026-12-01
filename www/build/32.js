@@ -1,14 +1,14 @@
 webpackJsonp([32],{
 
-/***/ 430:
+/***/ 431:
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 Object.defineProperty(__webpack_exports__, "__esModule", { value: true });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "Forms2PageModule", function() { return Forms2PageModule; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "GalleryPageModule", function() { return GalleryPageModule; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_0__angular_core__ = __webpack_require__(0);
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_1_ionic_angular__ = __webpack_require__(24);
-/* harmony import */ var __WEBPACK_IMPORTED_MODULE_2__forms2__ = __webpack_require__(490);
+/* harmony import */ var __WEBPACK_IMPORTED_MODULE_2__gallery__ = __webpack_require__(494);
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -18,33 +18,34 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 
 
 
-var Forms2PageModule = /** @class */ (function () {
-    function Forms2PageModule() {
+var GalleryPageModule = /** @class */ (function () {
+    function GalleryPageModule() {
     }
-    Forms2PageModule = __decorate([
+    GalleryPageModule = __decorate([
         Object(__WEBPACK_IMPORTED_MODULE_0__angular_core__["I" /* NgModule */])({
             declarations: [
-                __WEBPACK_IMPORTED_MODULE_2__forms2__["a" /* Forms2Page */],
+                __WEBPACK_IMPORTED_MODULE_2__gallery__["a" /* GalleryPage */],
             ],
             imports: [
-                __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["n" /* IonicPageModule */].forChild(__WEBPACK_IMPORTED_MODULE_2__forms2__["a" /* Forms2Page */]),
+                __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["n" /* IonicPageModule */].forChild(__WEBPACK_IMPORTED_MODULE_2__gallery__["a" /* GalleryPage */]),
             ],
         })
-    ], Forms2PageModule);
-    return Forms2PageModule;
+    ], GalleryPageModule);
+    return GalleryPageModule;
 }());
 
-//# sourceMappingURL=forms2.module.js.map
+//# sourceMappingURL=gallery.module.js.map
 
 /***/ }),
 
-/***/ 490:
+/***/ 494:
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "a", function() { return Forms2Page; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "a", function() { return GalleryPage; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_0__angular_core__ = __webpack_require__(0);
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_1_ionic_angular__ = __webpack_require__(24);
+/* harmony import */ var __WEBPACK_IMPORTED_MODULE_2__providers_service_service__ = __webpack_require__(128);
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -56,54 +57,52 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 
 
+
 // import { HomePage } from '../home/home';
-var Forms2Page = /** @class */ (function () {
-    function Forms2Page(navCtrl, navParams) {
+var GalleryPage = /** @class */ (function () {
+    function GalleryPage(navCtrl, navParams, service) {
         this.navCtrl = navCtrl;
         this.navParams = navParams;
+        this.service = service;
     }
-    Forms2Page.prototype.gotohome = function () {
+    GalleryPage.prototype.ionViewDidLoad = function () {
+        this.getimages();
+    };
+    GalleryPage.prototype.getimages = function () {
+        var _this = this;
+        this.service.getimages().subscribe(function (res) {
+            if (res && res.data && Array.isArray(res.data)) {
+                _this.imagesget = res.data;
+            }
+            else {
+                _this.imagesget = [];
+            }
+        }, function (error) {
+            console.log('Error fetching gallery images', error);
+            _this.imagesget = [];
+        });
+    };
+    GalleryPage.prototype.onImgError = function (event, item) {
+        var fallbackId = (item && item.id) ? (Math.abs(item.id) % 12) : 1;
+        event.target.src = 'assets/images/meet-fig' + fallbackId + '.png';
+    };
+    GalleryPage.prototype.gotohome = function () {
         this.navCtrl.push('HomePage');
     };
-    Forms2Page.prototype.ionViewDidLoad = function () {
-        console.log('ionViewDidLoad FormsPage');
+    GalleryPage.prototype.gotosub = function (id) {
+        console.log(id);
+        this.navCtrl.push('SubGalleryPage', { id: id }); // Pass the id as a parameter
     };
-    Forms2Page.prototype.gotopage = function (id) {
-        if (id == 1) {
-            this.navCtrl.push('InstitutePage');
-        }
-        else if (id == 2) {
-            this.navCtrl.push('MarriagePage');
-        }
-        else if (id == 3) {
-            this.navCtrl.push('JobsPage');
-        }
-        else if (id == 4) {
-            this.navCtrl.push('HelpPage');
-        }
-        else if (id == 5) {
-            this.navCtrl.push('SearchhousePage');
-        }
-        else if (id == 6) {
-            this.navCtrl.push('WingPage');
-        }
-        else if (id == 7) {
-            this.navCtrl.push('SearchorganisationPage');
-        }
-        else if (id == 8) {
-            this.navCtrl.push('FamilyCouncellingPage');
-        }
-    };
-    Forms2Page = __decorate([
+    GalleryPage = __decorate([
         Object(__WEBPACK_IMPORTED_MODULE_0__angular_core__["m" /* Component */])({
-            selector: 'page-forms2',template:/*ion-inline-start:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\forms2\forms2.html"*/'<ion-header>\n\n  <ion-navbar>\n\n    <ion-buttons end>\n\n      <button ion-button (click)="gotohome()">\n\n        <ion-icon style="font-size: 20px;" name="home"></ion-icon>\n\n      </button>\n\n    </ion-buttons>\n\n    <ion-title style="text-align: center;"><b>సర్వీసస్</b></ion-title>\n\n  </ion-navbar>\n\n</ion-header>\n\n\n\n<ion-content class="pagecss">\n\n  <ion-card class="hesd" tappable (click)="gotopage(1)">\n\n    <ion-card-header >\n\n      క్రైస్తవ సంస్థలు\n\n    </ion-card-header>\n\n  </ion-card>\n\n  <ion-card  class="hesd" tappable (click)="gotopage(2)">\n\n    <ion-card-header >\n\n      వివాహాలు\n\n    </ion-card-header>\n\n  </ion-card>\n\n  <ion-card  class="hesd" tappable (click)="gotopage(3)">\n\n    <ion-card-header >\n\n      ఉద్యోగాలు\n\n    </ion-card-header>\n\n  </ion-card>\n\n  <ion-card class="hesd" tappable (click)="gotopage(4)">\n\n    <ion-card-header >\n\n      సహాయం కొరకు\n\n    </ion-card-header>\n\n  </ion-card>\n\n  <ion-card class="hesd" tappable (click)="gotopage(5)">\n\n    <ion-card-header >\n\n      సెర్చ్ బుసినెస్ / హౌస్ రెంట్ ఇన్ఫర్మేషన్\n\n    </ion-card-header>\n\n  </ion-card>\n\n  <ion-card class="hesd" tappable (click)="gotopage(6)">\n\n    <ion-card-header>\n\n      JBAC వింగ్స్ ఇన్ఫర్మేషన్\n\n    </ion-card-header>\n\n  </ion-card>\n\n  <ion-card class="hesd" tappable (click)="gotopage(7)">\n\n    <ion-card-header >\n\n      సెర్చ్ ఒరగనిరోషన్స్\n\n    </ion-card-header>\n\n  </ion-card>\n\n  <ion-card class="hesd" tappable (click)="gotopage(8)">\n\n    <ion-card-header>\n\n      ఫ్యామిలీ కౌన్సిలింగ్ (Family Counselling)\n\n    </ion-card-header>\n\n  </ion-card>\n\n</ion-content>\n\n'/*ion-inline-end:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\forms2\forms2.html"*/,
+            selector: 'page-gallery',template:/*ion-inline-start:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\gallery\gallery.html"*/'<ion-header>\n\n  <ion-navbar>\n\n    <ion-buttons end>\n\n      <button ion-button (click)="gotohome()">\n\n        <ion-icon style="font-size: 20px;" name="home"></ion-icon>\n\n      </button>\n\n    </ion-buttons>\n\n    <ion-title style="text-align: center;"><b>ఫోటో గేలరీ</b></ion-title>\n\n  </ion-navbar>\n\n</ion-header>\n\n\n\n<ion-content class="pagecss">\n\n\n\n  <ion-row>\n\n\n\n    <ion-col col-12 *ngFor="let gt of imagesget" style="text-align: center;">\n\n      <img style="height: 200px; max-width: 100%; object-fit: cover; border-radius: 8px;" [src]="gt.image" (error)="onImgError($event, gt)" (click)="gotosub(gt.id)">\n\n      <h3 style="color:white;">{{gt.categoryname}}</h3>\n\n    </ion-col>\n\n\n\n    <ion-col col-12 *ngIf="imagesget && imagesget.length === 0" style="text-align: center; padding: 40px 16px;">\n\n      <ion-icon name="images" style="font-size: 48px; color: #ffeb3b;"></ion-icon>\n\n      <p style="color: white; font-size: 18px;">ప్రస్తుతానికి ఫోటోలు ఏవీ లేవు</p>\n\n    </ion-col>\n\n\n\n  </ion-row>\n\n\n\n</ion-content>'/*ion-inline-end:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\gallery\gallery.html"*/,
         }),
-        __metadata("design:paramtypes", [__WEBPACK_IMPORTED_MODULE_1_ionic_angular__["s" /* NavController */], __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["t" /* NavParams */]])
-    ], Forms2Page);
-    return Forms2Page;
+        __metadata("design:paramtypes", [__WEBPACK_IMPORTED_MODULE_1_ionic_angular__["s" /* NavController */], __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["t" /* NavParams */], __WEBPACK_IMPORTED_MODULE_2__providers_service_service__["a" /* ServiceProvider */]])
+    ], GalleryPage);
+    return GalleryPage;
 }());
 
-//# sourceMappingURL=forms2.js.map
+//# sourceMappingURL=gallery.js.map
 
 /***/ })
 

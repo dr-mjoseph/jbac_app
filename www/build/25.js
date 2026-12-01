@@ -1,14 +1,14 @@
 webpackJsonp([25],{
 
-/***/ 437:
+/***/ 442:
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 Object.defineProperty(__webpack_exports__, "__esModule", { value: true });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "InvestorPageModule", function() { return InvestorPageModule; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "MarriagePageModule", function() { return MarriagePageModule; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_0__angular_core__ = __webpack_require__(0);
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_1_ionic_angular__ = __webpack_require__(24);
-/* harmony import */ var __WEBPACK_IMPORTED_MODULE_2__investor__ = __webpack_require__(495);
+/* harmony import */ var __WEBPACK_IMPORTED_MODULE_2__marriage__ = __webpack_require__(503);
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -18,35 +18,43 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 
 
 
-var InvestorPageModule = /** @class */ (function () {
-    function InvestorPageModule() {
+var MarriagePageModule = /** @class */ (function () {
+    function MarriagePageModule() {
     }
-    InvestorPageModule = __decorate([
+    MarriagePageModule = __decorate([
         Object(__WEBPACK_IMPORTED_MODULE_0__angular_core__["I" /* NgModule */])({
             declarations: [
-                __WEBPACK_IMPORTED_MODULE_2__investor__["a" /* InvestorPage */],
+                __WEBPACK_IMPORTED_MODULE_2__marriage__["a" /* MarriagePage */],
             ],
             imports: [
-                __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["n" /* IonicPageModule */].forChild(__WEBPACK_IMPORTED_MODULE_2__investor__["a" /* InvestorPage */]),
+                __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["n" /* IonicPageModule */].forChild(__WEBPACK_IMPORTED_MODULE_2__marriage__["a" /* MarriagePage */]),
             ],
         })
-    ], InvestorPageModule);
-    return InvestorPageModule;
+    ], MarriagePageModule);
+    return MarriagePageModule;
 }());
 
-//# sourceMappingURL=investor.module.js.map
+//# sourceMappingURL=marriage.module.js.map
 
 /***/ }),
 
-/***/ 495:
+/***/ 503:
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "a", function() { return InvestorPage; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "a", function() { return MarriagePage; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_0__angular_core__ = __webpack_require__(0);
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_1_ionic_angular__ = __webpack_require__(24);
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_2__angular_forms__ = __webpack_require__(21);
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_3__providers_service_service__ = __webpack_require__(128);
+var __assign = (this && this.__assign) || Object.assign || function(t) {
+    for (var s, i = 1, n = arguments.length; i < n; i++) {
+        s = arguments[i];
+        for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+            t[p] = s[p];
+    }
+    return t;
+};
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -58,247 +66,315 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 
 
+// import { HomePage } from '../home/home';
 
 
-var InvestorPage = /** @class */ (function () {
-    function InvestorPage(navCtrl, fb, alertCtrl, loadingCtrl, toastCtrl, service) {
+var MarriagePage = /** @class */ (function () {
+    function MarriagePage(navCtrl, navParams, formbuilder, service, loadingCtrl) {
         this.navCtrl = navCtrl;
-        this.fb = fb;
-        this.alertCtrl = alertCtrl;
-        this.loadingCtrl = loadingCtrl;
-        this.toastCtrl = toastCtrl;
+        this.navParams = navParams;
+        this.formbuilder = formbuilder;
         this.service = service;
-        this.showSpinner = false;
-        // Location Lists
-        this.states = [];
-        this.districts = [];
-        this.constituencies = [];
-        this.mandals = [];
-        this.panchayatis = [];
-        // Metadata
-        this.businessTypes = [];
-        this.denominations = [];
-        this.investorForm = this.fb.group({
-            name: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required, __WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].minLength(3)]],
-            mobile: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required, __WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].pattern(/^[0-9]{10}$/)]],
-            email: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].email]],
-            // Address
-            state_id: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
-            districts: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
-            constituencyname: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
-            mandals: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
-            panchayati: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
-            // Investment Details
-            business_type_id: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
-            denomination_id: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
-            capital_to_invest: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
-            description: ['']
+        this.loadingCtrl = loadingCtrl;
+        this.fromshow = 1;
+        this.isShowDiv = true;
+        this.form = this.formbuilder.group({
+            denomation_id: [''],
+            ministry_id: [''],
+            gender: [''],
+            status: [''],
+            caste: [''],
+            spirti: [''],
+            state_id: [''],
+            district_id: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
+            constenncy_id: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
+            mandal_id: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
+            panchayati_id: ['', [__WEBPACK_IMPORTED_MODULE_2__angular_forms__["f" /* Validators */].required]],
         });
     }
-    InvestorPage.prototype.ionViewDidLoad = function () {
-        this.loadStates();
-        this.loadBusinessTypes();
-        this.loadDenominations();
+    MarriagePage.prototype.gotohome = function () {
+        this.navCtrl.push('HomePage');
     };
-    InvestorPage.prototype.gotohome = function () {
-        this.navCtrl.setRoot('HomePage');
-    };
-    InvestorPage.prototype.loadStates = function () {
+    MarriagePage.prototype.onStateChange = function (event) {
         var _this = this;
-        this.service.getstates().subscribe(function (res) {
-            if (res && res.data) {
-                _this.states = res.data;
-            }
-            else {
-                _this.states = [
-                    { id: 1, state_name: 'Andhra Pradesh-ఆంధ్రప్రదేశ్ (AP)', name: 'Andhra Pradesh (AP)' },
-                    { id: 2, state_name: 'Telangana-తెలంగాణ (TG)', name: 'Telangana (TG)' }
-                ];
-            }
-        }, function () {
-            _this.states = [
-                { id: 1, state_name: 'Andhra Pradesh-ఆంధ్రప్రదేశ్ (AP)', name: 'Andhra Pradesh (AP)' },
-                { id: 2, state_name: 'Telangana-తెలంగాణ (TG)', name: 'Telangana (TG)' }
-            ];
-        });
-    };
-    InvestorPage.prototype.loadBusinessTypes = function () {
-        var _this = this;
-        this.service.getBusinessTypes().subscribe(function (res) {
-            if (res && res.data) {
-                _this.businessTypes = res.data;
-            }
-        }, function (err) { return console.log('Error loading business types', err); });
-    };
-    InvestorPage.prototype.loadDenominations = function () {
-        var _this = this;
-        this.service.getdenomation().subscribe(function (res) {
-            if (res && res.data) {
-                _this.denominations = res.data;
-            }
-        }, function (err) { return console.log('Error loading denominations', err); });
-    };
-    // Address Cascading
-    InvestorPage.prototype.onStateChange = function (stateId) {
-        var _this = this;
-        this.investorForm.patchValue({
-            districts: '',
-            constituencyname: '',
-            mandals: '',
-            panchayati: ''
+        var stateId = event;
+        this.form.patchValue({
+            state_id: stateId,
+            district_id: '',
+            constenncy_id: '',
+            mandal_id: '',
+            panchayati_id: ''
         });
         this.districts = [];
-        this.constituencies = [];
+        this.constituency = [];
         this.mandals = [];
-        this.panchayatis = [];
+        this.panchayati = [];
         if (stateId) {
             this.service.getdistrict(stateId).subscribe(function (res) {
-                _this.districts = (res && res.data) ? res.data : [];
+                if (res && res.status == 200) {
+                    _this.districts = res.data;
+                }
             });
         }
     };
-    InvestorPage.prototype.onDistrictChange = function (distId) {
+    MarriagePage.prototype.ionViewDidLoad = function () {
+        this.defaultdata();
+        this.getbeliver();
+        this.getdenomations();
+    };
+    MarriagePage.prototype.trimString = function (string, length) {
+        return string.length > length
+            ? string.substring(0, length) + "..."
+            : string;
+    };
+    MarriagePage.prototype.serach = function (event, tableid) {
+    };
+    MarriagePage.prototype.defaultdata = function () {
         var _this = this;
-        this.investorForm.patchValue({
-            constituencyname: '',
-            mandals: '',
-            panchayati: ''
-        });
-        this.constituencies = [];
-        this.mandals = [];
-        this.panchayatis = [];
-        if (distId) {
-            this.service.getconsistencys(distId).subscribe(function (res) {
-                var list = (res && res.data) ? res.data : [];
-                _this.constituencies = list.filter(function (item) { return item.dstrct_id == distId; });
-            });
-        }
-    };
-    InvestorPage.prototype.onConstituencyChange = function (constId) {
-        var _this = this;
-        this.investorForm.patchValue({
-            mandals: '',
-            panchayati: ''
-        });
-        this.mandals = [];
-        this.panchayatis = [];
-        if (constId) {
-            this.service.getmandals(constId).subscribe(function (res) {
-                var list = (res && res.data) ? res.data : [];
-                _this.mandals = list.filter(function (item) { return item.const_id == constId; });
-            });
-        }
-    };
-    InvestorPage.prototype.onMandalChange = function (mandalId) {
-        var _this = this;
-        this.investorForm.patchValue({
-            panchayati: ''
-        });
-        this.panchayatis = [];
-        if (mandalId) {
-            this.service.gepanchayatis(mandalId).subscribe(function (res) {
-                var list = (res && res.data) ? res.data : [];
-                _this.panchayatis = list.filter(function (item) { return !mandalId || item.mndl_id == mandalId; });
-            });
-        }
-    };
-    InvestorPage.prototype.submitInvestor = function () {
-        if (this.investorForm.invalid) {
-            var alert_1 = this.alertCtrl.create({
-                title: 'దయచేసి అన్ని వివరాలు పూరించండి',
-                subTitle: 'Please fill all required fields before submitting.',
-                buttons: ['సరే (OK)']
-            });
-            alert_1.present();
-            return;
-        }
-        var loader = this.loadingCtrl.create({
-            content: 'నమోదు చేయబడుతుంది... (Submitting Investor Profile)...'
-        });
-        loader.present();
-        var formVal = this.investorForm.value;
-        var selState = this.states.find(function (s) { return s.id == formVal.state_id; });
-        var selDist = this.districts.find(function (d) { return d.id == formVal.districts; });
-        var selConst = this.constituencies.find(function (c) { return c.id == formVal.constituencyname; });
-        var selMndl = this.mandals.find(function (m) { return m.id == formVal.mandals; });
-        var selPanch = this.panchayatis.find(function (p) { return p.id == formVal.panchayati; });
-        var selBizType = this.businessTypes.find(function (t) { return t.id == formVal.business_type_id; });
-        var selDenom = this.denominations.find(function (d) { return d.id == formVal.denomination_id; });
-        var payload = {
-            name: formVal.name,
-            mobile: formVal.mobile,
-            email: formVal.email,
-            // Address
-            state_id: formVal.state_id,
-            state_name: selState ? (selState.state_name || selState.name || '') : '',
-            district_id: formVal.districts,
-            district_name: selDist ? (selDist.distrct_nm || selDist.districtname || '') : '',
-            constituency_id: formVal.constituencyname,
-            constituency_name: selConst ? (selConst.const_nm || selConst.name || '') : '',
-            mandal_id: formVal.mandals,
-            mandal_name: selMndl ? (selMndl.mndl_nm || selMndl.name || '') : '',
-            panchayat_id: formVal.panchayati,
-            panchayat_name: selPanch ? (selPanch.pnchyt_nm || selPanch.name || '') : '',
-            // Investment Details
-            business_type_id: formVal.business_type_id,
-            business_type: selBizType ? (selBizType.business_type || '') : '',
-            denomination_id: formVal.denomination_id,
-            denomination: selDenom ? (selDenom.denomation_name || selDenom.denomination_name || '') : '',
-            capital_to_invest: formVal.capital_to_invest,
-            description: formVal.description
-        };
-        var self = this;
-        this.service.registerInvestor(payload).subscribe(function (res) {
-            loader.dismiss();
-            if (res && res.status === 200) {
-                var successAlert = self.alertCtrl.create({
-                    title: 'నమోదు పూర్తయింది! (Success)',
-                    subTitle: 'మీ ఇన్వెస్టర్ ప్రొఫైల్ విజయవంతంగా నమోదు చేయబడింది. (Investor registration submitted successfully)',
-                    buttons: [
-                        {
-                            text: 'సరే (OK)',
-                            handler: function () {
-                                self.navCtrl.setRoot('FormsPage');
-                            }
-                        }
-                    ]
-                });
-                successAlert.present();
+        var data = { df: 0 };
+        this.service.searchmarriages(data).subscribe(function (res) {
+            _this.marriagedata = [];
+            if (res.status == 200) {
+                _this.marriagedata = res.data.map(function (item) { return (__assign({}, item, { showMore: false })); });
             }
             else {
-                var msg = (res && res.message) ? res.message : 'Submission failed. Please try again.';
-                var errAlert = self.alertCtrl.create({
-                    title: 'విఫలమైంది (Failed)',
-                    subTitle: msg,
-                    buttons: ['సరే (OK)']
-                });
-                errAlert.present();
+                console.warn('Backend server down - handled gracefully');
             }
-        }, function () {
-            loader.dismiss();
-            var netAlert = self.alertCtrl.create({
-                title: 'నెట్‌వర్క్ లోపం (Network Error)',
-                subTitle: 'Unable to connect to server. Please try again.',
-                buttons: ['సరే (OK)']
-            });
-            netAlert.present();
         });
     };
-    InvestorPage = __decorate([
+    MarriagePage.prototype.getdistric = function () {
+        var _this = this;
+        this.service.getdistrict().subscribe(function (res) {
+            if (res.status == 202) {
+                alert(res.message);
+            }
+            else if (res.status == 200) {
+                _this.districts = res.data;
+            }
+        });
+    };
+    MarriagePage.prototype.getconstency = function (event) {
+        var _this = this;
+        var id = event;
+        this.form.patchValue({
+            constenncy_id: '',
+            mandal_id: '',
+            panchayati_id: ''
+        });
+        this.constituency = [];
+        this.mandals = [];
+        this.panchayati = [];
+        if (id) {
+            this.service.getconsistencys().subscribe(function (res) {
+                if (res && res.data) {
+                    _this.constituency = res.data.filter(function (data) { return data.dstrct_id == id; });
+                }
+            });
+            this.searchdistric(id);
+        }
+    };
+    MarriagePage.prototype.gepanchayati = function (event) {
+        var _this = this;
+        var id = event;
+        this.form.patchValue({
+            panchayati_id: ''
+        });
+        this.panchayati = [];
+        if (id) {
+            this.service.gepanchayatis().subscribe(function (res) {
+                if (res && res.data) {
+                    _this.panchayati = res.data.filter(function (data) { return data.mndl_id == id; });
+                }
+            }, function (error) {
+                console.log(error);
+            });
+            this.searchmandals(id);
+        }
+    };
+    MarriagePage.prototype.getmandals = function (event) {
+        var _this = this;
+        var id = event;
+        this.form.patchValue({
+            mandal_id: '',
+            panchayati_id: ''
+        });
+        this.mandals = [];
+        this.panchayati = [];
+        if (id) {
+            this.service.getmandals().subscribe(function (res) {
+                if (res && res.data) {
+                    _this.mandals = res.data.filter(function (data) { return data.const_id == id; });
+                }
+            }, function (error) {
+                console.log(error);
+            });
+            this.searchconstenct(id);
+        }
+    };
+    MarriagePage.prototype.searchdistric = function (event) {
+        var _this = this;
+        this.searchdist = event;
+        var data = {
+            district_id: this.searchdist,
+            df: 1
+        };
+        this.service.searchmarriages(data).subscribe(function (res) {
+            _this.marriagedata = [];
+            if (res.status == 200) {
+                _this.marriagedata = res.data.map(function (item) { return (__assign({}, item, { showMore: false })); });
+            }
+            else {
+                console.warn('Backend server down - handled gracefully');
+            }
+        }, function (error) {
+        });
+    };
+    MarriagePage.prototype.searchconstenct = function (event) {
+        var _this = this;
+        this.searchconts = event;
+        var data = {
+            district_id: this.searchdist,
+            constenncy_id: this.searchconts,
+            df: 2,
+        };
+        console.log(data);
+        this.service.searchmarriages(data).subscribe(function (res) {
+            _this.marriagedata = res.data;
+            if (res.status == 200) {
+                _this.marriagedata = res.data;
+            }
+            else {
+                console.warn('No Data found');
+            }
+        });
+    };
+    MarriagePage.prototype.onSearch = function () {
+        if (this.fromshow == 1) {
+            this.fromshow = 2;
+        }
+        else {
+            this.fromshow = 1;
+        }
+    };
+    MarriagePage.prototype.searchmandals = function (event) {
+        var _this = this;
+        this.searchmand = event;
+        var data = {
+            district_id: this.searchdist,
+            constenncy_id: this.searchconts,
+            mandal_id: event,
+            df: 3,
+        };
+        this.service.searchmarriages(data).subscribe(function (res) {
+            _this.marriagedata = [];
+            if (res.status == 200) {
+                _this.marriagedata = res.data.map(function (item) { return (__assign({}, item, { showMore: false })); });
+            }
+            else {
+                console.warn('Backend server down - handled gracefully');
+            }
+        });
+    };
+    MarriagePage.prototype.searchvillages = function (event) {
+        var _this = this;
+        var data = {
+            district_id: this.searchdist,
+            constenncy_id: this.searchconts,
+            mandal_id: this.searchmand,
+            village_id: event,
+            df: 4,
+        };
+        this.service.searchmarriages(data).subscribe(function (res) {
+            _this.marriagedata = [];
+            if (res.status == 200) {
+                _this.marriagedata = res.data.map(function (item) { return (__assign({}, item, { showMore: false })); });
+            }
+            else {
+                console.warn('Backend server down - handled gracefully');
+            }
+        });
+    };
+    MarriagePage.prototype.search = function () {
+        var _this = this;
+        var data = {
+            id: this.form.value.village_id
+        };
+        this.service.searchmarriages(data).subscribe(function (res) {
+            _this.marriagedata = [];
+            if (res.status == 200) {
+                _this.marriagedata = res.data.map(function (item) { return (__assign({}, item, { showMore: false })); });
+                console.log(_this.marriagedata);
+                _this.fromshow = 1;
+            }
+            else {
+                console.warn('Backend server down - handled gracefully');
+            }
+        });
+    };
+    MarriagePage.prototype.getbeliver = function () {
+        var _this = this;
+        this.service.getbeliversdata().subscribe(function (res) {
+            if (res.status == 202) {
+                alert(res.message);
+            }
+            else if (res.status == 200) {
+                _this.ministryname = res.data;
+            }
+        }, function (error) {
+            console.log(error);
+        });
+    };
+    MarriagePage.prototype.getdenomations = function () {
+        var _this = this;
+        this.service.getdenomation().subscribe(function (res) {
+            _this.denomation = res.data;
+            console.log(res.data);
+        });
+    };
+    MarriagePage.prototype.serachgender = function (event, tableid) {
+        var _this = this;
+        console.log(event);
+        var data = {
+            name: event,
+            columnid: tableid
+        };
+        this.service.searchingmarriages(data).subscribe(function (res) {
+            _this.marriagedata = res.data;
+        });
+    };
+    MarriagePage.prototype.serachcaste = function (event, tableid) {
+        var _this = this;
+        var data = {
+            name: event,
+            columnid: tableid
+        };
+        this.service.searchingmarriages(data).subscribe(function (res) {
+            _this.marriagedata = res.data;
+        });
+    };
+    MarriagePage.prototype.spirit = function (event, tableid) {
+        var _this = this;
+        var data = {
+            name: event,
+            columnid: tableid
+        };
+        this.service.searchingmarriages(data).subscribe(function (res) {
+            _this.marriagedata = res.data;
+        });
+    };
+    MarriagePage.prototype.toggleDisplayDiv = function (item) {
+        item.isShowDiv = !item.isShowDiv;
+    };
+    MarriagePage = __decorate([
         Object(__WEBPACK_IMPORTED_MODULE_0__angular_core__["m" /* Component */])({
-            selector: 'page-investor',template:/*ion-inline-start:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\investor\investor.html"*/'<ion-header>\n\n  <ion-navbar color="primary">\n\n    <ion-title style="text-align: center; font-size: 15px;">\n\n      <b>ఇన్వెస్టర్ రిజిస్ట్రేషన్ (Investor)</b>\n\n    </ion-title>\n\n    <ion-buttons end>\n\n      <button ion-button icon-only (click)="gotohome()">\n\n        <ion-icon name="home"></ion-icon>\n\n      </button>\n\n    </ion-buttons>\n\n  </ion-navbar>\n\n</ion-header>\n\n\n\n<ion-content class="pagecss">\n\n  <div class="form-card">\n\n    <div class="header-box">\n\n      <div style="font-size: 30px; margin-bottom: 6px;">💰</div>\n\n      <h3 style="margin: 0; font-size: 16px; font-weight: bold;">పెట్టుబడిదారుల నమోదు</h3>\n\n      <p style="margin: 4px 0 0 0; font-size: 11.5px; opacity: 0.9;">\n\n        నూతన వ్యాపార ఆలోచనలలో పెట్టుబడి & భాగస్వామ్యం కొరకు (Angel Investment & Growth)\n\n      </p>\n\n    </div>\n\n\n\n    <form [formGroup]="investorForm" (ngSubmit)="submitInvestor()">\n\n\n\n      <!-- SECTION 1: PERSONAL DETAILS -->\n\n      <div class="section-heading">1. వ్యక్తిగత వివరాలు (Personal Details)</div>\n\n\n\n      <ion-item class="custom-item">\n\n        <ion-label stacked>పూర్తి పేరు (Full Name) <span class="req">*</span></ion-label>\n\n        <ion-input type="text" formControlName="name" placeholder="ఉదా: John Wesley"></ion-input>\n\n      </ion-item>\n\n\n\n      <ion-item class="custom-item">\n\n        <ion-label stacked>మొబైల్ నంబర్ (Mobile Number) <span class="req">*</span></ion-label>\n\n        <ion-input type="tel" maxlength="10" formControlName="mobile" placeholder="10 అంకెల మొబైల్ నంబర్"></ion-input>\n\n      </ion-item>\n\n\n\n      <ion-item class="custom-item">\n\n        <ion-label stacked>ఈమెయిల్ (Email Address)</ion-label>\n\n        <ion-input type="email" formControlName="email" placeholder="investor@example.com"></ion-input>\n\n      </ion-item>\n\n\n\n      <!-- SECTION 2: RESIDENCE ADDRESS -->\n\n      <div class="section-heading">2. నివాస చిరునామా (Residence Address)</div>\n\n\n\n      <!-- State -->\n\n      <ion-item class="custom-item">\n\n        <ion-label stacked>రాష్ట్రం (State) <span class="req">*</span></ion-label>\n\n        <ion-select formControlName="state_id" (ionChange)="onStateChange($event)" okText="సరే" cancelText="రద్దు" placeholder="ఇక్కడ క్లిక్ చేసి ఎంచుకోండి">\n\n          <ion-option *ngFor="let s of states" [value]="s.id">{{ s.state_name || s.name }}</ion-option>\n\n        </ion-select>\n\n      </ion-item>\n\n\n\n      <!-- District -->\n\n      <ion-item class="custom-item">\n\n        <ion-label stacked>జిల్లా (District) <span class="req">*</span></ion-label>\n\n        <ion-select formControlName="districts" (ionChange)="onDistrictChange($event)" [disabled]="!investorForm.get(\'state_id\').value" okText="సరే" cancelText="రద్దు" placeholder="ఇక్కడ క్లిక్ చేసి ఎంచుకోండి">\n\n          <ion-option *ngFor="let d of districts" [value]="d.id">{{ d.distrct_nm || d.districtname }}</ion-option>\n\n        </ion-select>\n\n      </ion-item>\n\n\n\n      <!-- Constituency -->\n\n      <ion-item class="custom-item">\n\n        <ion-label stacked>నియోజకవర్గం (Constituency) <span class="req">*</span></ion-label>\n\n        <ion-select formControlName="constituencyname" (ionChange)="onConstituencyChange($event)" [disabled]="!investorForm.get(\'districts\').value" okText="సరే" cancelText="రద్దు" placeholder="నియోజకవర్గం ఎంచుకోండి">\n\n          <ion-option *ngFor="let c of constituencies" [value]="c.id">{{ c.const_nm || c.name }}</ion-option>\n\n        </ion-select>\n\n      </ion-item>\n\n\n\n      <!-- Mandal -->\n\n      <ion-item class="custom-item">\n\n        <ion-label stacked>మండలం (Mandal) <span class="req">*</span></ion-label>\n\n        <ion-select formControlName="mandals" (ionChange)="onMandalChange($event)" [disabled]="!investorForm.get(\'constituencyname\').value" okText="సరే" cancelText="రద్దు" placeholder="మండలం ఎంచుకోండి">\n\n          <ion-option *ngFor="let m of mandals" [value]="m.id">{{ m.mndl_nm || m.name }}</ion-option>\n\n        </ion-select>\n\n      </ion-item>\n\n\n\n      <!-- Panchayat -->\n\n      <ion-item class="custom-item">\n\n        <ion-label stacked>పంచాయతీ / గ్రామం (Panchayat / Village) <span class="req">*</span></ion-label>\n\n        <ion-select formControlName="panchayati" [disabled]="!investorForm.get(\'mandals\').value" okText="సరే" cancelText="రద్దు" placeholder="పంచాయతీ ఎంచుకోండి">\n\n          <ion-option *ngFor="let p of panchayatis" [value]="p.id">{{ p.pnchyt_nm || p.name }}</ion-option>\n\n        </ion-select>\n\n      </ion-item>\n\n\n\n      <!-- SECTION 3: INVESTMENT PREFERENCES -->\n\n      <div class="section-heading">3. పెట్టుబడి ప్రాధాన్యతలు (Investment Preferences)</div>\n\n\n\n      <!-- Interested Business Type -->\n\n      <ion-item class="custom-item">\n\n        <ion-label stacked>ఆసక్తి గల వ్యాపార రంగం (Interested Business Type) <span class="req">*</span></ion-label>\n\n        <ion-select formControlName="business_type_id" okText="సరే" cancelText="రద్దు" placeholder="వ్యాపార రంగాన్ని ఎంచుకోండి">\n\n          <ion-option *ngFor="let t of businessTypes" [value]="t.id">{{ t.business_type || t.type_english }}</ion-option>\n\n        </ion-select>\n\n      </ion-item>\n\n\n\n      <!-- Christian Denomination -->\n\n      <ion-item class="custom-item">\n\n        <ion-label stacked>క్రైస్తవ డినామినేషన్ (Denomination) <span class="req">*</span></ion-label>\n\n        <ion-select formControlName="denomination_id" okText="సరే" cancelText="రద్దు" placeholder="ఇక్కడ క్లిక్ చేసి ఎంచుకోండి">\n\n          <ion-option *ngFor="let d of denominations" [value]="d.id">{{ d.denomation_name || d.denomination_name }}</ion-option>\n\n        </ion-select>\n\n      </ion-item>\n\n\n\n      <!-- Capital to Invest -->\n\n      <ion-item class="custom-item">\n\n        <ion-label stacked>పెట్టుబడి పెట్టదలచిన మొత్తం (Capital Willing to Invest) ₹ <span class="req">*</span></ion-label>\n\n        <ion-input type="text" formControlName="capital_to_invest" placeholder="ఉదా: 5,00,000 to 25,00,000"></ion-input>\n\n      </ion-item>\n\n\n\n      <!-- Description -->\n\n      <ion-item class="custom-item">\n\n        <ion-label stacked>పెట్టుబడి ప్రాధాన్యతలు / నిబంధనలు (Investment Criteria)</ion-label>\n\n        <ion-textarea rows="3" formControlName="description" placeholder="భాగస్వామ్య నిబంధనలు లేదా ప్రాధాన్యతల గురించి వివరించండి..."></ion-textarea>\n\n      </ion-item>\n\n\n\n      <!-- Submit Button -->\n\n      <button ion-button block type="submit" class="submit-btn">\n\n        💰 ఇన్వెస్టర్ ప్రొఫైల్ సబ్మిట్ చేయండి (Submit)\n\n      </button>\n\n\n\n    </form>\n\n  </div>\n\n</ion-content>\n\n\n\n'/*ion-inline-end:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\investor\investor.html"*/,
+            selector: 'page-marriage',template:/*ion-inline-start:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\marriage\marriage.html"*/'<ion-header>\n\n  <ion-navbar>\n\n    <ion-buttons end>\n\n      <button ion-button (click)="gotohome()">\n\n        <ion-icon style="font-size: 20px;" name="home"></ion-icon>\n\n      </button>\n\n    </ion-buttons>\n\n    <ion-title style="text-align: center;"><b>Marriage</b></ion-title>\n\n  </ion-navbar>\n\n</ion-header>\n\n\n\n<ion-content class="pagecss">\n\n  <ion-searchbar (click)="onSearch()" *ngIf="fromshow==1"></ion-searchbar>\n\n\n\n  <form [formGroup]="form" *ngIf="fromshow==2">\n\n    <ion-row>\n\n      <ion-col col-12>\n\n        <ion-item>\n\n          <ion-label stacked> సెలెక్ట్ డినామినేషన్ మోడల్</ion-label>\n\n          <ion-select formControlName="denomation_id" (ionChange)="serachgender($event, 1)">\n\n            <ion-option value="" disabled selected>డినామినేషన్  ఎంచుకోండి</ion-option>\n\n            <ion-option *ngFor="let i of denomation" [value]="i.id">{{ i.denomation_name }}</ion-option>\n\n          </ion-select>\n\n        </ion-item>\n\n      </ion-col>\n\n      <ion-col col-12>\n\n        <ion-item>\n\n          <ion-label stacked> సేవలు</ion-label>\n\n          <ion-select formControlName="ministry_id" (ionChange)="serachgender($event, 2)">\n\n            <ion-option value="" disabled selected>సేవ ఎంచుకోండి</ion-option>\n\n            <ion-option *ngFor="let i of ministryname" [value]="i.id">{{ i.ministryname }}</ion-option>\n\n          </ion-select>\n\n        </ion-item>\n\n      </ion-col>\n\n      <ion-col col-12>\n\n        <ion-item>\n\n          <ion-label stacked> జెండర్</ion-label>\n\n          <ion-select formControlName="gender" (ionChange)="serachgender($event, 3)">\n\n            <ion-option value="" disabled selected>జెండర్ ఎంచుకోండి</ion-option>\n\n            <ion-option value="Male">పురుషుడు</ion-option>\n\n            <ion-option value="Female">స్త్రీ</ion-option>\n\n\n\n\n\n            <ion-option value="transgender">ట్రాన్స్ జెండర్</ion-option>\n\n          </ion-select>\n\n        </ion-item>\n\n      </ion-col>\n\n      <ion-col col-12>\n\n        <ion-item>\n\n          <ion-label stacked>మీ వివాహ స్థితి</ion-label>\n\n          <ion-select formControlName="status" (ionChange)="serachcaste($event, 4)">\n\n            <ion-option value="" disabled selected>మీ వివాహ స్థితి ఎంచుకోండి</ion-option>\n\n            <ion-option value="వివాహం కాలేదు">వివాహం కాలేదు</ion-option>\n\n            <ion-option value="వివాహం అయినది">వివాహం అయినది</ion-option>\n\n            <ion-option value="విడాకులు అయినది">విడాకులు అయినది</ion-option>\n\n          </ion-select>\n\n        </ion-item>\n\n      </ion-col>\n\n      <ion-col col-12>\n\n        <ion-item>\n\n          <ion-label stacked> జాతి</ion-label>\n\n          <ion-select formControlName="caste" (ionChange)="serach($event, 5)">\n\n            <ion-option value="" disabled selected>జాతి ఎంచుకోండి</ion-option>\n\n            <ion-option value="SC">జాతి లేదు</ion-option>\n\n            <ion-option value="SC">ఎస్సి</ion-option>\n\n            <ion-option value="ST">ఎస్టి</ion-option>\n\n            <ion-option value="BC">బీసీ - ఏ</ion-option>\n\n            <ion-option value="BC">బీసీ - బీ</ion-option>\n\n            <ion-option value="BC">బీసీ - సీ</ion-option>\n\n            <ion-option value="BC">బీసీ - డీ</ion-option>\n\n            <ion-option value="BC">బీసీ - ఇ</ion-option>\n\n            <ion-option value="OC">ఒసీ</ion-option>\n\n          </ion-select>\n\n        </ion-item>\n\n      </ion-col>\n\n      <ion-col col-12>\n\n        <ion-item>\n\n          <ion-label stacked> ఆధ్యాత్మిక స్థితి</ion-label>\n\n          <ion-select formControlName="spirti" (ionChange)="spirit($event, 6)">\n\n            <ion-option value="" disabled selected>ఇక్కడ క్లిక్ చేసి ఎంచుకోండి</ion-option>\n\n            <ion-option value="practicingchristian">అభ్యాస చేసే క్రిస్తవుడు</ion-option>\n\n            <ion-option value="nominalchristian">పేరు కేవలం క్రిస్తవుడు</ion-option>\n\n            <ion-option value="festivalchristian">పండుగ క్రిస్తవుడు</ion-option>\n\n            <ion-option value="justbelievingjesus">కేవలం యేసుని నమ్మినట్లే</ion-option>\n\n          </ion-select>\n\n        </ion-item>\n\n      </ion-col>\n\n      <ion-col col-12>\n\n        <ion-item>\n\n          <ion-label stacked>రాష్ట్రం / State</ion-label>\n\n          <ion-select formControlName="state_id" (ionChange)="onStateChange($event)">\n\n            <ion-option value="" disabled selected>రాష్ట్రం ఎంచుకోండి</ion-option>\n\n            <ion-option value="1">ఆంధ్రప్రదేశ్ (AP)</ion-option>\n\n            <ion-option value="2">తెలంగాణ (TG)</ion-option>\n\n          </ion-select>\n\n        </ion-item>\n\n      </ion-col>\n\n      <ion-col col-12>\n\n        <ion-item>\n\n          <ion-label stacked> జిల్లాలను ఎంచుకోండి</ion-label>\n\n          <ion-select formControlName="district_id" [disabled]="!form.get(\'state_id\').value" (ionChange)="getconstency($event)">\n\n            <ion-option value="" disabled selected>జిల్లాలను ఎంచుకోండి</ion-option>\n\n            <ion-option *ngFor="let item of districts" [value]="item.id">{{ item.distrct_nm }}</ion-option>\n\n          </ion-select>\n\n        </ion-item>\n\n      </ion-col>\n\n      <ion-col col-12>\n\n        <ion-item>\n\n          <ion-label stacked> ఎన్నికల మండలాను ఎంచుకోండి</ion-label>\n\n          <ion-select formControlName="constenncy_id" [disabled]="!form.get(\'district_id\').value" (ionChange)="getmandals($event)">\n\n            <ion-option value="" disabled selected>ఎన్నికల మండలాను ఎంచుకోండి</ion-option>\n\n            <ion-option *ngFor="let item of constituency" [value]="item.id">{{ item.const_nm }}</ion-option>\n\n          </ion-select>\n\n        </ion-item>\n\n      </ion-col>\n\n      <ion-col col-12>\n\n        <ion-item>\n\n          <ion-label stacked> మండలాలను ఎంచుకోండి</ion-label>\n\n          <ion-select formControlName="mandal_id" [disabled]="!form.get(\'constenncy_id\').value" (ionChange)="gepanchayati($event)">\n\n            <ion-option value="" disabled selected>మండలాలను ఎంచుకోండి</ion-option>\n\n            <ion-option *ngFor="let item of mandals" [value]="item.id">{{ item.mndl_nm }}</ion-option>\n\n          </ion-select>\n\n        </ion-item>\n\n      </ion-col>\n\n      <ion-col col-12>\n\n        <ion-item>\n\n          <ion-label stacked> పంచాయతీ ఎంచుకోండి</ion-label>\n\n          <ion-select formControlName="panchayati_id" [disabled]="!form.get(\'mandal_id\').value" (ionChange)="searchvillages($event)">\n\n            <ion-option value="" disabled selected>పంచాయతీ ఎంచుకోండి</ion-option>\n\n            <ion-option *ngFor="let item of panchayati" [value]="item.id">{{ item.pnchyt_nm }}</ion-option>\n\n          </ion-select>\n\n        </ion-item>\n\n      </ion-col>\n\n      <ion-col col-12>\n\n        <button ion-button block color="secondary" (click)="search()">శోధించు</button>\n\n      </ion-col>\n\n    </ion-row>\n\n  </form>\n\n\n\n  <ion-row>\n\n    <ion-col col-12 *ngFor="let item of marriagedata">\n\n      <ion-card>\n\n        <img src="{{item.image}}" style="width:100%;height: 250px;"  onerror="this.onerror=null;this.src=\'assets/icon/svg/image.svg\';">\n\n        <table class="styled-table" style="text-transform: capitalize;">\n\n          <tbody>\n\n            <tr>\n\n              <th>పేరు</th>\n\n              <td><strong>{{item.name}}</strong></td>\n\n            </tr>\n\n            <tr>\n\n              <th>పని</th>\n\n              <td><strong>{{item.work}}</strong></td>\n\n            </tr>\n\n            <tr>\n\n              <th>చిరునామా</th>\n\n              <td><strong>{{item.address}}</strong></td>\n\n            </tr>\n\n            <tr >\n\n              <th >రంగు</th>\n\n              <td ><strong>{{item.color}}</strong></td>\n\n            </tr>\n\n            <tr >\n\n              <th >ఎత్తు</th>\n\n              <td ><strong>{{item.height}}</strong></td>\n\n            </tr>\n\n            <tr >\n\n              <th >జెండర్</th>\n\n              <td ><strong>{{item.gender}}</strong></td>\n\n            </tr>\n\n            <tr >\n\n              <th >పుట్టిన తేదీ</th>\n\n              <td ><strong>{{item.dob}}</strong></td>\n\n            </tr>\n\n            <tr >\n\n              <th >మీ వివాహ స్థితి</th>\n\n              <td ><strong>{{item.status}}</strong></td>\n\n            </tr>\n\n            <tr >\n\n              <th >స్థలం</th>\n\n              <td ><strong>{{item.location}}</strong></td>\n\n            </tr>\n\n            <tr >\n\n              <th >వివరణ</th>\n\n              <td ><strong>{{item.description}}</strong></td>\n\n            </tr>\n\n            <tr >\n\n              <th >ఉప జాతి</th>\n\n              <td ><strong>{{item.subcaste}}</strong></td>\n\n            </tr>\n\n            <tr >\n\n              <th >చర్యలు</th>\n\n              <td >\n\n                <a href="{{item.location}}" class="icon-link"><ion-icon name="location"></ion-icon></a>\n\n                <a href="tel:+91{{item.phonenumber}}" class="icon-link"><ion-icon name="call"></ion-icon></a>\n\n              </td>\n\n            </tr>\n\n          </tbody>\n\n        </table>\n\n\n\n      </ion-card>\n\n    </ion-col>\n\n  </ion-row>\n\n\n\n</ion-content>\n\n'/*ion-inline-end:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\marriage\marriage.html"*/,
         }),
-        __metadata("design:paramtypes", [__WEBPACK_IMPORTED_MODULE_1_ionic_angular__["s" /* NavController */],
-            __WEBPACK_IMPORTED_MODULE_2__angular_forms__["a" /* FormBuilder */],
-            __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["b" /* AlertController */],
-            __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["o" /* LoadingController */],
-            __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["w" /* ToastController */],
-            __WEBPACK_IMPORTED_MODULE_3__providers_service_service__["a" /* ServiceProvider */]])
-    ], InvestorPage);
-    return InvestorPage;
+        __metadata("design:paramtypes", [__WEBPACK_IMPORTED_MODULE_1_ionic_angular__["s" /* NavController */], __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["t" /* NavParams */], __WEBPACK_IMPORTED_MODULE_2__angular_forms__["a" /* FormBuilder */], __WEBPACK_IMPORTED_MODULE_3__providers_service_service__["a" /* ServiceProvider */], __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["o" /* LoadingController */]])
+    ], MarriagePage);
+    return MarriagePage;
 }());
 
-//# sourceMappingURL=investor.js.map
+//# sourceMappingURL=marriage.js.map
 
 /***/ })
 

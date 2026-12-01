@@ -1,0 +1,204 @@
+page-hospitals {
+  font-family: 'Ramabhadra', sans-serif !important;
+
+  .pagecss {
+    background-color: #f1f5f9;
+  }
+
+  .scroll-content {
+    padding-top: env(safe-area-inset-top, 0px) !important;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)) !important;
+    overflow-x: hidden !important;
+  }
+
+  .dir-wrapper {
+    padding: 10px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .dir-banner {
+    background: linear-gradient(135deg, #00548F, #0d9488);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .banner-title {
+    font-size: 15px;
+    font-weight: bold;
+  }
+
+  .banner-sub {
+    font-size: 11px;
+    opacity: 0.9;
+  }
+
+  .reg-shortcut-btn {
+    font-weight: bold !important;
+    min-height: 38px !important;
+    border-radius: 8px !important;
+    color: #00548F !important;
+  }
+
+  .filter-box {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  }
+
+  .filter-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 4px 4px 6px;
+  }
+
+  .result-count {
+    font-size: 12px;
+    color: #334155;
+  }
+
+  .filter-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-top: 8px;
+    padding-left: 10px;
+    min-height: 52px;
+  }
+
+  .empty-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 28px 16px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .hospital-card {
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 14px rgba(0, 84, 143, 0.09);
+    border: 1px solid #e2e8f0;
+  }
+
+  .card-top {
+    background: linear-gradient(135deg, #00548F, #1e40af);
+    color: #ffffff;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .card-title-group {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .hospital-name {
+    font-size: 15px;
+    font-weight: bold;
+    word-break: break-word;
+  }
+
+  .hospital-reg {
+    font-size: 11px;
+    color: #dbeafe;
+    margin-top: 2px;
+  }
+
+  .beds-badge {
+    background: #fbbf24;
+    color: #0f172a;
+    font-weight: bold;
+    font-size: 11.5px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+
+  .card-body {
+    padding: 12px 14px;
+  }
+
+  .meta-line {
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: #1e293b;
+    word-break: break-word;
+  }
+
+  .meta-label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #64748b;
+    display: block;
+    text-transform: uppercase;
+  }
+
+  .meta-value {
+    font-weight: 600;
+    color: #0f172a;
+  }
+
+  .tags-section {
+    margin-top: 8px;
+  }
+
+  .tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 4px;
+  }
+
+  .tag-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 10px;
+  }
+
+  .tag-blue {
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+
+  .tag-green {
+    background: #dcfce7;
+    color: #15803d;
+  }
+
+  .address-box {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .loc-line {
+    font-size: 12.5px;
+    font-weight: bold;
+    color: #0f172a;
+    margin-bottom: 2px;
+  }
+
+  .addr-line {
+    font-size: 12px;
+    color: #475569;
+    line-height: 1.45;
+    word-break: break-word;
+  }
+}

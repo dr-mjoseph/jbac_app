@@ -1,0 +1,149 @@
+<ion-header>
+  <ion-navbar color="primary">
+    <ion-title style="text-align: center; font-size: 15px;">
+      <b>క్రిస్టియన్ ఆసుపత్రి నమోదు</b>
+    </ion-title>
+    <ion-buttons end>
+      <button ion-button icon-only (click)="gotohome()">
+        <ion-icon name="home"></ion-icon>
+      </button>
+    </ion-buttons>
+  </ion-navbar>
+</ion-header>
+
+<ion-content class="pagecss">
+  <div class="form-card">
+    <div class="header-box">
+      <div style="font-size: 30px; margin-bottom: 4px;">🏥</div>
+      <h3 style="margin: 0; font-size: 16px; font-weight: bold;">క్రిస్టియన్ ఆసుపత్రి రిజిస్ట్రేషన్</h3>
+      <p style="margin: 4px 0 0 0; font-size: 11.5px; opacity: 0.92;">
+        Christian Hospital Registration — Owner, Medical Services &amp; Location Details
+      </p>
+    </div>
+
+    <form [formGroup]="hospitalForm" (ngSubmit)="submitHospital()">
+
+      <div class="section-heading">1. యజమాని &amp; వైద్యుని వివరాలు (Owner &amp; Doctor Details)</div>
+
+      <ion-item class="custom-item">
+        <ion-label stacked>యజమాని పేరు (Name of the Owner) <span class="req">*</span></ion-label>
+        <ion-input type="text" formControlName="owner_name" placeholder="e.g. Dr. Samuel Paul"></ion-input>
+      </ion-item>
+
+      <ion-item class="custom-item">
+        <ion-label stacked>విద్యార్హత (Qualification) <span class="req">*</span></ion-label>
+        <ion-input type="text" formControlName="qualification" placeholder="e.g. MBBS, MD, MS"></ion-input>
+      </ion-item>
+
+      <ion-item class="custom-item">
+        <ion-label stacked>డాక్టర్ రిజిస్ట్రేషన్ నంబర్ (Doctor's Reg No) <span class="req">*</span></ion-label>
+        <ion-input type="text" formControlName="doctor_reg_number" placeholder="e.g. APMC/FMR/2018/10452"></ion-input>
+      </ion-item>
+
+      <ion-item class="custom-item">
+        <ion-label stacked>డాక్టర్ డినామినేషన్ (Christian Denomination) <span class="req">*</span></ion-label>
+        <ion-select formControlName="denomination_id" (ionChange)="onDenominationChange($event)"
+                    okText="ఎంచుకోండి" cancelText="రద్దు" placeholder="డినామినేషన్ ఎంచుకోండి">
+          <ion-option *ngFor="let item of denominations" [value]="item.id">{{ item.denomation_name }}</ion-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item class="custom-item" *ngIf="showOtherDenomination">
+        <ion-label stacked>ఇతర డినామినేషన్ పేరు (Specify Denomination) <span class="req">*</span></ion-label>
+        <ion-input type="text" formControlName="denomination_other" placeholder="Enter your denomination name"></ion-input>
+      </ion-item>
+
+      <div class="section-heading">2. ఆసుపత్రి వివరాలు &amp; సేవలు (Hospital Profile &amp; Services)</div>
+
+      <ion-item class="custom-item">
+        <ion-label stacked>ఆసుపత్రి పేరు (Hospital Name) <span class="req">*</span></ion-label>
+        <ion-input type="text" formControlName="hospital_name" placeholder="e.g. Bethesda Mission Hospital"></ion-input>
+      </ion-item>
+
+      <ion-item class="custom-item">
+        <ion-label stacked>ఆసుపత్రి రిజిస్ట్రేషన్ నంబర్ (Hospital Reg No) <span class="req">*</span></ion-label>
+        <ion-input type="text" formControlName="hospital_reg_number" placeholder="e.g. CEA-AP-2021-5521"></ion-input>
+      </ion-item>
+
+      <ion-item class="custom-item">
+        <ion-label stacked>అందించే వైద్య సేవలు (Services Offered - Multi-select) <span class="req">*</span></ion-label>
+        <ion-select formControlName="services_offered" multiple="true"
+                    (ionChange)="onServicesChange($event)"
+                    okText="ఎంచుకోండి" cancelText="రద్దు" placeholder="OPD, IPD, ICU, Emergency...">
+          <ion-option *ngFor="let srv of serviceOptions" [value]="srv">{{ srv }}</ion-option>
+        </ion-select>
+      </ion-item>
+
+      <div class="chip-wrap" *ngIf="selectedServices.length > 0">
+        <span class="chip-pill chip-blue" *ngFor="let srv of selectedServices" tappable (click)="removeService(srv)">
+          {{ srv }} ×
+        </span>
+      </div>
+
+      <!-- Specializations Multi-Select Tags & Custom Entry -->
+      <div class="spec-box">
+        <div class="spec-title">
+          స్పెషలైజేషన్స్ (Specializations) <span class="req">*</span>
+        </div>
+        <div class="spec-hint">ట్యాగ్‌లపై నొక్కి ఎంచుకోండి లేదా కొత్తది జత చేయండి:</div>
+        <div class="chip-wrap">
+          <button type="button" *ngFor="let spec of specializationOptions"
+                  class="spec-btn"
+                  [class.spec-btn-active]="isSpecializationSelected(spec)"
+                  (click)="toggleSpecialization(spec)">
+            {{ isSpecializationSelected(spec) ? '✓ ' : '+ ' }}{{ spec }}
+          </button>
+        </div>
+        <div class="custom-spec-row">
+          <input type="text" [(ngModel)]="customSpecializationInput" [ngModelOptions]="{standalone: true}"
+                 class="custom-spec-input" placeholder="Other specialization (e.g. Neonatology)">
+          <button type="button" class="custom-spec-add-btn" (click)="addCustomSpecialization()">+ Add</button>
+        </div>
+        <div class="chip-wrap" *ngIf="selectedSpecializations.length > 0">
+          <span class="chip-pill chip-green" *ngFor="let spec of selectedSpecializations" tappable (click)="removeSpecialization(spec)">
+            {{ spec }} ×
+          </span>
+        </div>
+      </div>
+
+      <ion-item class="custom-item">
+        <ion-label stacked>మొత్తం పడకల సామర్థ్యం (Total Beds Capacity) <span class="req">*</span></ion-label>
+        <ion-input type="number" inputmode="numeric" min="1" formControlName="total_beds" placeholder="e.g. 50"></ion-input>
+      </ion-item>
+
+      <div class="section-heading">3. ప్రాంతం &amp; పూర్తి చిరునామా (Location &amp; Address)</div>
+
+      <ion-item class="custom-item">
+        <ion-label stacked>రాష్ట్రం (State) <span class="req">*</span></ion-label>
+        <ion-select formControlName="state_name" (ionChange)="onStateChange($event)"
+                    okText="ఎంచుకోండి" cancelText="రద్దు" placeholder="రాష్ట్రాన్ని ఎంచుకోండి (Select State)">
+          <ion-option *ngFor="let st of indianStates" [value]="st.name">{{ st.name }}</ion-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item class="custom-item">
+        <ion-label stacked>జిల్లా (District) <span class="req">*</span></ion-label>
+        <ion-select formControlName="district_name"
+                    [disabled]="availableDistricts.length === 0"
+                    okText="ఎంచుకోండి" cancelText="రద్దు"
+                    [placeholder]="availableDistricts.length > 0 ? 'జిల్లాను ఎంచుకోండి (Select District)' : 'ముందుగా రాష్ట్రాన్ని ఎంచుకోండి'">
+          <ion-option *ngFor="let d of availableDistricts" [value]="d.name">{{ d.name }}</ion-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item class="custom-item">
+        <ion-label stacked>పూర్తి చిరునామా (Hospital Address) <span class="req">*</span></ion-label>
+        <ion-textarea rows="3" formControlName="address" placeholder="Door No, Street, Town / City, Pincode"></ion-textarea>
+      </ion-item>
+
+      <div class="action-bar">
+        <button ion-button block type="submit" class="submit-btn">
+          ఆసుపత్రిని నమోదు చేయండి (Submit Registration)
+        </button>
+        <button ion-button block outline type="button" class="reset-btn" (click)="resetFormCompletely()">
+          రీసెట్ (Reset Form)
+        </button>
+      </div>
+    </form>
+  </div>
+</ion-content>

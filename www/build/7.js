@@ -1,14 +1,14 @@
 webpackJsonp([7],{
 
-/***/ 461:
+/***/ 434:
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 Object.defineProperty(__webpack_exports__, "__esModule", { value: true });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "WingcommandPageModule", function() { return WingcommandPageModule; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "HospitalsPageModule", function() { return HospitalsPageModule; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_0__angular_core__ = __webpack_require__(0);
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_1_ionic_angular__ = __webpack_require__(24);
-/* harmony import */ var __WEBPACK_IMPORTED_MODULE_2__wingcommand__ = __webpack_require__(520);
+/* harmony import */ var __WEBPACK_IMPORTED_MODULE_2__hospitals__ = __webpack_require__(497);
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -18,34 +18,507 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 
 
 
-var WingcommandPageModule = /** @class */ (function () {
-    function WingcommandPageModule() {
+var HospitalsPageModule = /** @class */ (function () {
+    function HospitalsPageModule() {
     }
-    WingcommandPageModule = __decorate([
+    HospitalsPageModule = __decorate([
         Object(__WEBPACK_IMPORTED_MODULE_0__angular_core__["I" /* NgModule */])({
             declarations: [
-                __WEBPACK_IMPORTED_MODULE_2__wingcommand__["a" /* WingcommandPage */],
+                __WEBPACK_IMPORTED_MODULE_2__hospitals__["a" /* HospitalsPage */],
             ],
             imports: [
-                __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["n" /* IonicPageModule */].forChild(__WEBPACK_IMPORTED_MODULE_2__wingcommand__["a" /* WingcommandPage */]),
+                __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["n" /* IonicPageModule */].forChild(__WEBPACK_IMPORTED_MODULE_2__hospitals__["a" /* HospitalsPage */]),
             ],
         })
-    ], WingcommandPageModule);
-    return WingcommandPageModule;
+    ], HospitalsPageModule);
+    return HospitalsPageModule;
 }());
 
-//# sourceMappingURL=wingcommand.module.js.map
+//# sourceMappingURL=hospitals.module.js.map
 
 /***/ }),
 
-/***/ 520:
+/***/ 466:
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "a", function() { return WingcommandPage; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "b", function() { return HOSPITAL_SERVICES_OPTIONS; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "c", function() { return HOSPITAL_SPECIALIZATION_OPTIONS; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "a", function() { return FALLBACK_HOSPITAL_DENOMINATIONS; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "d", function() { return INDIAN_STATES_AND_DISTRICTS; });
+var HOSPITAL_SERVICES_OPTIONS = [
+    'OPD',
+    'IPD',
+    'Emergency / 24x7',
+    'ICU',
+    'NICU / PICU',
+    'Maternity & Delivery',
+    'Diagnostics / Lab',
+    'Radiology / X-Ray / CT / MRI',
+    'Pharmacy',
+    'Surgery / Operation Theatre',
+    'Physiotherapy',
+    'Dental Care',
+    'Eye Care / Ophthalmology',
+    'Dialysis Unit',
+    'Ambulance Service',
+    'Blood Bank',
+    'Outreach / Medical Camps',
+    'Other'
+];
+var HOSPITAL_SPECIALIZATION_OPTIONS = [
+    'General Medicine',
+    'Cardiology',
+    'Pediatrics',
+    'Orthopedics',
+    'Gynecology & Obstetrics',
+    'General Surgery',
+    'Neurology',
+    'ENT',
+    'Dermatology',
+    'Ophthalmology',
+    'Psychiatry & Counselling',
+    'Urology',
+    'Nephrology',
+    'Pulmonology',
+    'Oncology',
+    'Gastroenterology',
+    'Emergency Medicine',
+    'Family Medicine',
+    'Diabetology'
+];
+var FALLBACK_HOSPITAL_DENOMINATIONS = [
+    { id: 1, denomation_name: 'అసెంబ్లీ ఆఫ్ గాడ్-Assembly of God' },
+    { id: 2, denomation_name: 'బాప్టిస్ట్-BAPTIST' },
+    { id: 3, denomation_name: 'బైబిల్ మిషన్-Bible Mission' },
+    { id: 4, denomation_name: 'బ్రదరన్-Bretheran' },
+    { id: 5, denomation_name: 'చర్చ్ అఫ్ క్రైస్ట్-Church of Christ' },
+    { id: 6, denomation_name: 'సిఎస్ఐ-CSI' },
+    { id: 7, denomation_name: 'ఎవాంజలికల్ ఫెలోషిప్-Evangilical Fellowship' },
+    { id: 8, denomation_name: 'గోదావరి డెల్టా మిషన్(GDM)-Godavari Delta Mission' },
+    { id: 9, denomation_name: 'హెబ్రోను-HEBRON' },
+    { id: 10, denomation_name: 'యెహోవా సాక్షులు-Jehova Witness' },
+    { id: 11, denomation_name: 'లూథరన్-LUTHERAN' },
+    { id: 12, denomation_name: 'ఆర్థడాక్స్-Orthodox' },
+    { id: 13, denomation_name: 'పెంతికోస్తు-Penticost' },
+    { id: 14, denomation_name: 'కాథలిక్కులు-Catholics' },
+    { id: 15, denomation_name: 'సాల్వేషన్ ఆర్మీ-SALVATION ARMY' },
+    { id: 16, denomation_name: 'సెవెంత్ డే-Seventh Day' },
+    { id: 17, denomation_name: 'ది పెంటికోస్టల్ మిషన్(TPM)-The Penticostal Mission' },
+    { id: 18, denomation_name: 'ఇతర డినామినేషన్-Other Denomination' }
+];
+var INDIAN_STATES_AND_DISTRICTS = [
+    {
+        id: 1,
+        code: 'AP',
+        name: 'Andhra Pradesh (ఆంధ్రప్రదేశ్)',
+        districts: [
+            'Alluri Sitharama Raju', 'Anakapalli', 'Anantapur', 'Annamayya', 'Bapatla',
+            'Chittoor', 'Dr. B.R. Ambedkar Konaseema', 'East Godavari', 'Eluru', 'Guntur',
+            'Kakinada', 'Krishna', 'Kurnool', 'Nandyal', 'NTR', 'Palnadu',
+            'Parvathipuram Manyam', 'Prakasam', 'Sri Potti Sriramulu Nellore',
+            'Sri Sathya Sai', 'Srikakulam', 'Tirupati', 'Visakhapatnam',
+            'Vizianagaram', 'West Godavari', 'YSR Kadapa'
+        ]
+    },
+    {
+        id: 2,
+        code: 'TG',
+        name: 'Telangana (తెలంగాణ)',
+        districts: [
+            'Adilabad', 'Bhadradri Kothagudem', 'Hanumakonda', 'Hyderabad', 'Jagtial',
+            'Jangaon', 'Jayashankar Bhupalpally', 'Jogulamba Gadwal', 'Kamareddy',
+            'Karimnagar', 'Khammam', 'Kumuram Bheem Asifabad', 'Mahabubabad',
+            'Mahabubnagar', 'Mancherial', 'Medak', 'Medchal-Malkajgiri', 'Mulugu',
+            'Nagarkurnool', 'Nalgonda', 'Narayanpet', 'Nirmal', 'Nizamabad',
+            'Peddapalli', 'Rajanna Sircilla', 'Ranga Reddy', 'Sangareddy', 'Siddipet',
+            'Suryapet', 'Vikarabad', 'Wanaparthy', 'Warangal', 'Yadadri Bhuvanagiri'
+        ]
+    },
+    {
+        id: 3,
+        code: 'KA',
+        name: 'Karnataka',
+        districts: [
+            'Bagalkot', 'Ballari', 'Belagavi', 'Bengaluru Rural', 'Bengaluru Urban',
+            'Bidar', 'Chamarajanagara', 'Chikkaballapura', 'Chikkamagaluru',
+            'Chitradurga', 'Dakshina Kannada', 'Davanagere', 'Dharwad', 'Gadag',
+            'Hassan', 'Haveri', 'Kalaburagi', 'Kodagu', 'Kolar', 'Koppal',
+            'Mandya', 'Mysuru', 'Raichur', 'Ramanagara', 'Shivamogga', 'Tumakuru',
+            'Udupi', 'Uttara Kannada', 'Vijayanagara', 'Vijayapura', 'Yadgir'
+        ]
+    },
+    {
+        id: 4,
+        code: 'TN',
+        name: 'Tamil Nadu',
+        districts: [
+            'Ariyalur', 'Chengalpattu', 'Chennai', 'Coimbatore', 'Cuddalore',
+            'Dharmapuri', 'Dindigul', 'Erode', 'Kallakurichi', 'Kancheepuram',
+            'Kanniyakumari', 'Karur', 'Krishnagiri', 'Madurai', 'Mayiladuthurai',
+            'Nagapattinam', 'Namakkal', 'Nilgiris', 'Perambalur', 'Pudukkottai',
+            'Ramanathapuram', 'Ranipet', 'Salem', 'Sivaganga', 'Tenkasi',
+            'Thanjavur', 'Theni', 'Thoothukudi', 'Tiruchirappalli', 'Tirunelveli',
+            'Tirupathur', 'Tiruppur', 'Tiruvallur', 'Tiruvannamalai', 'Tiruvarur',
+            'Vellore', 'Viluppuram', 'Virudhunagar'
+        ]
+    },
+    {
+        id: 5,
+        code: 'KL',
+        name: 'Kerala',
+        districts: [
+            'Alappuzha', 'Ernakulam', 'Idukki', 'Kannur', 'Kasaragod', 'Kollam',
+            'Kottayam', 'Kozhikode', 'Malappuram', 'Palakkad', 'Pathanamthitta',
+            'Thiruvananthapuram', 'Thrissur', 'Wayanad'
+        ]
+    },
+    {
+        id: 6,
+        code: 'MH',
+        name: 'Maharashtra',
+        districts: [
+            'Ahmednagar', 'Akola', 'Amravati', 'Aurangabad (Chhatrapati Sambhajinagar)',
+            'Beed', 'Bhandara', 'Buldhana', 'Chandrapur', 'Dhule', 'Gadchiroli',
+            'Gondia', 'Hingoli', 'Jalgaon', 'Jalna', 'Kolhapur', 'Latur',
+            'Mumbai City', 'Mumbai Suburban', 'Nagpur', 'Nanded', 'Nandurbar',
+            'Nashik', 'Osmanabad (Dharashiv)', 'Palghar', 'Parbhani', 'Pune',
+            'Raigad', 'Ratnagiri', 'Sangli', 'Satara', 'Sindhudurg', 'Solapur',
+            'Thane', 'Wardha', 'Washim', 'Yavatmal'
+        ]
+    },
+    {
+        id: 7,
+        code: 'OD',
+        name: 'Odisha',
+        districts: [
+            'Angul', 'Balangir', 'Balasore', 'Bargarh', 'Bhadrak', 'Boudh',
+            'Cuttack', 'Deogarh', 'Dhenkanal', 'Gajapati', 'Ganjam',
+            'Jagatsinghpur', 'Jajpur', 'Jharsuguda', 'Kalahandi', 'Kandhamal',
+            'Kendrapara', 'Kendujhar', 'Khordha', 'Koraput', 'Malkangiri',
+            'Mayurbhanj', 'Nabarangpur', 'Nayagarh', 'Nuapada', 'Puri',
+            'Rayagada', 'Sambalpur', 'Subarnapur', 'Sundargarh'
+        ]
+    },
+    {
+        id: 8,
+        code: 'CG',
+        name: 'Chhattisgarh',
+        districts: [
+            'Balod', 'Baloda Bazar', 'Balrampur', 'Bastar', 'Bemetara', 'Bijapur',
+            'Bilaspur', 'Dantewada', 'Dhamtari', 'Durg', 'Gariaband',
+            'Gaurela-Pendra-Marwahi', 'Janjgir-Champa', 'Jashpur', 'Kabirdham',
+            'Kanker', 'Khairagarh-Chhuikhadan-Gandai', 'Kondagaon', 'Korba',
+            'Korea', 'Mahasamund', 'Manendragarh-Chirmiri-Bharatpur',
+            'Mohla-Manpur-Ambagarh Chowki', 'Mungeli', 'Narayanpur', 'Raigarh',
+            'Raipur', 'Rajnandgaon', 'Sakti', 'Sarangarh-Bilaigarh', 'Sukma',
+            'Surajpur', 'Surguja'
+        ]
+    },
+    {
+        id: 9,
+        code: 'MP',
+        name: 'Madhya Pradesh',
+        districts: [
+            'Agar Malwa', 'Alirajpur', 'Anuppur', 'Ashoknagar', 'Balaghat',
+            'Barwani', 'Betul', 'Bhind', 'Bhopal', 'Burhanpur', 'Chhatarpur',
+            'Chhindwara', 'Damoh', 'Datia', 'Dewas', 'Dhar', 'Dindori', 'Guna',
+            'Gwalior', 'Harda', 'Indore', 'Jabalpur', 'Jhabua', 'Katni',
+            'Khandwa', 'Khargone', 'Maihar', 'Mandla', 'Mandsaur', 'Mauganj',
+            'Morena', 'Narmadapuram', 'Narsinghpur', 'Neemuch', 'Niwari',
+            'Pandhurna', 'Panna', 'Raisen', 'Rajgarh', 'Ratlam', 'Rewa', 'Sagar',
+            'Satna', 'Sehore', 'Seoni', 'Shahdol', 'Shajapur', 'Sheopur',
+            'Shivpuri', 'Sidhi', 'Singrauli', 'Tikamgarh', 'Ujjain', 'Umaria',
+            'Vidisha'
+        ]
+    },
+    {
+        id: 10,
+        code: 'GJ',
+        name: 'Gujarat',
+        districts: [
+            'Ahmedabad', 'Amreli', 'Anand', 'Aravalli', 'Banaskantha', 'Bharuch',
+            'Bhavnagar', 'Botad', 'Chhota Udaipur', 'Dahod', 'Dang',
+            'Devbhoomi Dwarka', 'Gandhinagar', 'Gir Somnath', 'Jamnagar', 'Junagadh',
+            'Kheda', 'Kutch', 'Mahisagar', 'Mehsana', 'Morbi', 'Narmada',
+            'Navsari', 'Panchmahal', 'Patan', 'Porbandar', 'Rajkot', 'Sabarkantha',
+            'Surat', 'Surendranagar', 'Tapi', 'Vadodara', 'Valsad'
+        ]
+    },
+    {
+        id: 11,
+        code: 'RJ',
+        name: 'Rajasthan',
+        districts: [
+            'Ajmer', 'Alwar', 'Banswara', 'Baran', 'Barmer', 'Bharatpur',
+            'Bhilwara', 'Bikaner', 'Bundi', 'Chittorgarh', 'Churu', 'Dausa',
+            'Dholpur', 'Dungarpur', 'Hanumangarh', 'Jaipur', 'Jaisalmer', 'Jalore',
+            'Jhalawar', 'Jhunjhunu', 'Jodhpur', 'Karauli', 'Kota', 'Nagaur',
+            'Pali', 'Pratapgarh', 'Rajsamand', 'Sawai Madhopur', 'Sikar', 'Sirohi',
+            'Sri Ganganagar', 'Tonk', 'Udaipur'
+        ]
+    },
+    {
+        id: 12,
+        code: 'UP',
+        name: 'Uttar Pradesh',
+        districts: [
+            'Agra', 'Aligarh', 'Ambedkar Nagar', 'Amethi', 'Amroha', 'Auraiya',
+            'Ayodhya', 'Azamgarh', 'Baghpat', 'Bahraich', 'Ballia', 'Balrampur',
+            'Banda', 'Barabanki', 'Bareilly', 'Basti', 'Bhadohi', 'Bijnor',
+            'Budaun', 'Bulandshahr', 'Chandauli', 'Chitrakoot', 'Deoria', 'Etah',
+            'Etawah', 'Farrukhabad', 'Fatehpur', 'Firozabad', 'Gautam Buddha Nagar',
+            'Ghaziabad', 'Ghazipur', 'Gonda', 'Gorakhpur', 'Hamirpur', 'Hapur',
+            'Hardoi', 'Hathras', 'Jalaun', 'Jaunpur', 'Jhansi', 'Kannauj',
+            'Kanpur Dehat', 'Kanpur Nagar', 'Kasganj', 'Kaushambi', 'Kushinagar',
+            'Lakhimpur Kheri', 'Lalitpur', 'Lucknow', 'Maharajganj', 'Mahoba',
+            'Mainpuri', 'Mathura', 'Mau', 'Meerut', 'Mirzapur', 'Moradabad',
+            'Muzaffarnagar', 'Pilibhit', 'Pratapgarh', 'Prayagraj', 'Raebareli',
+            'Rampur', 'Saharanpur', 'Sambhal', 'Sant Kabir Nagar', 'Shahjahanpur',
+            'Shamli', 'Shravasti', 'Siddharthnagar', 'Sitapur', 'Sonbhadra',
+            'Sultanpur', 'Unnao', 'Varanasi'
+        ]
+    },
+    {
+        id: 13,
+        code: 'BR',
+        name: 'Bihar',
+        districts: [
+            'Araria', 'Arwal', 'Aurangabad', 'Banka', 'Begusarai', 'Bhagalpur',
+            'Bhojpur', 'Buxar', 'Darbhanga', 'East Champaran', 'Gaya', 'Gopalganj',
+            'Jamui', 'Jehanabad', 'Kaimur', 'Katihar', 'Khagaria', 'Kishanganj',
+            'Lakhisarai', 'Madhepura', 'Madhubani', 'Munger', 'Muzaffarpur',
+            'Nalanda', 'Nawada', 'Patna', 'Purnia', 'Rohtas', 'Saharsa',
+            'Samastipur', 'Saran', 'Sheikhpura', 'Sheohar', 'Sitamarhi', 'Siwan',
+            'Supaul', 'Vaishali', 'West Champaran'
+        ]
+    },
+    {
+        id: 14,
+        code: 'WB',
+        name: 'West Bengal',
+        districts: [
+            'Alipurduar', 'Bankura', 'Birbhum', 'Cooch Behar', 'Dakshin Dinajpur',
+            'Darjeeling', 'Hooghly', 'Howrah', 'Jalpaiguri', 'Jhargram',
+            'Kalimpong', 'Kolkata', 'Malda', 'Murshidabad', 'Nadia',
+            'North 24 Parganas', 'Paschim Bardhaman', 'Paschim Medinipur',
+            'Purba Bardhaman', 'Purba Medinipur', 'Purulia', 'South 24 Parganas',
+            'Uttar Dinajpur'
+        ]
+    },
+    {
+        id: 15,
+        code: 'JH',
+        name: 'Jharkhand',
+        districts: [
+            'Bokaro', 'Chatra', 'Deoghar', 'Dhanbad', 'Dumka', 'East Singhbhum',
+            'Garhwa', 'Giridih', 'Godda', 'Gumla', 'Hazaribagh', 'Jamtara',
+            'Khunti', 'Koderma', 'Latehar', 'Lohardaga', 'Pakur', 'Palamu',
+            'Ramgarh', 'Ranchi', 'Sahebganj', 'Seraikela Kharsawan', 'Simdega',
+            'West Singhbhum'
+        ]
+    },
+    {
+        id: 16,
+        code: 'AS',
+        name: 'Assam',
+        districts: [
+            'Bajali', 'Baksa', 'Barpeta', 'Biswanath', 'Bongaigaon', 'Cachar',
+            'Charaideo', 'Chirang', 'Darrang', 'Dhemaji', 'Dhubri', 'Dibrugarh',
+            'Dima Hasao', 'Goalpara', 'Golaghat', 'Hailakandi', 'Hojai', 'Jorhat',
+            'Kamrup', 'Kamrup Metropolitan', 'Karbi Anglong', 'Karimganj',
+            'Kokrajhar', 'Lakhimpur', 'Majuli', 'Morigaon', 'Nagaon', 'Nalbari',
+            'Sivasagar', 'Sonitpur', 'South Salmara-Mankachar', 'Tamulpur',
+            'Tinsukia', 'Udalguri', 'West Karbi Anglong'
+        ]
+    },
+    {
+        id: 17,
+        code: 'PB',
+        name: 'Punjab',
+        districts: [
+            'Amritsar', 'Barnala', 'Bathinda', 'Faridkot', 'Fatehgarh Sahib',
+            'Fazilka', 'Ferozepur', 'Gurdaspur', 'Hoshiarpur', 'Jalandhar',
+            'Kapurthala', 'Ludhiana', 'Malerkotla', 'Mansa', 'Moga', 'Mohali',
+            'Muktsar', 'Pathankot', 'Patiala', 'Rupnagar', 'Sangrur',
+            'Shaheed Bhagat Singh Nagar', 'Tarn Taran'
+        ]
+    },
+    {
+        id: 18,
+        code: 'HR',
+        name: 'Haryana',
+        districts: [
+            'Ambala', 'Bhiwani', 'Charkhi Dadri', 'Faridabad', 'Fatehabad',
+            'Gurugram', 'Hisar', 'Jhajjar', 'Jind', 'Kaithal', 'Karnal',
+            'Kurukshetra', 'Mahendragarh', 'Nuh', 'Palwal', 'Panchkula', 'Panipat',
+            'Rewari', 'Rohtak', 'Sirsa', 'Sonipat', 'Yamunanagar'
+        ]
+    },
+    {
+        id: 19,
+        code: 'UK',
+        name: 'Uttarakhand',
+        districts: [
+            'Almora', 'Bageshwar', 'Chamoli', 'Champawat', 'Dehradun', 'Haridwar',
+            'Nainital', 'Pauri Garhwal', 'Pithoragarh', 'Rudraprayag',
+            'Tehri Garhwal', 'Udham Singh Nagar', 'Uttarkashi'
+        ]
+    },
+    {
+        id: 20,
+        code: 'HP',
+        name: 'Himachal Pradesh',
+        districts: [
+            'Bilaspur', 'Chamba', 'Hamirpur', 'Kangra', 'Kinnaur', 'Kullu',
+            'Lahaul and Spiti', 'Mandi', 'Shimla', 'Sirmaur', 'Solan', 'Una'
+        ]
+    },
+    {
+        id: 21,
+        code: 'GA',
+        name: 'Goa',
+        districts: ['North Goa', 'South Goa']
+    },
+    {
+        id: 22,
+        code: 'TR',
+        name: 'Tripura',
+        districts: [
+            'Dhalai', 'Gomati', 'Khowai', 'North Tripura', 'Sepahijala',
+            'South Tripura', 'Unakoti', 'West Tripura'
+        ]
+    },
+    {
+        id: 23,
+        code: 'ML',
+        name: 'Meghalaya',
+        districts: [
+            'East Garo Hills', 'East Jaintia Hills', 'East Khasi Hills',
+            'Eastern West Khasi Hills', 'North Garo Hills', 'Ri-Bhoi',
+            'South Garo Hills', 'South West Garo Hills', 'South West Khasi Hills',
+            'West Garo Hills', 'West Jaintia Hills', 'West Khasi Hills'
+        ]
+    },
+    {
+        id: 24,
+        code: 'MN',
+        name: 'Manipur',
+        districts: [
+            'Bishnupur', 'Chandel', 'Churachandpur', 'Imphal East', 'Imphal West',
+            'Jiribam', 'Kakching', 'Kamjong', 'Kangpokpi', 'Noney', 'Pherzawl',
+            'Senapati', 'Tamenglong', 'Tengnoupal', 'Thoubal', 'Ukhrul'
+        ]
+    },
+    {
+        id: 25,
+        code: 'NL',
+        name: 'Nagaland',
+        districts: [
+            'Chumoukedima', 'Dimapur', 'Kiphire', 'Kohima', 'Longleng',
+            'Mokokchung', 'Mon', 'Niuland', 'Noklak', 'Peren', 'Phek',
+            'Shamator', 'Tseminyu', 'Tuensang', 'Wokha', 'Zunheboto'
+        ]
+    },
+    {
+        id: 26,
+        code: 'AR',
+        name: 'Arunachal Pradesh',
+        districts: [
+            'Anjaw', 'Changlang', 'Dibang Valley', 'East Kameng', 'East Siang',
+            'Itanagar Capital Complex', 'Kamle', 'Kra Daadi', 'Kurung Kumey',
+            'Lepa Rada', 'Lohit', 'Longding', 'Lower Dibang Valley', 'Lower Siang',
+            'Lower Subansiri', 'Namsai', 'Pakke Kessang', 'Papum Pare',
+            'Shi Yomi', 'Siang', 'Tawang', 'Tirap', 'Upper Siang',
+            'Upper Subansiri', 'West Kameng', 'West Siang'
+        ]
+    },
+    {
+        id: 27,
+        code: 'MZ',
+        name: 'Mizoram',
+        districts: [
+            'Aizawl', 'Champhai', 'Hnahthial', 'Khawzawl', 'Kolasib',
+            'Lawngtlai', 'Lunglei', 'Mamit', 'Saitual', 'Serchhip', 'Siaha'
+        ]
+    },
+    {
+        id: 28,
+        code: 'SK',
+        name: 'Sikkim',
+        districts: ['Gangtok', 'Gyalshing', 'Mangan', 'Namchi', 'Pakyong', 'Soreng']
+    },
+    {
+        id: 29,
+        code: 'DL',
+        name: 'Delhi (NCT)',
+        districts: [
+            'Central Delhi', 'East Delhi', 'New Delhi', 'North Delhi',
+            'North East Delhi', 'North West Delhi', 'Shahdara', 'South Delhi',
+            'South East Delhi', 'South West Delhi', 'West Delhi'
+        ]
+    },
+    {
+        id: 30,
+        code: 'PY',
+        name: 'Puducherry',
+        districts: ['Karaikal', 'Mahe', 'Puducherry', 'Yanam']
+    },
+    {
+        id: 31,
+        code: 'CH',
+        name: 'Chandigarh',
+        districts: ['Chandigarh']
+    },
+    {
+        id: 32,
+        code: 'JK',
+        name: 'Jammu & Kashmir',
+        districts: [
+            'Anantnag', 'Bandipora', 'Baramulla', 'Budgam', 'Doda', 'Ganderbal',
+            'Jammu', 'Kathua', 'Kishtwar', 'Kulgam', 'Kupwara', 'Poonch',
+            'Pulwama', 'Rajouri', 'Ramban', 'Reasi', 'Samba', 'Shopian',
+            'Srinagar', 'Udhampur'
+        ]
+    },
+    {
+        id: 33,
+        code: 'LA',
+        name: 'Ladakh',
+        districts: ['Kargil', 'Leh']
+    },
+    {
+        id: 34,
+        code: 'AN',
+        name: 'Andaman & Nicobar Islands',
+        districts: ['Nicobar', 'North and Middle Andaman', 'South Andaman']
+    },
+    {
+        id: 35,
+        code: 'DN',
+        name: 'Dadra & Nagar Haveli and Daman & Diu',
+        districts: ['Dadra and Nagar Haveli', 'Daman', 'Diu']
+    },
+    {
+        id: 36,
+        code: 'LD',
+        name: 'Lakshadweep',
+        districts: ['Lakshadweep']
+    }
+];
+//# sourceMappingURL=hospital_master_data.js.map
+
+/***/ }),
+
+/***/ 497:
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "a", function() { return HospitalsPage; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_0__angular_core__ = __webpack_require__(0);
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_1_ionic_angular__ = __webpack_require__(24);
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_2__providers_service_service__ = __webpack_require__(128);
+/* harmony import */ var __WEBPACK_IMPORTED_MODULE_3__providers_service_hospital_master_data__ = __webpack_require__(466);
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -58,429 +531,168 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 
 
 
-var WingcommandPage = /** @class */ (function () {
-    function WingcommandPage(navCtrl, navParams, service, alertCtrl, loadingCtrl) {
+
+var HospitalsPage = /** @class */ (function () {
+    function HospitalsPage(navCtrl, loadingCtrl, service, cdRef) {
         this.navCtrl = navCtrl;
-        this.navParams = navParams;
-        this.service = service;
-        this.alertCtrl = alertCtrl;
         this.loadingCtrl = loadingCtrl;
-        this.profiledata = [];
-        this.belearr = [];
-        this.studentarr = [];
-        this.pastorarr = [];
-        this.teacherarr = [];
-        this.formshow = 1;
-        this.selectedUserType = 'believer';
-        this.general = '';
-        this.generals = '';
-        this.leaders = '';
-        this.wingtypes = '';
-        this.cachedUserRes = null;
-        this.isShowDiv = true;
-        this.formshow = 1;
+        this.service = service;
+        this.cdRef = cdRef;
+        this.allHospitals = [];
+        this.filteredHospitals = [];
+        this.isLoading = false;
+        this.showFilters = true;
+        this.selectedState = '';
+        this.selectedDistrict = '';
+        this.selectedService = '';
+        this.searchTerm = '';
+        this.indianStates = __WEBPACK_IMPORTED_MODULE_3__providers_service_hospital_master_data__["d" /* INDIAN_STATES_AND_DISTRICTS */];
+        this.availableDistricts = [];
+        this.serviceOptions = __WEBPACK_IMPORTED_MODULE_3__providers_service_hospital_master_data__["b" /* HOSPITAL_SERVICES_OPTIONS */].slice();
     }
-    WingcommandPage.prototype.resolveLeaderHierarchyStep = function (u) {
-        if (!u)
-            return 0;
-        var raw = String((u.generaltype !== undefined && u.generaltype !== null) ? u.generaltype : '').trim();
-        var lower = raw.toLowerCase();
-        if (raw.indexOf('రాష్ట్ర') !== -1 || lower.indexOf('state') !== -1)
-            return 0;
-        if (raw.indexOf('జిల్లా') !== -1 || lower.indexOf('dist') !== -1)
-            return 1;
-        if (raw.indexOf('నియోజకవర్గ') !== -1 || lower.indexOf('const') !== -1)
-            return 2;
-        if (raw.indexOf('మండల') !== -1 || lower.indexOf('mandal') !== -1 || lower.indexOf('municip') !== -1)
-            return 3;
-        if (raw.indexOf('పంచాయ') !== -1 || lower.indexOf('panchayat') !== -1 || lower.indexOf('village') !== -1)
-            return 4;
-        if (raw.indexOf('సబ్') !== -1 || lower.indexOf('subward') !== -1)
-            return 6;
-        if (raw.indexOf('వార్డు') !== -1 || lower.indexOf('ward') !== -1)
-            return 5;
-        var num = Number(raw);
-        if (!isNaN(num) && raw !== '') {
-            return num;
-        }
-        return 0;
+    HospitalsPage.prototype.ionViewWillEnter = function () {
+        this.fetchHospitals();
     };
-    WingcommandPage.prototype.ionViewDidLoad = function () {
-        console.log('ionViewDidLoad WingcommandPage');
-        this.category_id = localStorage.getItem("category_id");
-        if (this.category_id === '4' || this.category_id === '3') {
-            this.selectedUserType = 'pastor';
-            this.formshow = 3;
-        }
-        else if (this.category_id === '2') {
-            this.selectedUserType = 'student';
-            this.formshow = 2;
-        }
-        else if (this.category_id === '9') {
-            this.selectedUserType = 'teacher';
-            this.formshow = 4;
-        }
-        else {
-            this.selectedUserType = 'believer';
-            this.formshow = 1;
-        }
-        this.getLeaderswebsiteData();
+    HospitalsPage.prototype.gotohome = function () {
+        this.navCtrl.setRoot('HomePage');
     };
-    WingcommandPage.prototype.gotohome = function () {
-        this.navCtrl.push('HomePage');
+    HospitalsPage.prototype.openRegistration = function () {
+        this.navCtrl.push('HospitalRegisterPage');
     };
-    WingcommandPage.prototype.getLeaderswebsiteData = function (forceUserType) {
+    HospitalsPage.prototype.fetchHospitals = function () {
         var _this = this;
-        var storedCat = localStorage.getItem("category_id");
-        var storedUsrId = localStorage.getItem("usr_id");
-        var data = {
-            "category": storedCat,
-            "usr_id": storedUsrId
-        };
-        this.service.getUserMainData(data).subscribe(function (res) {
-            if (!res || !res.data || res.data.length == 0) {
-                var confirm_1 = _this.alertCtrl.create({
-                    title: 'మీరు జనరల్ లీడర్ (లేదా) వింగ్ లీడర్ కాదు?',
-                    mode: 'ios',
-                    buttons: [{ text: 'OK', handler: function () { } }]
-                });
-                confirm_1.present();
-                _this.navCtrl.push('HomePage');
-                return;
-            }
-            _this.cachedUserRes = res.data[0];
-            var userRole = res.data[0].role;
-            if (forceUserType) {
-                _this.selectedUserType = forceUserType;
-                if (forceUserType === 'pastor')
-                    _this.formshow = 3;
-                else if (forceUserType === 'student')
-                    _this.formshow = 2;
-                else if (forceUserType === 'teacher')
-                    _this.formshow = 4;
-                else
-                    _this.formshow = 1;
-            }
-            else {
-                if (userRole === 'pastor' || storedCat === '4' || storedCat === '3') {
-                    _this.selectedUserType = 'pastor';
-                    _this.formshow = 3;
-                }
-                else if (userRole === 'student' || storedCat === '2') {
-                    _this.selectedUserType = 'student';
-                    _this.formshow = 2;
-                }
-                else if (userRole === 'teacher' || storedCat === '9') {
-                    _this.selectedUserType = 'teacher';
-                    _this.formshow = 4;
-                }
-                else {
-                    _this.selectedUserType = 'believer';
-                    _this.formshow = 1;
-                }
-            }
-            _this.fetchSubordinateRequests();
+        this.isLoading = true;
+        var loader = this.loadingCtrl.create({ content: 'ఆసుపత్రులు లోడ్ అవుతున్నాయి...' });
+        loader.present();
+        this.service.getHospitals({}).subscribe(function (res) {
+            loader.dismiss().catch(function () { });
+            _this.isLoading = false;
+            var rows = (res && Array.isArray(res.data)) ? res.data : (Array.isArray(res) ? res : []);
+            _this.allHospitals = rows.map(function (h) { return ({
+                id: h.id,
+                owner_name: h.owner_name,
+                qualification: h.qualification,
+                doctor_reg_number: h.doctor_reg_number,
+                denomination: h.denomination,
+                hospital_name: h.hospital_name,
+                hospital_reg_number: h.hospital_reg_number,
+                services_offered: h.services_offered,
+                specializations: h.specializations,
+                total_beds: h.total_beds,
+                state_name: h.state_name || h.state,
+                district_name: h.district_name || h.district,
+                address: h.address,
+                services_list: _this.parseTags(h.services_list || h.services_offered),
+                specializations_list: _this.parseTags(h.specializations_list || h.specializations)
+            }); });
+            _this.applyFilters();
+        }, function (err) {
+            loader.dismiss().catch(function () { });
+            _this.isLoading = false;
+            console.error('Error loading mobile hospitals:', err);
         });
     };
-    WingcommandPage.prototype.fetchSubordinateRequests = function () {
-        var _this = this;
-        if (!this.cachedUserRes)
-            return;
-        var u = this.cachedUserRes;
-        this.leaderid = u.leadertype || (this.selectedUserType === 'teacher' ? '1' : '');
-        if (u.leadertype == 1 || (u.leadertype != 2 && this.selectedUserType === 'teacher')) {
-            this.leaders = "Leader ";
+    HospitalsPage.prototype.parseTags = function (val) {
+        if (Array.isArray(val)) {
+            return val.map(function (v) { return String(v || '').trim(); }).filter(Boolean);
         }
-        else if (u.leadertype == 2) {
-            this.leaders = "Wing ";
+        if (typeof val === 'string') {
+            return val.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
         }
-        var step = this.resolveLeaderHierarchyStep(u);
-        this.myresdata = step;
-        var loader = this.loadingCtrl.create({
-            content: 'డేటా లోడ్ అవుతోంది... (Loading data...)'
-        });
-        loader.present().catch(function () { });
-        if (u.leadertype == 1 || (u.leadertype != 2 && this.selectedUserType === 'teacher')) {
-            if (step == 0) {
-                this.generals = "State";
-                this.general = "District ";
-            }
-            else if (step == 1) {
-                this.generals = "District";
-                this.general = "Constituency ";
-            }
-            else if (step == 2) {
-                this.generals = "Constituency";
-                this.general = "Mandal ";
-            }
-            else if (step == 3) {
-                this.generals = "Mandal ";
-                this.general = "Panchayat ";
-            }
-            else if (step == 4) {
-                this.generals = "Panchayat ";
-                this.general = "Ward ";
-            }
-            else if (step >= 5) {
-                this.generals = "Ward ";
-                this.general = "";
-            }
-            var data = {
-                "usr_id": localStorage.getItem("usr_id"),
-                "category_id": localStorage.getItem("category_id"),
-                "user_type": this.selectedUserType,
-                "leadertype": u.leadertype || '1',
-                "wingtypes": u.wingtypes,
-                "generaltype": u.generaltype,
-                state_id: u.state_id || 1,
-                district_id: u.district_id,
-                constituency_id: u.constituency_id,
-                mandal_id: u.mandal_id,
-                panchayat_id: u.village_id
-            };
-            this.service.getLeaderswebsiteD(data).subscribe(function (result) {
-                loader.dismiss().catch(function () { });
-                var rawBelievers = (result && result.data && result.data[0]) ? result.data[0] : [];
-                var rawPastors = (result && result.data && result.data[2]) ? result.data[2] : [];
-                var rawStudents = (result && result.data && result.data[3]) ? result.data[3] : [];
-                var rawTeachers = (result && result.data && result.data[4]) ? result.data[4] : [];
-                if (_this.selectedUserType === 'pastor') {
-                    _this.pastorarr = rawPastors.filter(function (x) { return Number((x && x.approval_ind)) !== 2; });
-                    _this.belearr = [];
-                    _this.studentarr = [];
-                    _this.teacherarr = [];
-                }
-                else if (_this.selectedUserType === 'student') {
-                    _this.studentarr = rawStudents.filter(function (x) { return Number((x && x.approval_ind)) !== 2; });
-                    _this.belearr = [];
-                    _this.pastorarr = [];
-                    _this.teacherarr = [];
-                }
-                else if (_this.selectedUserType === 'teacher') {
-                    _this.teacherarr = rawTeachers.filter(function (x) { return Number((x && x.approval_ind)) !== 2 && Number((x && x.d_in)) !== 1; });
-                    _this.belearr = [];
-                    _this.pastorarr = [];
-                    _this.studentarr = [];
-                }
-                else {
-                    _this.belearr = rawBelievers.filter(function (x) { return Number((x && x.approval_ind)) !== 2; });
-                    _this.pastorarr = [];
-                    _this.studentarr = [];
-                    _this.teacherarr = [];
-                }
-            }, function () {
-                loader.dismiss().catch(function () { });
-            });
-        }
-        else if (u.leadertype == 2) {
-            this.wingtypes = u.wing_name || u.wingtypes || "";
-            if (u.generaltype == 0) {
-                this.generals = "State";
-                this.general = "District";
-            }
-            else if (u.generaltype == 1) {
-                this.generals = "District";
-                this.general = "Constituency";
-            }
-            else if (u.generaltype == 2) {
-                this.generals = "Constituency";
-                this.general = "Mandal";
-            }
-            else if (u.generaltype == 3) {
-                this.generals = "Mandal";
-                this.general = "Panchayat";
-            }
-            else if (u.generaltype == 4) {
-                this.generals = "Panchayat";
-                this.general = "Ward";
-            }
-            else if (u.generaltype == 5 || u.generaltype == 6) {
-                this.generals = "Ward";
-                this.general = "";
-            }
-            var data4 = {
-                "usr_id": localStorage.getItem("usr_id"),
-                "category_id": localStorage.getItem("category_id"),
-                "user_type": this.selectedUserType,
-                "leadertype": u.leadertype,
-                "wingtypes": u.wingtypes,
-                "generaltype": u.generaltype,
-                wingtype: u.wingtype,
-                state_id: u.state_id || 1,
-                district_id: u.district_id,
-                constituency_id: u.constituency_id,
-                mandal_id: u.mandal_id,
-                panchayat_id: u.village_id
-            };
-            this.service.getLeaderswebsitewing(data4).subscribe(function (result) {
-                loader.dismiss().catch(function () { });
-                loader.dismiss().catch(function () { });
-                var rawBelievers = result.data[0] || [];
-                var rawStudents = result.data[1] || [];
-                var rawPastors = result.data[2] || [];
-                if (_this.selectedUserType === 'pastor') {
-                    _this.pastorarr = rawPastors.filter(function (x) { return Number((x && x.approval_ind)) !== 2; });
-                    _this.belearr = [];
-                    _this.studentarr = [];
-                    _this.teacherarr = [];
-                }
-                else if (_this.selectedUserType === 'student') {
-                    _this.studentarr = rawStudents.filter(function (x) { return Number((x && x.approval_ind)) !== 2; });
-                    _this.belearr = [];
-                    _this.pastorarr = [];
-                    _this.teacherarr = [];
-                }
-                else {
-                    _this.belearr = rawBelievers.filter(function (x) { return Number((x && x.approval_ind)) !== 2; });
-                    _this.pastorarr = [];
-                    _this.studentarr = [];
-                    _this.teacherarr = [];
-                }
-            });
-        }
+        return [];
     };
-    WingcommandPage.prototype.deleteAlert = function (id, index) {
+    HospitalsPage.prototype.onStateFilterChange = function () {
         var _this = this;
-        var confirm = this.alertCtrl.create({
-            title: 'Are you sure to reject?',
-            mode: 'ios',
-            buttons: [
-                {
-                    text: 'అవును, తిరస్కరించండి!',
-                    handler: function () {
-                        _this.deleteleader(id, index);
-                    }
-                },
-                { text: 'No', handler: function () { } }
-            ]
-        });
-        confirm.present();
+        this.selectedDistrict = '';
+        this.availableDistricts = [];
+        if (this.selectedState) {
+            var matched = this.indianStates.filter(function (s) { return s.name === _this.selectedState; })[0];
+            if (matched) {
+                this.availableDistricts = matched.districts.slice();
+                if (matched.id === 1 || matched.id === 2) {
+                    this.service.getdistrict(matched.id).subscribe(function (res) {
+                        if (res && res.status === 200 && Array.isArray(res.data) && res.data.length > 0) {
+                            _this.availableDistricts = res.data.map(function (d) { return d.distrct_nm || d.district_name || d.name; });
+                            _this.cdRef.detectChanges();
+                        }
+                    }, function () { });
+                }
+            }
+        }
+        this.applyFilters();
     };
-    WingcommandPage.prototype.deleteleader = function (id, index) {
+    HospitalsPage.prototype.matchesLocationText = function (recordVal, selectedVal) {
+        if (!selectedVal)
+            return true;
+        var rec = (recordVal || '').toLowerCase().trim();
+        var sel = selectedVal.toLowerCase().trim();
+        if (!rec)
+            return false;
+        if (rec === sel || rec.indexOf(sel) !== -1 || sel.indexOf(rec) !== -1)
+            return true;
+        var recParts = rec.split('-').map(function (p) { return p.trim(); }).filter(Boolean);
+        var selParts = sel.split('-').map(function (p) { return p.trim(); }).filter(Boolean);
+        var recEng = recParts[recParts.length - 1] || rec;
+        var selEng = selParts[selParts.length - 1] || sel;
+        return recEng.indexOf(selEng) !== -1 || selEng.indexOf(recEng) !== -1;
+    };
+    HospitalsPage.prototype.applyFilters = function () {
         var _this = this;
-        var data = {
-            tableid: id,
-            id: index,
-            leadertype: this.leaderid
-        };
-        this.service.deleteleaders(data).subscribe(function (res) {
-            _this.fetchSubordinateRequests();
+        var q = (this.searchTerm || '').trim().toLowerCase();
+        var srv = (this.selectedService || '').trim().toLowerCase();
+        this.filteredHospitals = this.allHospitals.filter(function (h) {
+            if (_this.selectedState && !_this.matchesLocationText(h.state_name, _this.selectedState)) {
+                return false;
+            }
+            if (_this.selectedDistrict && !_this.matchesLocationText(h.district_name, _this.selectedDistrict)) {
+                return false;
+            }
+            if (srv) {
+                var servicesText = (h.services_offered || '').toLowerCase();
+                var servicesArr = Array.isArray(h.services_list) ? h.services_list : [];
+                var hasService = servicesText.indexOf(srv) !== -1 || servicesArr.some(function (s) { return s.toLowerCase().indexOf(srv) !== -1; });
+                if (!hasService)
+                    return false;
+            }
+            if (q) {
+                var haystack = [
+                    h.hospital_name,
+                    h.owner_name,
+                    h.specializations,
+                    h.qualification,
+                    h.services_offered,
+                    h.denomination,
+                    h.district_name,
+                    h.state_name,
+                    h.address
+                ].filter(Boolean).join(' ').toLowerCase();
+                if (haystack.indexOf(q) === -1)
+                    return false;
+            }
+            return true;
         });
     };
-    WingcommandPage.prototype.make = function (id) {
-        this.formshow = id;
-        if (id == 1) {
-            this.selectedUserType = 'believer';
-            this.pastorarr = [];
-            this.studentarr = [];
-            this.teacherarr = [];
-        }
-        else if (id == 3) {
-            this.selectedUserType = 'pastor';
-            this.belearr = [];
-            this.studentarr = [];
-            this.teacherarr = [];
-        }
-        else if (id == 2) {
-            this.selectedUserType = 'student';
-            this.belearr = [];
-            this.pastorarr = [];
-            this.teacherarr = [];
-        }
-        else if (id == 4) {
-            this.selectedUserType = 'teacher';
-            this.belearr = [];
-            this.pastorarr = [];
-            this.studentarr = [];
-        }
-        this.fetchSubordinateRequests();
+    HospitalsPage.prototype.clearFilters = function () {
+        this.selectedState = '';
+        this.selectedDistrict = '';
+        this.selectedService = '';
+        this.searchTerm = '';
+        this.availableDistricts = [];
+        this.applyFilters();
     };
-    WingcommandPage.prototype.confirm = function (id, index) {
-        var _this = this;
-        var confirm = this.alertCtrl.create({
-            title: 'మీరు ఖచ్చితంగా నిర్ధారించాలనుకుంటున్నారా?',
-            mode: 'ios',
-            buttons: [
-                {
-                    text: 'అవును, నిర్ధారించండి!',
-                    handler: function () {
-                        _this.conformleader(id, index);
-                    }
-                },
-                { text: 'No', handler: function () { } }
-            ]
-        });
-        confirm.present();
-    };
-    WingcommandPage.prototype.conformleader = function (id, index) {
-        var _this = this;
-        var data = {
-            tableid: id,
-            id: index,
-            leadertype: this.leaderid
-        };
-        this.service.updateconsistency(data).subscribe(function (res) {
-            _this.fetchSubordinateRequests();
-        });
-    };
-    WingcommandPage.prototype.getSubordinateSubtitle = function () {
-        if (this.myresdata == 0)
-            return 'జిల్లాల వారిగా (District-wise)';
-        if (this.myresdata == 1)
-            return 'నియోజకవర్గాల వారిగా (Constituency-wise)';
-        if (this.myresdata == 2)
-            return 'మండలాల వారిగా (Mandal-wise)';
-        if (this.myresdata == 3)
-            return 'పంచాయితీల వారిగా (Panchayat-wise)';
-        if (this.myresdata == 4)
-            return 'వార్డుల వారిగా (Ward-wise)';
-        return 'సబార్డినేట్స్ వారిగా';
-    };
-    WingcommandPage.prototype.getDetailedLeaderStatus = function (x) {
-        if (!x)
-            return 'లీడర్ (Leader)';
-        var isWing = String(x.leadertype) === '2' || (x.wingtype && x.wingtype !== 'null' && String(x.wingtype).trim() !== '') || (x.wingtypes && x.wingtypes !== 'null' && String(x.wingtypes).trim() !== '');
-        if (isWing)
-            return (x.wing_name || 'వింగ్') + ' లీడర్';
-        var gType = String(x.generaltype || '').trim();
-        var gLower = gType.toLowerCase();
-        if (gType.indexOf('రాష్ట్ర') !== -1 || gLower.indexOf('state') !== -1 || gType === '0')
-            return 'రాష్ట్ర లీడర్';
-        if (gType.indexOf('జిల్లా') !== -1 || gLower.indexOf('dist') !== -1 || gType === '1')
-            return 'జిల్లా లీడర్';
-        if (gType.indexOf('నియోజకవర్గ') !== -1 || gLower.indexOf('const') !== -1 || gType === '2')
-            return 'నియోజకవర్గ లీడర్';
-        if (gType.indexOf('మండల') !== -1 || gLower.indexOf('mandal') !== -1 || gLower.indexOf('municip') !== -1 || gType === '3')
-            return 'మండల లీడర్';
-        if (gType.indexOf('పంచాయ') !== -1 || gLower.indexOf('panchayat') !== -1 || gLower.indexOf('village') !== -1 || gType === '4')
-            return 'గ్రామ / పంచాయితీ లీడర్';
-        if (gType.indexOf('వార్డు') !== -1 || gLower.indexOf('ward') !== -1 || gType === '5' || gType === '6')
-            return 'వార్డు లీడర్';
-        return 'జనరల్ లీడర్';
-    };
-    WingcommandPage.prototype.toggleDisplayDiv = function () {
-        this.isShowDiv = !this.isShowDiv;
-    };
-    WingcommandPage.prototype.personaldata = function () {
-        var _this = this;
-        var data = {
-            usr_id: localStorage.getItem('usr_id'),
-            category_id: localStorage.getItem('category_id'),
-        };
-        this.service.getuserprofilereport(data).subscribe(function (res) {
-            _this.profiledata = res.data[0];
-        });
-    };
-    WingcommandPage = __decorate([
+    HospitalsPage = __decorate([
         Object(__WEBPACK_IMPORTED_MODULE_0__angular_core__["m" /* Component */])({
-            selector: 'page-wingcommand',template:/*ion-inline-start:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\wingcommand\wingcommand.html"*/'<ion-header>\n\n  <ion-navbar>\n\n    <ion-buttons end>\n\n      <button ion-button icon-only (click)="gotohome()">\n\n        <ion-icon style="font-size: 20px;" name="home"></ion-icon>\n\n      </button>\n\n    </ion-buttons>\n\n    <ion-title style="text-align: center;"><b>నాయకత్వ అభ్యర్థనలు (Leaders)</b></ion-title>\n\n  </ion-navbar>\n\n</ion-header>\n\n\n\n<ion-content class="pagecss">\n\n  <p style="color: white; text-align: center; font-size: 1.1rem; margin-top: 10px;">\n\n    <b>{{ generals }} {{ wingtypes }} {{ leaders }}</b>\n\n  </p>\n\n\n\n  <!-- User Specific Request Header Button -->\n\n  <ion-row style="padding: 0 15px;" justify-content-center>\n\n    <ion-col col-12 text-center *ngIf="formshow == 1">\n\n      <button ion-button block color="primary" style="font-size: 13px; font-weight: 600; height: 42px;">\n\n        👥 Believers Requests (విశ్వాసులు)\n\n      </button>\n\n    </ion-col>\n\n    <ion-col col-12 text-center *ngIf="formshow == 3">\n\n      <button ion-button block color="danger" style="font-size: 13px; font-weight: 600; height: 42px;">\n\n        ✝️ Pastors Requests (పాస్టర్లు)\n\n      </button>\n\n    </ion-col>\n\n    <ion-col col-12 text-center *ngIf="formshow == 2">\n\n      <button ion-button block color="secondary" style="font-size: 13px; font-weight: 600; height: 42px;">\n\n        🎓 Students Requests (విద్యార్థులు)\n\n      </button>\n\n    </ion-col>\n\n    <ion-col col-12 text-center *ngIf="formshow == 4">\n\n      <button ion-button block style="background-color: #047857; color: #fff; font-size: 13px; font-weight: 600; height: 42px;">\n\n        👨‍🏫 Teachers Requests (ఉపాధ్యాయులు / బోధనా రంగం)\n\n      </button>\n\n    </ion-col>\n\n  </ion-row>\n\n\n\n  <!-- Believers Requests Card -->\n\n  <ion-card *ngIf="formshow == 1">\n\n    <ion-card-header>\n\n      <ion-card-title text-center style="font-size: 14px; color: #00548F;">\n\n        {{ general != \'\' ? general + \' Level Believers Requests\' : \'Believers Requests\' }} ({{ getSubordinateSubtitle() }})\n\n      </ion-card-title>\n\n    </ion-card-header>\n\n    <ion-card-content>\n\n      <div style="overflow: auto;">\n\n        <table class="table" style="width: 100%;">\n\n          <thead style="text-align: center;">\n\n            <tr>\n\n              <th>S.No</th>\n\n              <th>పేరు (Name)</th>\n\n              <th>స్థాయి</th>\n\n              <th>నియోజకవర్గం</th>\n\n              <th>మండలం</th>\n\n              <th>నిర్ణయం</th>\n\n              <th>కాల్</th>\n\n            </tr>\n\n          </thead>\n\n          <tbody>\n\n            <tr *ngFor="let x of belearr; let i = index" style="text-align: center;">\n\n              <td>{{ i + 1 }}</td>\n\n              <td><b>{{ x.fname }} {{ x.lname || \'\' }}</b></td>\n\n              <td><span style="font-size: 10px; background: #e0f2fe; color: #0369a1; padding: 2px 6px; border-radius: 4px;">{{ getDetailedLeaderStatus(x) }}</span></td>\n\n              <td>{{ x.constituency_name || x.nativeplace || \'--\' }}</td>\n\n              <td>{{ x.mandal_name || \'--\' }}</td>\n\n              <td class="actions">\n\n                <ion-label *ngIf="x.approval_ind == 1" style="color: green;"><b>✓ Accepted</b></ion-label>\n\n                <div *ngIf="x.approval_ind == 0 || x.approval_ind == null">\n\n                  <button ion-button small color="success" (click)="confirm(1, x.id)">Confirm</button>\n\n                  <button ion-button small color="danger" (click)="deleteAlert(1, x.id)">Reject</button>\n\n                </div>\n\n              </td>\n\n              <td class="contact">\n\n                <a href="tel:+91{{ x.mobile_number }}">\n\n                  <ion-icon name="call" style="font-size: 20px; color: green;"></ion-icon>\n\n                </a>\n\n              </td>\n\n            </tr>\n\n          </tbody>\n\n        </table>\n\n      </div>\n\n      <h4 *ngIf="!belearr || belearr.length == 0" text-center style="color: #64748b; padding: 20px;">\n\n        ఈ పరిధిలో ఎటువంటి విశ్వాసి అభ్యర్థనలు లేవు / No Believers Requests\n\n      </h4>\n\n    </ion-card-content>\n\n  </ion-card>\n\n\n\n  <!-- Pastors Requests Card -->\n\n  <ion-card *ngIf="formshow == 3">\n\n    <ion-card-header>\n\n      <ion-card-title text-center style="font-size: 14px; color: #8b0000;">\n\n        {{ general != \'\' ? general + \' Level Pastors Requests\' : \'Pastors Requests\' }} ({{ getSubordinateSubtitle() }})\n\n      </ion-card-title>\n\n    </ion-card-header>\n\n    <ion-card-content>\n\n      <div style="overflow: auto;">\n\n        <table class="table" style="width: 100%;">\n\n          <thead style="text-align: center;">\n\n            <tr>\n\n              <th>S.No</th>\n\n              <th>పాస్టర్ పేరు</th>\n\n              <th>స్థాయి</th>\n\n              <th>నియోజకవర్గం</th>\n\n              <th>మండలం</th>\n\n              <th>నిర్ణయం</th>\n\n              <th>కాల్</th>\n\n            </tr>\n\n          </thead>\n\n          <tbody>\n\n            <tr *ngFor="let x of pastorarr; let i = index" style="text-align: center;">\n\n              <td>{{ i + 1 }}</td>\n\n              <td><b>{{ x.pastorname }}</b></td>\n\n              <td><span style="font-size: 10px; background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px;">{{ getDetailedLeaderStatus(x) }}</span></td>\n\n              <td>{{ x.constituency_name || x.nativeplace || \'--\' }}</td>\n\n              <td>{{ x.mandal_name || \'--\' }}</td>\n\n              <td class="actions">\n\n                <ion-label *ngIf="x.approval_ind == 1" style="color: green;"><b>✓ Accepted</b></ion-label>\n\n                <div *ngIf="x.approval_ind == 0 || x.approval_ind == null">\n\n                  <button ion-button small color="success" (click)="confirm(3, x.id)">Confirm</button>\n\n                  <button ion-button small color="danger" (click)="deleteAlert(3, x.id)">Reject</button>\n\n                </div>\n\n              </td>\n\n              <td class="contact">\n\n                <a href="tel:+91{{ x.phonenumber }}">\n\n                  <ion-icon name="call" style="font-size: 20px; color: green;"></ion-icon>\n\n                </a>\n\n              </td>\n\n            </tr>\n\n          </tbody>\n\n        </table>\n\n      </div>\n\n      <h4 *ngIf="!pastorarr || pastorarr.length == 0" text-center style="color: #64748b; padding: 20px;">\n\n        ఈ పరిధిలో ఎటువంటి పాస్టర్ అభ్యర్థనలు లేవు / No Pastors Requests\n\n      </h4>\n\n    </ion-card-content>\n\n  </ion-card>\n\n\n\n  <!-- Students Requests Card -->\n\n  <ion-card *ngIf="formshow == 2">\n\n    <ion-card-header>\n\n      <ion-card-title text-center style="font-size: 14px; color: #1e7e34;">\n\n        {{ general != \'\' ? general + \' Level Students Requests\' : \'Students Requests\' }} ({{ getSubordinateSubtitle() }})\n\n      </ion-card-title>\n\n    </ion-card-header>\n\n    <ion-card-content>\n\n      <div style="overflow: auto;">\n\n        <table class="table" style="width: 100%;">\n\n          <thead style="text-align: center;">\n\n            <tr>\n\n              <th>S.No</th>\n\n              <th>విద్యార్థి పేరు</th>\n\n              <th>స్థాయి</th>\n\n              <th>నియోజకవర్గం</th>\n\n              <th>మండలం</th>\n\n              <th>నిర్ణయం</th>\n\n              <th>కాల్</th>\n\n            </tr>\n\n          </thead>\n\n          <tbody>\n\n            <tr *ngFor="let x of studentarr; let i = index" style="text-align: center;">\n\n              <td>{{ i + 1 }}</td>\n\n              <td><b>{{ x.studentname || x.fname }}</b></td>\n\n              <td><span style="font-size: 10px; background: #dcfce7; color: #166534; padding: 2px 6px; border-radius: 4px;">{{ getDetailedLeaderStatus(x) }}</span></td>\n\n              <td>{{ x.constituency_name || x.nativeplace || \'--\' }}</td>\n\n              <td>{{ x.mandal_name || \'--\' }}</td>\n\n              <td class="actions">\n\n                <ion-label *ngIf="x.approval_ind == 1" style="color: green;"><b>✓ Accepted</b></ion-label>\n\n                <div *ngIf="x.approval_ind == 0 || x.approval_ind == null">\n\n                  <button ion-button small color="success" (click)="confirm(2, x.id)">Confirm</button>\n\n                  <button ion-button small color="danger" (click)="deleteAlert(2, x.id)">Reject</button>\n\n                </div>\n\n              </td>\n\n              <td class="contact">\n\n                <a href="tel:+91{{ x.number || x.mobile_number }}">\n\n                  <ion-icon name="call" style="font-size: 20px; color: green;"></ion-icon>\n\n                </a>\n\n              </td>\n\n            </tr>\n\n          </tbody>\n\n        </table>\n\n      </div>\n\n      <h4 *ngIf="!studentarr || studentarr.length == 0" text-center style="color: #64748b; padding: 20px;">\n\n        ఈ పరిధిలో ఎటువంటి విద్యార్థి అభ్యర్థనలు లేవు / No Students Requests\n\n      </h4>\n\n    </ion-card-content>\n\n  </ion-card>\n\n\n\n  <!-- Teachers Requests Card -->\n\n  <ion-card *ngIf="formshow == 4">\n\n    <ion-card-header>\n\n      <ion-card-title text-center style="font-size: 14px; color: #047857;">\n\n        {{ general != \'\' ? general + \' Level Teacher Leaders Requests\' : \'Teacher Leaders Requests\' }} ({{ getSubordinateSubtitle() }})\n\n      </ion-card-title>\n\n    </ion-card-header>\n\n    <ion-card-content>\n\n      <div style="overflow: auto;">\n\n        <table class="table" style="width: 100%;">\n\n          <thead style="text-align: center;">\n\n            <tr>\n\n              <th>S.No</th>\n\n              <th>పేరు (Name)</th>\n\n              <th>స్థాయి</th>\n\n              <th>నియోజకవర్గం</th>\n\n              <th>మండలం</th>\n\n              <th>నిర్ణయం</th>\n\n              <th>కాల్</th>\n\n            </tr>\n\n          </thead>\n\n          <tbody>\n\n            <tr *ngFor="let x of teacherarr; let i = index" style="text-align: center;">\n\n              <td>{{ i + 1 }}</td>\n\n              <td><b>{{ x.name_with_surname || x.name || \'--\' }}</b></td>\n\n              <td><span style="font-size: 10px; background: #dcfce7; color: #047857; padding: 2px 6px; border-radius: 4px;">{{ getDetailedLeaderStatus(x) }}</span></td>\n\n              <td>{{ x.constituency_name || \'--\' }}</td>\n\n              <td>{{ x.mandal_name || \'--\' }}</td>\n\n              <td class="actions">\n\n                <ion-label *ngIf="x.approval_ind == 1" style="color: green;"><b>✓ Accepted</b></ion-label>\n\n                <div *ngIf="x.approval_ind == 0 || x.approval_ind == null">\n\n                  <button ion-button small color="success" (click)="confirm(4, x.id)">Confirm</button>\n\n                  <button ion-button small color="danger" (click)="deleteAlert(4, x.id)">Reject</button>\n\n                </div>\n\n              </td>\n\n              <td class="contact">\n\n                <a href="tel:+91{{ x.mobile || x.mobile_number }}">\n\n                  <ion-icon name="call" style="font-size: 20px; color: green;"></ion-icon>\n\n                </a>\n\n              </td>\n\n            </tr>\n\n          </tbody>\n\n        </table>\n\n      </div>\n\n      <h4 *ngIf="!teacherarr || teacherarr.length == 0" text-center style="color: #64748b; padding: 20px;">\n\n        ఈ పరిధిలో ఎటువంటి ఉపాధ్యాయ నాయకుల అభ్యర్థనలు లేవు / No Teacher Leader Requests\n\n      </h4>\n\n    </ion-card-content>\n\n  </ion-card>\n\n</ion-content>\n\n'/*ion-inline-end:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\wingcommand\wingcommand.html"*/,
+            selector: 'page-hospitals',template:/*ion-inline-start:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\hospitals\hospitals.html"*/'<ion-header>\n  <ion-navbar color="primary">\n    <ion-title style="text-align: center; font-size: 15px;">\n      <b>క్రిస్టియన్ ఆసుపత్రులు (Hospitals)</b>\n    </ion-title>\n    <ion-buttons end>\n      <button ion-button icon-only (click)="gotohome()">\n        <ion-icon name="home"></ion-icon>\n      </button>\n    </ion-buttons>\n  </ion-navbar>\n</ion-header>\n\n<ion-content class="pagecss">\n  <div class="dir-wrapper">\n\n    <!-- Top Action Banner -->\n    <div class="dir-banner">\n      <div>\n        <div class="banner-title">🏥 క్రైస్తవ ఆసుపత్రుల డైరెక్టరీ</div>\n        <div class="banner-sub">Christian Hospitals &amp; Medical Services</div>\n      </div>\n      <button ion-button small color="light" class="reg-shortcut-btn" (click)="openRegistration()">\n        + Register\n      </button>\n    </div>\n\n    <!-- Search & Filter Controls -->\n    <div class="filter-box">\n      <ion-searchbar [(ngModel)]="searchTerm"\n                     (ionInput)="applyFilters()"\n                     placeholder="Search hospital, owner, specialization...">\n      </ion-searchbar>\n\n      <div class="filter-toggle-row">\n        <span class="result-count">\n          Showing <b>{{ filteredHospitals.length }}</b> of {{ allHospitals.length }}\n        </span>\n        <div>\n          <button ion-button small outline (click)="showFilters = !showFilters">\n            {{ showFilters ? \'Hide Filters ▲\' : \'Filters ▼\' }}\n          </button>\n          <button ion-button small clear color="danger" (click)="clearFilters()">\n            Reset\n          </button>\n        </div>\n      </div>\n\n      <div *ngIf="showFilters" class="filter-fields">\n        <ion-item class="filter-item">\n          <ion-label stacked>రాష్ట్రం (State)</ion-label>\n          <ion-select [(ngModel)]="selectedState" (ionChange)="onStateFilterChange()" okText="OK" cancelText="Cancel">\n            <ion-option value="">అన్నీ (All States)</ion-option>\n            <ion-option *ngFor="let st of indianStates" [value]="st.name">{{ st.name }}</ion-option>\n          </ion-select>\n        </ion-item>\n\n        <ion-item class="filter-item">\n          <ion-label stacked>జిల్లా (District)</ion-label>\n          <ion-select [(ngModel)]="selectedDistrict" (ionChange)="applyFilters()"\n                      [disabled]="!selectedState" okText="OK" cancelText="Cancel">\n            <ion-option value="">{{ selectedState ? \'అన్ని జిల్లాలు (All)\' : \'Select State First\' }}</ion-option>\n            <ion-option *ngFor="let dist of availableDistricts" [value]="dist">{{ dist }}</ion-option>\n          </ion-select>\n        </ion-item>\n\n        <ion-item class="filter-item">\n          <ion-label stacked>వైద్య సేవలు (Services)</ion-label>\n          <ion-select [(ngModel)]="selectedService" (ionChange)="applyFilters()" okText="OK" cancelText="Cancel">\n            <ion-option value="">అన్ని సేవలు (All Services)</ion-option>\n            <ion-option *ngFor="let srv of serviceOptions" [value]="srv">{{ srv }}</ion-option>\n          </ion-select>\n        </ion-item>\n      </div>\n    </div>\n\n    <!-- Empty State -->\n    <div *ngIf="!isLoading && filteredHospitals.length === 0" class="empty-card">\n      <div style="font-size: 40px;">🏥</div>\n      <h4>ఆసుపత్రులు కనుగొనబడలేదు</h4>\n      <p>No Christian hospitals match your current filter selection.</p>\n      <button ion-button small color="primary" (click)="clearFilters()" *ngIf="allHospitals.length > 0">\n        Reset Filters\n      </button>\n      <button ion-button small color="secondary" (click)="openRegistration()">\n        + Register Hospital\n      </button>\n    </div>\n\n    <!-- Stacked Hospital Directory Cards -->\n    <div class="hospital-card" *ngFor="let h of filteredHospitals">\n      <div class="card-top">\n        <div class="card-title-group">\n          <div class="hospital-name">{{ h.hospital_name }}</div>\n          <div class="hospital-reg">Reg No: {{ h.hospital_reg_number }}</div>\n        </div>\n        <span class="beds-badge">🛏️ {{ h.total_beds }} Beds</span>\n      </div>\n\n      <div class="card-body">\n        <div class="meta-line">\n          <span class="meta-label">Owner &amp; Doctor:</span>\n          <span class="meta-value">{{ h.owner_name }} ({{ h.qualification }})</span>\n        </div>\n        <div class="meta-line" *ngIf="h.doctor_reg_number">\n          <span class="meta-label">Doctor Reg No:</span>\n          <span class="meta-value">{{ h.doctor_reg_number }}</span>\n        </div>\n        <div class="meta-line">\n          <span class="meta-label">Denomination:</span>\n          <span class="meta-value">{{ h.denomination }}</span>\n        </div>\n\n        <div class="tags-section">\n          <div class="meta-label">Services Offered:</div>\n          <div class="tags-row">\n            <span class="tag-pill tag-blue" *ngFor="let srv of h.services_list">{{ srv }}</span>\n          </div>\n        </div>\n\n        <div class="tags-section">\n          <div class="meta-label">Specializations:</div>\n          <div class="tags-row">\n            <span class="tag-pill tag-green" *ngFor="let spec of h.specializations_list">{{ spec }}</span>\n          </div>\n        </div>\n\n        <div class="address-box">\n          <div class="loc-line">📍 {{ h.district_name }}, {{ h.state_name }}</div>\n          <div class="addr-line">{{ h.address }}</div>\n        </div>\n      </div>\n    </div>\n\n  </div>\n</ion-content>\n'/*ion-inline-end:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\hospitals\hospitals.html"*/,
         }),
-        __metadata("design:paramtypes", [__WEBPACK_IMPORTED_MODULE_1_ionic_angular__["s" /* NavController */], __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["t" /* NavParams */], __WEBPACK_IMPORTED_MODULE_2__providers_service_service__["a" /* ServiceProvider */], __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["b" /* AlertController */], __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["o" /* LoadingController */]])
-    ], WingcommandPage);
-    return WingcommandPage;
+        __metadata("design:paramtypes", [__WEBPACK_IMPORTED_MODULE_1_ionic_angular__["s" /* NavController */],
+            __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["o" /* LoadingController */],
+            __WEBPACK_IMPORTED_MODULE_2__providers_service_service__["a" /* ServiceProvider */],
+            __WEBPACK_IMPORTED_MODULE_0__angular_core__["j" /* ChangeDetectorRef */]])
+    ], HospitalsPage);
+    return HospitalsPage;
 }());
 
-//# sourceMappingURL=wingcommand.js.map
+//# sourceMappingURL=hospitals.js.map
 
 /***/ })
 

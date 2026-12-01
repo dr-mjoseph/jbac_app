@@ -181,6 +181,10 @@ export class HomePage {
       this.navCtrl.push('FamilyCouncellingPage');
     } else if (id == 20) {
       this.navCtrl.push('MarriagePage');
+    } else if (id == 21) {
+      this.navCtrl.push('HospitalsPage');
+    } else if (id == 22) {
+      this.navCtrl.push('HospitalRegisterPage');
     }
 
   }

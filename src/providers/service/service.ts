@@ -398,5 +398,14 @@ export class ServiceProvider {
   getleaderlevel() {
     return this.http.post(this.testApi + 'leaderlevels', {});
   }
+
+  // Christian Hospitals Registration & Directory API methods
+  registerHospital(data: any) {
+    return this.http.post(this.testApi + 'hospital-register', data);
+  }
+
+  getHospitals(filters?: any) {
+    return this.http.post(this.testApi + 'hospitals', filters || {});
+  }
 }
 

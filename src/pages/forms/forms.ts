@@ -46,6 +46,8 @@ export class FormsPage {
       this.navCtrl.push('TeacherPage');
     } else if (id == 12) {
       this.navCtrl.push('AddinstitutePage');
+    } else if (id == 13) {
+      this.navCtrl.push('HospitalRegisterPage');
     }
     else if (id == 27) {
       this.navCtrl.push('PrivacyPage');

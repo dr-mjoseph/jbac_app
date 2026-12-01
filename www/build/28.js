@@ -1,14 +1,14 @@
 webpackJsonp([28],{
 
-/***/ 432:
+/***/ 438:
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 Object.defineProperty(__webpack_exports__, "__esModule", { value: true });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "HelpinghandsPageModule", function() { return HelpinghandsPageModule; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "InstitutePageModule", function() { return InstitutePageModule; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_0__angular_core__ = __webpack_require__(0);
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_1_ionic_angular__ = __webpack_require__(24);
-/* harmony import */ var __WEBPACK_IMPORTED_MODULE_2__helpinghands__ = __webpack_require__(492);
+/* harmony import */ var __WEBPACK_IMPORTED_MODULE_2__institute__ = __webpack_require__(499);
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -18,33 +18,35 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 
 
 
-var HelpinghandsPageModule = /** @class */ (function () {
-    function HelpinghandsPageModule() {
+var InstitutePageModule = /** @class */ (function () {
+    function InstitutePageModule() {
     }
-    HelpinghandsPageModule = __decorate([
+    InstitutePageModule = __decorate([
         Object(__WEBPACK_IMPORTED_MODULE_0__angular_core__["I" /* NgModule */])({
             declarations: [
-                __WEBPACK_IMPORTED_MODULE_2__helpinghands__["a" /* HelpinghandsPage */],
+                __WEBPACK_IMPORTED_MODULE_2__institute__["a" /* InstitutePage */],
             ],
             imports: [
-                __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["n" /* IonicPageModule */].forChild(__WEBPACK_IMPORTED_MODULE_2__helpinghands__["a" /* HelpinghandsPage */]),
+                __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["n" /* IonicPageModule */].forChild(__WEBPACK_IMPORTED_MODULE_2__institute__["a" /* InstitutePage */]),
             ],
         })
-    ], HelpinghandsPageModule);
-    return HelpinghandsPageModule;
+    ], InstitutePageModule);
+    return InstitutePageModule;
 }());
 
-//# sourceMappingURL=helpinghands.module.js.map
+//# sourceMappingURL=institute.module.js.map
 
 /***/ }),
 
-/***/ 492:
+/***/ 499:
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "a", function() { return HelpinghandsPage; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "a", function() { return InstitutePage; });
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_0__angular_core__ = __webpack_require__(0);
 /* harmony import */ var __WEBPACK_IMPORTED_MODULE_1_ionic_angular__ = __webpack_require__(24);
+/* harmony import */ var __WEBPACK_IMPORTED_MODULE_2__providers_service_service__ = __webpack_require__(128);
+/* harmony import */ var __WEBPACK_IMPORTED_MODULE_3__angular_forms__ = __webpack_require__(21);
 var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -56,34 +58,183 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 
 
+
+
 // import { HomePage } from '../home/home';
 /**
- * Generated class for the HelpinghandsPage page.
+ * Generated class for the InstitutePage page.
  *
  * See https://ionicframework.com/docs/components/#navigation for more info on
  * Ionic pages and navigation.
  */
-var HelpinghandsPage = /** @class */ (function () {
-    function HelpinghandsPage(navCtrl, navParams) {
+var InstitutePage = /** @class */ (function () {
+    function InstitutePage(navCtrl, loadingCtrl, navParams, service, frombuilder) {
         this.navCtrl = navCtrl;
+        this.loadingCtrl = loadingCtrl;
         this.navParams = navParams;
+        this.service = service;
+        this.frombuilder = frombuilder;
+        this.isShowDiv = true;
+        this.institutesdata = [];
+        this.fromshow = 1;
+        this.institutedata = [];
+        this.submitted = false;
+        this.form = this.frombuilder.group({
+            state_id: [''],
+            denomination_id: [''],
+            ministry_id: [''],
+            district_id: [''],
+            constenncy_id: [''],
+            mandal_id: [''],
+            panchayati_id: [''],
+            course_offered: [''],
+            college_type: ['']
+        });
     }
-    HelpinghandsPage.prototype.ionViewDidLoad = function () {
-        console.log('ionViewDidLoad HelpinghandsPage');
+    InstitutePage.prototype.toggleDisplayDiv = function () {
+        this.isShowDiv = !this.isShowDiv;
     };
-    HelpinghandsPage.prototype.gotohome = function () {
+    InstitutePage.prototype.onStateChange = function (event) {
+        var _this = this;
+        var stateId = event;
+        this.form.patchValue({
+            state_id: stateId,
+            district_id: '',
+            constenncy_id: '',
+            mandal_id: '',
+            panchayati_id: ''
+        });
+        this.districts = [];
+        this.constituency = [];
+        this.mandals = [];
+        this.panchayati = [];
+        if (stateId) {
+            this.service.getdistrict(stateId).subscribe(function (res) {
+                if (res && res.status == 200) {
+                    _this.districts = res.data;
+                }
+            });
+        }
+    };
+    InstitutePage.prototype.ionViewDidLoad = function () {
+        this.getbeliver();
+        this.getinstitutes();
+    };
+    InstitutePage.prototype.gotohome = function () {
         this.navCtrl.push('HomePage');
     };
-    HelpinghandsPage = __decorate([
+    InstitutePage.prototype.getinstitutes = function () {
+        var _this = this;
+        this.service.institutes().subscribe(function (res) {
+            _this.institutesdata = res.data;
+        });
+    };
+    InstitutePage.prototype.getbeliver = function () {
+        var _this = this;
+        this.service.getbeliversdata().subscribe(function (res) {
+            if (res.status == 202) {
+                alert(res.message);
+            }
+            else if (res.status == 200) {
+                _this.ministryname = res.data;
+            }
+        });
+    };
+    InstitutePage.prototype.getdistric = function () {
+        var _this = this;
+        this.service.getdistrict(this.form.value.state_id || 1).subscribe(function (res) {
+            _this.districts = res.data;
+        });
+    };
+    InstitutePage.prototype.getconstituency = function (event) {
+        var _this = this;
+        var id = event;
+        this.form.patchValue({
+            constenncy_id: '',
+            mandal_id: '',
+            panchayati_id: ''
+        });
+        this.constituency = [];
+        this.mandals = [];
+        this.panchayati = [];
+        if (id) {
+            this.service.getconsistencys().subscribe(function (res) {
+                if (res && res.data) {
+                    _this.constituency = res.data.filter(function (data) { return data.dstrct_id == id; });
+                }
+            });
+        }
+    };
+    InstitutePage.prototype.getmandals = function (event) {
+        var _this = this;
+        var id = event;
+        this.form.patchValue({
+            mandal_id: '',
+            panchayati_id: ''
+        });
+        this.mandals = [];
+        this.panchayati = [];
+        if (id) {
+            this.service.getmandals().subscribe(function (res) {
+                if (res && res.data) {
+                    _this.mandals = res.data.filter(function (data) { return data.const_id == id; });
+                }
+            });
+        }
+    };
+    InstitutePage.prototype.getpanchayati = function (event) {
+        var _this = this;
+        var id = event;
+        this.form.patchValue({
+            panchayati_id: ''
+        });
+        this.panchayati = [];
+        if (id) {
+            this.service.gepanchayatis().subscribe(function (res) {
+                if (res && res.data) {
+                    _this.panchayati = res.data.filter(function (data) { return data.mndl_id == id; });
+                }
+            });
+        }
+    };
+    InstitutePage.prototype.onSearch = function () {
+        if (this.fromshow == 1) {
+            this.fromshow = 2;
+        }
+        else {
+            this.fromshow = 1;
+        }
+    };
+    InstitutePage.prototype.search = function () {
+        var _this = this;
+        this.submitted = true;
+        if (this.form.invalid) {
+            alert('దయచేసి ఖాళీ ఫీల్డ్‌లను పూరించండి ');
+        }
+        else {
+            this.service.Searchinstitute(this.form.value).subscribe(function (res) {
+                _this.institutedata = [];
+                if (res.status == 200) {
+                    _this.institutedata = res.data;
+                    _this.submitted = false;
+                    _this.fromshow = 1;
+                }
+                else {
+                    alert('no data');
+                }
+            });
+        }
+    };
+    InstitutePage = __decorate([
         Object(__WEBPACK_IMPORTED_MODULE_0__angular_core__["m" /* Component */])({
-            selector: 'page-helpinghands',template:/*ion-inline-start:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\helpinghands\helpinghands.html"*/'<ion-header>\n\n  <ion-navbar>\n\n    <ion-buttons end>\n\n      <button ion-button (click)="gotohome()">\n\n        <ion-icon style="font-size: 20px;" name="home"></ion-icon>\n\n      </button>\n\n    </ion-buttons>\n\n    <ion-title style="text-align: center;font-family: Ramabhadra,sans-serif!important;"><b>మీకు మా సహాయం</b></ion-title>\n\n  </ion-navbar>\n\n</ion-header>\n\n\n\n<ion-content padding class="pagecss">\n\n  <div class="row" style="background-color: #ffffff;padding: 3%;border-radius: 8px;">\n\n    <div class="col-lg-12" >\n\n      <h3 style="text-align: center;font-weight: 1000;font-family: Ramabhadra,sans-serif!important;">\n\n        దేవుని కృపతో మేము చేసేది</h3>\n\n\n\n      <p class="mat">1 . దాదాపు అన్ని సేవలను పాస్టర్స్ కి, క్రైస్తవ సమాజానికి ఇస్తాము .</p>\n\n\n\n      <p class="mat"> 2.ప్రభుత్వము నుంచి క్రైస్తవలకు ఉండే పధకాలు, పొందేలా సహాయం చేస్తాము.</p>\n\n\n\n      <p class="mat">3 . పాస్టర్స్ మీద, క్రైస్తవ సమాజాం మీద జరిగే దాడులను ప్రభుత్వం దృష్టికి, అధికారుల దృష్టికి తీసుకు\n\n        వెళ్తాము .</p>\n\n\n\n      <p class="mat">4 . చర్చి నడుపుకొనుటకు పర్మిషన్ విషయములో గాని, సువార్త చెప్పుకొనే స్వేచ్ఛ విషయములో గాని అండగా\n\n        ఉంటూనే, రాజ్యాంగ బద్దమైన, న్యాయ బద్దమైన పాలసీ లు తీసుకు రావటానికి ప్రయత్నిస్తాము. <br> చర్చిలు కట్టుకోవడానికి\n\n        గవర్నమెంట్ ఆర్డర్స్(GO) ఏమున్నాయి, కట్టుకోవడానికి ఎలా పెట్టుకోవాలి, పర్మిషన్ ఇవ్వకపోతే ఏం చేయాలి, పర్మిషన్\n\n        లేకుండా చర్చిలు కట్టుకుంటే ఏమవుతుంది.</p>\n\n\n\n      <p class="mat"> 5 . చర్చి కి వెళ్లే SC లకు సర్టిఫికెట్ ఇవ్వకపోతే, మన కాండిడేట్ కి సపోర్ట్ గా ఉంటాము, చర్చికి\n\n        వెల్లె వ్యక్తీ తనంతట తాను డిక్లేర్ చేసుకునే వరకు, ఎవరు అతనిని బలవంత మత మార్పిడి చేయలేరు.</p>\n\n\n\n      <p class="mat">6 . SC వారికీ మత స్వేచ్ఛ కోసం మొత్తం క్రైస్తవ సమాజాం నుంచి సపోర్ట్ తీసుకురావటం, ST, BC, OC లకు\n\n        అందరికి మత స్వేచ్ఛ ఉంది, ఒక్క SC కి తప్ప .</p>\n\n\n\n      <p class="mat"> 7 . తనంతట తాను క్రైస్తవుడుగా డిక్లేర్ చేసుకున్న వానికి BC-C ఇవ్వకపోతే, మన కాండిడేట్ కి సపోర్ట్ గా\n\n        ఉండి ఇప్పిస్తాము</p>\n\n\n\n      <p class="mat">6 . SC\n\n        వారికీ మత స్వేచ్ఛ కోసం మొత్తం క్రైస్తవ సమాజాం నుంచి సపోర్ట్ తీసుకురావటం, ST, BC, OC లకు\n\n        అందరికి మత స్వేచ్ఛ ఉంది, ఒక్క SC కి తప్ప..</p>\n\n      <p class="mat">\n\n        7.తనంతట తాను క్రైస్తవుడుగా డిక్లేర్ చేసుకున్న వానికి BC-C ఇవ్వకపోతే, మన కాండిడేట్ కి సపోర్ట్ గా\n\n        ఉండి ఇప్పిస్తాము</p>\n\n      <p class="mat">\n\n        8 . ఎవరికి ఆపద వచ్చినా, క్రైస్తవ సమాజానికి సంబంధించి, ఏ సమాచారము వున్నా, ఆంధ్ర ప్రదేశ్ లో ఉన్న\n\n        కోటి\n\n        మంది క్రైస్తవలకు చేరే విధంగా చూడటము. </p>\n\n      <p class="mat">\n\n        9 . క్రైస్తవ విద్యార్థులకు ఉద్యోగాలు పొందటానికి సహాయం చేయటం.</p>\n\n      <p class="mat">\n\n        10 . గవర్నమెంట్ యాక్ట్ ప్రకారంగా క్రైస్తవలకు వచ్చే సుమారు 400 నామినేటెడ్ పోస్టులకు మన క్రైస్తవ\n\n        లీడర్స్ ను రికమెండ్ చేయటం. జీతము మరియు హోదా ఉన్న నామినేటెడ్ పోస్టులు అవి, దాని ద్వారా క్రైస్తవ\n\n        సమాజానికి మరింత సేవ చేయవచ్చు.</p>\n\n      <p class="mat">11 . క్రైస్తవ వ్యాపారస్తులను, ఆర్థిక పరమైన క్రైస్తవ భాగస్వామ్యులను కలపటం.</p>\n\n      <p class="mat">\n\n        12 . యేసుని ఇష్టపడే ప్రభుత్వ ఉద్యోగులైన, లేబర్ నుండి ల్యాండ్ లార్డ్ , పాస్టర్ నుండి బిషప్ మరియు IAS నుండి\n\n        అటెండర్ ల అందరికి దేవుని సహాయము తోపాటు, కోటిమంది సహోదరులు అండ కలిగించటం .</p>\n\n      <p class="mat">\n\n        13. ప్రభుత్వం చేసిన చేయక పోయినా , కోటిమంది ఒకరుకు ఒకరు సహాయం చేసుకునేటట్టు సమాచారం ఇవ్వటం .</p>\n\n      <p class="mat">\n\n        14. పొలిటికల్ పార్టీ తో నిమ్మిత్తం లేకుండా, డినామినేషన్ తో నిమిత్తం లేకుండా, కులం తో నిమిత్తం\n\n        లేకుండా, పెద్ద చిన్న బేధం లేకుండా, యేసుప్రభువు అంటే ఇష్టం వున్నా ప్రతీ వారిని కలుపుకుపోవటం.</p>\n\n      <p class="mat">15. మీ సమస్యలను ఫోన్ కాల్ చేయండి, ఫోన్ 7075482182 , మీ దగ్గరవున్న రుజువులతో పోస్ట్ చేయండి <a\n\n          href="https://jbac.in/addattacks">ఇక్కడ క్లిక్ చేసి పోస్ట్ చేయండి</a>, దానిని పరిశీలించి , మేము చేయగలిగింది\n\n        తప్పకుండ చేస్తాము.</p>\n\n      <p class="mat">\n\n        16. రాబోయే రోజులలో ఇంకా అనేకమైనవి చేస్తాము</p>\n\n      <p class="mat">\n\n        17. ట్రస్ట్ గాని సొసైటీ కి గాని 12 A గాని 80G గాని ఎలా సంపాదించాలి వాటి వల్ల ఉపయోగం ఏంటి.</p>\n\n      <p class="mat">\n\n        18. మిగతా కులాల వారు(మాల, మాదిగ SC ఉప కులాలు వారు కాకుండా) క్రైస్తవులుగా మారితే వారి రిజర్వేషన్ పోతుందా!, వారికి\n\n        జరిగే అదనపు మేలు ఏంటి..</p>\n\n      <p class="mat">\n\n        19. రాకడ సమయం చాలా దగ్గరగా ఉంది కాబట్టి, ఎంత త్వరగా మనము నశించిపోయే ఆత్మలను రక్షించడానికి టెక్నాలజీని ఎలా\n\n        ఉపయోగించుకోవాలి, ఒక్క క్లిక్ తో అనేక మందికి మెసేజ్ ఎలా పంపించాలో చూపించ బడును.</p>\n\n\n\n      <p class="mat">పైన\n\n        చెప్పిన సర్వీసెస్ అన్ని క్రింద తెలిపే అందరి సహాయముతో ఇవ్వగలము. ఇది ఒక సెంట్రలైజడ్ టీమ్\n\n        అందరితో అసోసియేట్ అవుతుంది.</p>\n\n      <p class="mat">ఆంధ్ర\n\n        ప్రదేశ్ లోని దాదాపు అన్ని మెయిన్‌లైన్ చర్చిలు, పెద్ద సమూహం కలిగిన చర్చిలు, ఇండిపెండెంట్\n\n        చర్చి బిషప్‌లు & చర్చి హెడ్‌లు, క్రిస్టియన్ అసోసియేషన్ నాయకులు, క్రిస్టియన్ మీడియా, క్రిస్టియన్ సింగర్స్,\n\n        మ్యూజిషియన్స్, క్రిస్టియన్ న్యూస్ మ్యాగజైన్‌, IAS నుండి అటెండర్, లేబర్ నుండి ల్యాండ్ లార్డ్ మరియు పాస్టర్ నుండి\n\n        బిషప్ లతో అసోసియేట్ చేయడం ద్వారా AP రాష్ట్రంలోని క్రిస్టియన్ కమ్యూనిటీ కోసం పని చేస్తున్నాము. ఇప్పటివరకు సుమారు\n\n        110 బిషప్‌లు & చర్చి హెడ్‌లతో మాట్లాడగలిగాను, 60,000 మంది పాస్టర్లతో మెసేజ్ ద్వారా కమ్యూనికేట్ కాగలిగాము.</p>\n\n      <p class="mat">\n\n        జిల్లా, నియోజక వర్గం, మున్సిపాలిటీ, మండల్, పంచాయత్, వార్డ్ నాయకులుగా ఉండటానికి ఇష్టము వున్న వారు , మాకు మెసేజ్\n\n        గాని, వాట్సాప్ ఆడియో రికార్డింగ్ గాని చేసి పంపించండి ఫోన్ కాల్ చేయవద్దు, ఫోన్ :7075482182. మీరు ఇతర క్రిస్టియన్\n\n        అసోసియేషన్ లోలైన ఉండవచ్చు అభ్యతరం లేదు, ఎందుకంటే మనం అందరితో కలిసే చేస్తున్నాము.నాయకులుగా ఉండగోరె వారు\n\n        పాస్టర్లఐన, వుద్యోగం, పని చేసుకునే విశ్వాసులు ఐన పర్వాలేదు, వారు చేసే పని చిన్నదే. </p>\n\n      <h5 style="text-align: center;font-family: Ramabhadra,sans-serif!important;color: crimson;font-weight: 900;"> Like\n\n        Minded People from Attender to any Professional Can Join with us, contact <br>\n\n\n\n        Email: mjosephp7@gmail.com <br>\n\n\n\n        Number: (+91) 7075-482-182</h5>\n\n    </div>\n\n  </div>\n\n</ion-content>'/*ion-inline-end:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\helpinghands\helpinghands.html"*/,
+            selector: 'page-institute',template:/*ion-inline-start:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\institute\institute.html"*/'<ion-header>\n\n  <ion-navbar>\n\n    <ion-buttons end>\n\n      <button ion-button (click)="gotohome()">\n\n        <ion-icon style="font-size: 20px;" name="home"></ion-icon>\n\n      </button>\n\n    </ion-buttons>\n\n    <ion-title style="text-align: center;"><b>ఇన్‌స్టిట్యూట్‌</b></ion-title>\n\n  </ion-navbar>\n\n</ion-header>\n\n\n\n\n\n<ion-content class="pagecss">\n\n\n\n  <ion-searchbar (click)="onSearch()" *ngIf="fromshow==1"></ion-searchbar>\n\n\n\n  <form [formGroup]="form" *ngIf="fromshow==2">\n\n    <ion-row>\n\n      <ion-col col-12>\n\n        <ion-item>\n\n          <ion-label stacked>సెలెక్ట్ డినామినేషన్ మోడల్‌</ion-label>\n\n          <ion-select formControlName="denomination_id">\n\n            <ion-option value="" disabled selected>డినామినేషన్ ఎంచుకోండి</ion-option>\n\n            <ion-option *ngFor="let item of denomation" [value]="item.id">{{ item.denomation_name }}</ion-option>\n\n          </ion-select>\n\n        </ion-item>\n\n      </ion-col>\n\n      <ion-col col-12>\n\n        <ion-item>\n\n          <ion-label stacked>మంత్రిస్తానం ఎంచుకోండండి</ion-label>\n\n          <ion-select formControlName="ministry_id">\n\n            <ion-option value="" disabled selected>ఇక్కడ క్లిక్ చేసి ఎంచుకోండి</ion-option>\n\n            <ion-option *ngFor="let i of ministryname" [value]="i.id">{{ i.ministryname }}</ion-option>\n\n          </ion-select>\n\n        </ion-item>\n\n      </ion-col>\n\n    </ion-row>\n\n    <ion-row>\n\n      <ion-col col-12>\n\n        <ion-item>\n\n          <ion-label stacked>అంచును అంచని కోర్సులు</ion-label>\n\n          <ion-select formControlName="course_offered">\n\n            <ion-option value="" disabled selected>ఇన్స్టిట్యూట్‌ను ఎంచుకోండి</ion-option>\n\n            <ion-option *ngFor="let item of institutesdata" [value]="item.course_offered">{{ item.course_offered\n\n              }}</ion-option>\n\n          </ion-select>\n\n        </ion-item>\n\n      </ion-col>\n\n    </ion-row>\n\n    <ion-row>\n\n      <ion-col col-12>\n\n        <ion-item>\n\n          <ion-label stacked>కళాశాల రకం</ion-label>\n\n          <ion-select formControlName="college_type">\n\n            <ion-option value="" disabled selected>కళాశాల ఇక్కడ క్లిక్ చేసి ఎంచుకోండి</ion-option>\n\n            <ion-option *ngFor="let item of institutesdata"\n\n              [value]="item.college_type">{{item.college_type}}</ion-option>\n\n          </ion-select>\n\n        </ion-item>\n\n      </ion-col>\n\n    </ion-row>\n\n    <ion-row>\n\n      <ion-col col-12>\n\n        <ion-item>\n\n          <ion-label stacked>రాష్ట్రం / State</ion-label>\n\n          <ion-select formControlName="state_id" (ionChange)="onStateChange($event)">\n\n            <ion-option value="" disabled selected>రాష్ట్రం ఎంచుకోండి</ion-option>\n\n            <ion-option value="1">Andhra Pradesh</ion-option>\n\n            <ion-option value="2">Telangana</ion-option>\n\n          </ion-select>\n\n        </ion-item>\n\n      </ion-col>\n\n      <ion-col col-12>\n\n        <ion-item>\n\n          <ion-label stacked>జిల్లాలను ఎంచుకోండండి</ion-label>\n\n          <ion-select formControlName="district_id" [disabled]="!form.get(\'state_id\').value" (ionChange)="getconstituency($event)">\n\n            <ion-option value="" disabled selected>జిల్లాలను ఎంచుకోండి</ion-option>\n\n            <ion-option *ngFor="let item of districts" [value]="item.id">{{item.distrct_nm}}</ion-option>\n\n          </ion-select>\n\n        </ion-item>\n\n      </ion-col>\n\n      <ion-col col-12>\n\n        <ion-item>\n\n          <ion-label stacked>నియోజకవర్గం ఎంచుకోండండి</ion-label>\n\n          <ion-select formControlName="constenncy_id" [disabled]="!form.get(\'district_id\').value" (ionChange)="getmandals($event)">\n\n            <ion-option value="" disabled selected>నియోజకవర్గం ఎంచుకోండి</ion-option>\n\n            <ion-option *ngFor="let item of constituency" [value]="item.id">{{item.const_nm}}</ion-option>\n\n          </ion-select>\n\n        </ion-item>\n\n      </ion-col>\n\n\n\n      <ion-col col-12>\n\n        <ion-item>\n\n          <ion-label stacked>మండలాలను ఎంచుకోండండి</ion-label>\n\n          <ion-select formControlName="mandal_id" [disabled]="!form.get(\'constenncy_id\').value" (ionChange)="getpanchayati($event)">\n\n            <ion-option value="" disabled selected>మండలాలను ఎంచుకోండి</ion-option>\n\n            <ion-option *ngFor="let item of mandals" [value]="item.id">{{ item.mndl_nm }}</ion-option>\n\n          </ion-select>\n\n        </ion-item>\n\n      </ion-col>\n\n      <ion-col col-12>\n\n        <ion-item>\n\n          <ion-label stacked>పంచాయతీ ఎంచుకోండండి</ion-label>\n\n          <ion-select formControlName="panchayati_id" [disabled]="!form.get(\'mandal_id\').value">\n\n            <ion-option value="" disabled selected>పంచాయతీ ఎంచుకోండి</ion-option>\n\n            <ion-option *ngFor="let item of panchayati" [value]="item.id">{{item.pnchyt_nm}}</ion-option>\n\n          </ion-select>\n\n        </ion-item>\n\n      </ion-col>\n\n    </ion-row>\n\n    <ion-row>\n\n      <ion-col col-12 (click)="search()">\n\n        <button ion-button type="submit" block color="primary"><ion-icon name="search"></ion-icon>శోధించు</button>\n\n      </ion-col>\n\n    </ion-row>\n\n\n\n  </form>\n\n  <ion-grid>\n\n    <ion-row *ngIf="institutedata.length!=0">\n\n      <ion-col col-12 *ngFor="let item of institutedata" style="margin-bottom: 20px;">\n\n        <ion-card style="border-radius: 0 !important; margin: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.15); width: 100%;">\n\n          <ion-img *ngIf="!item.image || item.image === \'\'" src="assets/images/no.jpg" style="border-radius: 0 !important; width: 100%; height: 230px; object-fit: cover;"></ion-img>\n\n          <ion-img *ngIf="item.image" [src]="item.image" style="border-radius: 0 !important; width: 100%; height: 230px; object-fit: cover;"></ion-img>\n\n          <ion-card-content style="padding: 16px;">\n\n            <p style="font-size: 16px; margin-bottom: 6px;">ఇన్స్టిట్యూట్ పేరు: <strong>{{item.institutename}}</strong></p>\n\n            <p style="font-size: 14px; margin-bottom: 10px;">అందించే కోర్సులు: <b>{{item.course_offered || \'N/A\'}}</b></p>\n\n\n\n            <!-- Social Media Icons set directly under courses offered -->\n\n            <div style="display: flex; align-items: center; gap: 14px; margin: 10px 0;">\n\n              <a *ngIf="item.location" [href]="item.location" target="_blank" style="font-size: 28px; color: #007bff;"><ion-icon name="pin"></ion-icon></a>\n\n              <a *ngIf="item.youtube" [href]="item.youtube" target="_blank" style="font-size: 28px; color: #ff0000;"><ion-icon name="logo-youtube"></ion-icon></a>\n\n              <a *ngIf="item.facebook" [href]="item.facebook" target="_blank" style="font-size: 28px; color: #3b5998;"><ion-icon name="logo-facebook"></ion-icon></a>\n\n              <a *ngIf="item.phonenumber" [href]="\'tel:+91\' + item.phonenumber" style="font-size: 28px; color: #28a745;"><ion-icon name="call"></ion-icon></a>\n\n            </div>\n\n\n\n            <!-- Read More option under social media icons -->\n\n            <div style="margin-top: 10px; border-top: 1px solid #eee; padding-top: 8px;">\n\n              <a (click)="item.showMore = !item.showMore" style="color: rgb(175, 15, 15); font-weight: bold; font-size: 14px; cursor: pointer;">\n\n                {{ item.showMore ? \'తక్కువ చదవండి ▲\' : \'మరింత చదవండి ▼\' }}\n\n              </a>\n\n              <div *ngIf="item.showMore" style="margin-top: 8px; padding: 8px; background: #f8f9fa; border: 1px solid #e9ecef;">\n\n                <p *ngIf="item.owner_name" style="margin-bottom: 4px;"><strong>ఛైర్మన్ / ఓనర్:</strong> {{item.owner_name}}</p>\n\n                <p *ngIf="item.address" style="margin-bottom: 4px;"><strong>చిరునామా:</strong> {{item.address}}</p>\n\n                <p *ngIf="item.website" style="margin-bottom: 4px;"><strong>వెబ్‌సైట్:</strong> {{item.website}}</p>\n\n                <p *ngIf="item.description" style="margin-bottom: 0;"><strong>వివరణ:</strong> {{item.description}}</p>\n\n              </div>\n\n            </div>\n\n          </ion-card-content>\n\n        </ion-card>\n\n      </ion-col>\n\n    </ion-row>\n\n    <ion-row *ngIf="institutedata.length==0">\n\n      <h2 style="margin-top: 50%;color: white;text-align: center; width: 100%;">\n\n        డేటా దొరకలేదు\n\n      </h2>\n\n    </ion-row>\n\n  </ion-grid>\n\n\n\n\n\n</ion-content>\n\n'/*ion-inline-end:"C:\Users\rajes\StudioProjects\jbac_app\src\pages\institute\institute.html"*/,
         }),
-        __metadata("design:paramtypes", [__WEBPACK_IMPORTED_MODULE_1_ionic_angular__["s" /* NavController */], __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["t" /* NavParams */]])
-    ], HelpinghandsPage);
-    return HelpinghandsPage;
+        __metadata("design:paramtypes", [__WEBPACK_IMPORTED_MODULE_1_ionic_angular__["s" /* NavController */], __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["o" /* LoadingController */], __WEBPACK_IMPORTED_MODULE_1_ionic_angular__["t" /* NavParams */], __WEBPACK_IMPORTED_MODULE_2__providers_service_service__["a" /* ServiceProvider */], __WEBPACK_IMPORTED_MODULE_3__angular_forms__["a" /* FormBuilder */]])
+    ], InstitutePage);
+    return InstitutePage;
 }());
 
-//# sourceMappingURL=helpinghands.js.map
+//# sourceMappingURL=institute.js.map
 
 /***/ })
 
